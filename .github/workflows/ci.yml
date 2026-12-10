@@ -1,0 +1,77 @@
+name: Release gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: release-gates-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: riven_ci
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ephemeral-ci-only
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgresql://ci:ephemeral-ci-only@localhost:5432/riven_ci
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_URL_R: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      GOOGLE_INTEGRATION_CLIENT_ID: test-only
+      GOOGLE_INTEGRATION_CLIENT_SECRET: test-only
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 9.0.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.22.3
+          cache: pnpm
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-
+      - name: Generate isolated test configuration
+        run: |
+          echo "BETTER_AUTH_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "INTEGRATION_ENCRYPTION_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check-types
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm --filter @repo/database db:migrate
+      - run: pnpm --filter @repo/services test:integration
+      - run: pnpm build
+      - run: node scripts/check-public-artifact.cjs
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Smoke test release artifacts
+        run: bash scripts/smoke.sh
+      - name: Audit production graph
+        if: success() || failure()
+        run: |
+          mkdir -p qa-results
+          status=0
+          pnpm audit --prod --json > qa-results/advisories.json || status=$?
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+          node scripts/check-production-audit.mjs qa-results/advisories.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verification
+          path: qa-results/
+          retention-days: 7

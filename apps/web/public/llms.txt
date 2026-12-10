@@ -1,0 +1,47 @@
+# Riven
+
+> Riven is a modern visual form builder and developer-friendly data collection platform.
+
+## Core Capabilities
+- Drag-and-drop visual form builder
+- Real-time response analytics and management
+- Type-safe integration with Next.js, TypeScript, and tRPC
+- Customizable branding and modern dark-mode aesthetics
+- Secure session management and protected form routes
+
+## Core Pages
+- [Official Website](https://rivenforms.in)
+- [Features](https://rivenforms.in/features)
+- [Compare Riven](https://rivenforms.in/compare)
+- [Integrations Hub](https://rivenforms.in/integrations)
+- [Template Gallery](https://rivenforms.in/templates)
+
+## Integrations
+Riven supports native embedding via iframe. You can view our official framework guides:
+- [Next.js Form Integration](https://rivenforms.in/integrations/nextjs-form-builder)
+- [React Form Integration](https://rivenforms.in/integrations/react-form-builder)
+- [Webflow Form Alternative](https://rivenforms.in/integrations/webflow-form-alternative)
+- [Framer Form Embed](https://rivenforms.in/integrations/framer-form-embed)
+- [Static HTML Form Builder](https://rivenforms.in/integrations/html-form-builder)
+
+## Starter Templates
+Riven provides various starter templates to quickly deploy your forms. Some popular examples include:
+- [Contact Form](https://rivenforms.in/templates/contact-form)
+- [Event Registration](https://rivenforms.in/templates/event-registration)
+- [Customer Feedback](https://rivenforms.in/templates/customer-feedback)
+- [Job Application](https://rivenforms.in/templates/job-application)
+- [Lead Generation](https://rivenforms.in/templates/lead-generation)
+- [Newsletter Signup](https://rivenforms.in/templates/newsletter-signup)
+
+## Architecture
+- Framework: Next.js 16 (App Router)
+- Language: TypeScript, React 19
+- Monorepo: Turborepo (@repo/auth, @repo/database, etc.)
+- Database: PostgreSQL via Neon with Drizzle ORM
+- Auth: Better Auth
+- API: tRPC v11
+- Styling: Tailwind CSS v4, Framer Motion
+- UI: Radix UI, lucide-react
+
+## Documentation
+See [Developer API Docs](https://api.rivenforms.in/docs) for developer API usage.

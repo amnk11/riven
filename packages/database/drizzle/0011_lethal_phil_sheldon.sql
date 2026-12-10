@@ -1,0 +1,2 @@
+ALTER TABLE "integration_connections" ADD COLUMN "version" integer DEFAULT 1 NOT NULL;--> statement-breakpoint
+ALTER TABLE "integration_deliveries" ADD CONSTRAINT "integration_deliveries_submission_integration_unique" UNIQUE("form_submission_id","form_integration_id");

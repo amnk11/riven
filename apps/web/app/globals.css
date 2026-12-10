@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Sumi-e & Raw Bone Named Semantic Tokens */
+  --color-sumi-bg: #0d0f10;
+  --color-sumi-surface: #131618;
+  --color-sumi-card: #1a1e21;
+  --color-sumi-control: #22272b;
+  --color-sumi-hover: #2a3035;
+  --color-bone-text: #f1efea;
+  --color-ash-text: #9a9d96;
+  --color-slate-text: #626660;
+  --color-sumi-border: rgba(241, 239, 234, 0.07);
+  --color-sumi-border-strong: rgba(241, 239, 234, 0.20);
+  --color-cinnabar: #d83a1e;
+  --color-cinnabar-seal: #d83a1e;
+
+  --color-chart-1: #f1efea;
+  --color-chart-2: #22c55e;
+  --color-chart-3: #f59e0b;
+  --color-chart-4: #9a9d96;
+  --color-chart-5: #d83a1e;
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Level 0 — Deep Sumi Inkwell Canvas */
+  --background: #0d0f10;
+  --foreground: #f1efea;
+
+  /* Level 2 — Tactile Card / Modal Surface */
+  --card: #1a1e21;
+  --card-foreground: #f1efea;
+  --popover: #1a1e21;
+  --popover-foreground: #f1efea;
+
+  /* Primary Action: Bone White Pill with Ink Black Text */
+  --primary: #f1efea;
+  --primary-foreground: #0d0f10;
+
+  /* Level 1 — Section / Sidebar Surface */
+  --secondary: #131618;
+  --secondary-foreground: #9a9d96;
+
+  /* Level 3 — Recessed Control Surface */
+  --muted: #22272b;
+  --muted-foreground: #888c85;
+  --accent: #1a1e21;
+  --accent-foreground: #f1efea;
+  --destructive: #ef4444;
+
+  /* Brand Seal: Matte Japanese Cinnabar */
+  --brand-seal: #d83a1e;
+
+  /* Borders & Inputs */
+  --border: rgba(241, 239, 234, 0.07);
+  --input: #22272b;
+  --ring: rgba(241, 239, 234, 0.3);
+
+  /* Semantic Data Charts */
+  --chart-1: #f1efea;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #9a9d96;
+  --chart-5: #d83a1e;
+
+  /* Sidebar Tokens */
+  --sidebar: #131618;
+  --sidebar-foreground: #9a9d96;
+  --sidebar-primary: #f1efea;
+  --sidebar-primary-foreground: #0d0f10;
+  --sidebar-accent: #1a1e21;
+  --sidebar-accent-foreground: #f1efea;
+  --sidebar-border: rgba(241, 239, 234, 0.07);
+  --sidebar-ring: rgba(241, 239, 234, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Mobile studio surfaces sit above the home indicator without affecting desktop. */
+@media (max-width: 1023px) {
+  .mobile-safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .mobile-sheet-height {
+    height: min(88dvh, calc(100dvh - env(safe-area-inset-top)));
+  }
+
+  .mobile-property-inspector > aside {
+    width: 100%;
+    height: auto;
+    border-left: 0;
+    background: transparent;
+  }
+
+  .mobile-property-inspector input,
+  .mobile-property-inspector textarea,
+  .mobile-property-inspector select {
+    min-height: 2.75rem !important;
+    font-size: 1rem !important;
+  }
+}
+
+.dark {
+  /* Level 0 — Deep Sumi Inkwell Canvas */
+  --background: #0d0f10;
+  --foreground: #f1efea;
+
+  /* Level 2 — Tactile Card / Modal Surface */
+  --card: #1a1e21;
+  --card-foreground: #f1efea;
+  --popover: #1a1e21;
+  --popover-foreground: #f1efea;
+
+  /* Primary Action: Bone White Pill with Ink Black Text */
+  --primary: #f1efea;
+  --primary-foreground: #0d0f10;
+
+  /* Level 1 — Section / Sidebar Surface */
+  --secondary: #131618;
+  --secondary-foreground: #9a9d96;
+
+  /* Level 3 — Recessed Control Surface */
+  --muted: #22272b;
+  --muted-foreground: #888c85;
+  --accent: #1a1e21;
+  --accent-foreground: #f1efea;
+  --destructive: #ef4444;
+
+  /* Brand Seal: Matte Japanese Cinnabar */
+  --brand-seal: #d83a1e;
+
+  /* Borders & Inputs */
+  --border: rgba(241, 239, 234, 0.07);
+  --input: #22272b;
+  --ring: rgba(241, 239, 234, 0.3);
+
+  /* Semantic Data Charts */
+  --chart-1: #f1efea;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #9a9d96;
+  --chart-5: #d83a1e;
+
+  /* Sidebar Tokens */
+  --sidebar: #131618;
+  --sidebar-foreground: #9a9d96;
+  --sidebar-primary: #f1efea;
+  --sidebar-primary-foreground: #0d0f10;
+  --sidebar-accent: #1a1e21;
+  --sidebar-accent-foreground: #f1efea;
+  --sidebar-border: rgba(241, 239, 234, 0.07);
+  --sidebar-ring: rgba(241, 239, 234, 0.3);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .border-top-bevel {
+    border-top: 1px solid rgba(241, 239, 234, 0.14);
+  }
+
+  .shadow-diffuse-subtle {
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .shadow-diffuse-elevated {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.5), 0 16px 40px rgba(0,0,0,0.7);
+  }
+}
+
+@keyframes checkDraw {
+  0% { stroke-dashoffset: 50; stroke-dasharray: 50; }
+  100% { stroke-dashoffset: 0; stroke-dasharray: 50; }
+}
+
+@keyframes radioDotAppear {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+:root {
+  --font-manrope: "Manrope Variable", sans-serif;
+  --font-cormorant-garamond: "Cormorant Garamond Variable", serif;
+  --font-patrick-hand: "Patrick Hand", cursive;
+  --font-architects-daughter: "Architects Daughter", cursive;
+}

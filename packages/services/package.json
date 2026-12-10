@@ -1,0 +1,43 @@
+{
+  "name": "@repo/services",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./env": "./env.ts",
+    "./integrations/crypto": "./integrations/crypto.ts",
+    "./integrations/types": "./integrations/types.ts",
+    "./integrations/engine": "./integrations/engine.ts",
+    "./integrations/providers/google-sheets/client": "./integrations/providers/google-sheets/client.ts",
+    "./integrations/providers/google-sheets/schema": "./integrations/providers/google-sheets/schema.ts",
+    "./*": "./*/index.ts",
+    "./integrations/pgboss": "./integrations/pgboss.ts",
+    "./form/model": "./form/model.ts",
+    "./submission-intelligence/jobs": "./submission-intelligence/jobs.ts",
+    "./integrations/sheets-credentials": "./integrations/sheets-credentials.ts",
+    "./storage/delivery-url": "./storage/delivery-url.ts",
+    "./storage/imagekit": "./storage/imagekit.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "check-types": "tsc --noEmit",
+    "test:integration": "vitest run --config qa/vitest.config.ts"
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:*",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "dependencies": {
+    "@repo/ai": "workspace:*",
+    "@repo/database": "workspace:*",
+    "@repo/email": "workspace:*",
+    "@repo/logger": "workspace:*",
+    "google-auth-library": "^10.9.1",
+    "pg-boss": "^12.40.1",
+    "zod": "^4.6.6"
+  }
+}
