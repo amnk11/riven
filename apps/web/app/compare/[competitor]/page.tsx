@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AmbientBackground from "~/components/AmbientBackground";
 import LandingNavbar from "~/components/navbar";
 import Footer from "~/components/footer";
 import { ComparisonHero } from "~/components/compare/ComparisonHero";
@@ -101,7 +100,6 @@ export default async function ComparisonPage({ params }: PageProps) {
         { name: config.pageTitle, item: `${siteUrl}${config.canonicalPath}` }
       ]} />
 
-      <AmbientBackground />
 
       <div className="relative z-10">
         <LandingNavbar />

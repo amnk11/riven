@@ -33,9 +33,9 @@ export function DataState({
   if (isLoading) {
     if (loadingComponent) return <>{loadingComponent}</>;
     return (
-      <div className={`p-8 text-center text-xs text-[#626660] animate-pulse bg-[#131618] rounded-2xl border border-[rgba(241,239,234,0.08)] flex flex-col items-center justify-center space-y-3 ${className}`}>
-        <div className="size-6 rounded-full border-2 border-[rgba(241,239,234,0.15)] border-t-[#F1EFEA] animate-spin" />
-        <p className="font-mono text-[11px] text-[#9A9D96]">Loading data...</p>
+      <div className={`p-8 text-center text-xs text-muted-foreground animate-pulse bg-card rounded-lg border border-border flex flex-col items-center justify-center space-y-3 ${className}`}>
+        <div className="size-6 rounded-full border-2 border-border border-t-[#F1EFEA] animate-spin" />
+        <p className="font-mono text-[11px] text-muted-foreground">Loading data...</p>
       </div>
     );
   }
@@ -52,21 +52,21 @@ export function DataState({
         : "Failed to load data from server.";
 
     return (
-      <div className={`p-8 rounded-2xl border border-rose-500/20 bg-rose-500/5 text-center space-y-3.5 backdrop-blur-xl ${className}`}>
-        <div className="size-10 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto text-rose-400">
+      <div className={`p-8 rounded-lg border border-rose-500/20 bg-rose-500/5 text-center space-y-3.5 backdrop-blur-xl ${className}`}>
+        <div className="size-10 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto text-rose-700 dark:text-rose-400">
           <AlertCircle className="size-5" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F1EFEA]">Unable to Load Data</h3>
-          <p className="text-xs text-[#9A9D96] max-w-sm mx-auto">{errorMessage}</p>
+          <h3 className="text-sm font-semibold text-foreground">Unable to Load Data</h3>
+          <p className="text-xs text-muted-foreground max-w-sm mx-auto">{errorMessage}</p>
         </div>
         {onRetry && (
           <Button
             size="sm"
             onClick={onRetry}
-            className="h-8 px-3.5 rounded-xl bg-[#22272B] hover:bg-[#2A3035] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="h-8 px-3.5 rounded-xl bg-muted hover:bg-accent text-foreground border border-border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
           >
-            <RefreshCw className="size-3.5 text-[#9A9D96]" />
+            <RefreshCw className="size-3.5 text-muted-foreground" />
             <span>Try Again</span>
           </Button>
         )}
@@ -77,13 +77,13 @@ export function DataState({
   // 3. Empty State
   if (empty) {
     return (
-      <div className={`p-8 rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#131618] text-center space-y-3.5 backdrop-blur-xl ${className}`}>
-        <div className="size-10 rounded-full bg-[#1A1E21] border border-[rgba(241,239,234,0.08)] flex items-center justify-center mx-auto text-[#626660]">
+      <div className={`p-8 rounded-lg border border-border bg-card text-center space-y-3.5 backdrop-blur-xl ${className}`}>
+        <div className="size-10 rounded-full bg-secondary border border-border flex items-center justify-center mx-auto text-muted-foreground">
           <EmptyIcon className="size-5" />
         </div>
         <div className="space-y-1">
-          <h3 className="text-sm font-semibold text-[#F1EFEA]">{emptyTitle}</h3>
-          <p className="text-xs text-[#9A9D96] max-w-sm mx-auto">{emptyDescription}</p>
+          <h3 className="text-sm font-semibold text-foreground">{emptyTitle}</h3>
+          <p className="text-xs text-muted-foreground max-w-sm mx-auto">{emptyDescription}</p>
         </div>
         {emptyAction && <div className="pt-1">{emptyAction}</div>}
       </div>
@@ -104,13 +104,13 @@ export function TableSkeleton({
   className?: string;
 }) {
   return (
-    <div className={`rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] overflow-hidden ${className}`}>
+    <div className={`rounded-lg border border-border border-t-[rgba(241,239,234,0.14)] bg-card overflow-hidden ${className}`}>
       {/* Header Row */}
-      <div className="h-10 bg-[#1A1E21]/60 border-b border-[rgba(241,239,234,0.07)] px-4 flex items-center gap-4">
+      <div className="h-10 bg-secondary/60 border-b border-border px-4 flex items-center gap-4">
         {Array.from({ length: cols }).map((_, i) => (
           <div
             key={i}
-            className="h-3 rounded-md bg-[rgba(241,239,234,0.08)] animate-pulse"
+            className="h-3 rounded-md bg-border animate-pulse"
             style={{ width: i === 0 ? "35%" : i === cols - 1 ? "15%" : "20%" }}
           />
         ))}
@@ -122,7 +122,7 @@ export function TableSkeleton({
             {Array.from({ length: cols }).map((_, c) => (
               <div
                 key={c}
-                className="h-3.5 rounded-md bg-[rgba(241,239,234,0.05)]"
+                className="h-3.5 rounded-md bg-border"
                 style={{ width: c === 0 ? "35%" : c === cols - 1 ? "15%" : "20%" }}
               />
             ))}
@@ -145,16 +145,16 @@ export function CardListSkeleton({
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="p-4 rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] space-y-3 animate-pulse"
+          className="p-4 rounded-lg border border-border border-t-[rgba(241,239,234,0.14)] bg-card space-y-3 animate-pulse"
         >
           <div className="flex items-center justify-between gap-3">
-            <div className="h-4 w-40 rounded-md bg-[rgba(241,239,234,0.08)]" />
-            <div className="h-4 w-16 rounded-full bg-[rgba(241,239,234,0.06)]" />
+            <div className="h-4 w-40 rounded-md bg-border" />
+            <div className="h-4 w-16 rounded-full bg-border" />
           </div>
-          <div className="h-3 w-3/4 rounded-md bg-[rgba(241,239,234,0.04)]" />
-          <div className="flex items-center justify-between pt-2 border-t border-[rgba(241,239,234,0.07)]">
-            <div className="h-3 w-20 rounded-md bg-[rgba(241,239,234,0.05)]" />
-            <div className="h-6 w-24 rounded-lg bg-[rgba(241,239,234,0.06)]" />
+          <div className="h-3 w-3/4 rounded-md bg-border" />
+          <div className="flex items-center justify-between pt-2 border-t border-border">
+            <div className="h-3 w-20 rounded-md bg-border" />
+            <div className="h-6 w-24 rounded-lg bg-border" />
           </div>
         </div>
       ))}

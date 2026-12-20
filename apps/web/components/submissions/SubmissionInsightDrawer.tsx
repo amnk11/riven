@@ -85,36 +85,36 @@ export function SubmissionInsightDrawer({ open, onOpenChange, submission }: Subm
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent className="bg-[#0D0F10] border-white/10 text-[#F1EFEA] w-full sm:max-w-md md:max-w-lg overflow-y-auto">
+      <SheetContent className="bg-background border-border text-foreground w-full sm:max-w-md md:max-w-lg overflow-y-auto">
         <SheetHeader className="mb-6">
-          <SheetTitle className="text-xl text-[#F1EFEA] flex items-center gap-2">
-            <Brain className="h-5 w-5 text-indigo-400" />
+          <SheetTitle className="text-xl text-foreground flex items-center gap-2">
+            <Brain className="h-5 w-5 text-indigo-700 dark:text-indigo-400" />
             AI Submission Profile
           </SheetTitle>
-          <div className="text-sm text-[#9A9D96]">
+          <div className="text-sm text-muted-foreground">
             {submission.respondentName ? `${submission.respondentName} • ` : ""}
             {format(new Date(submission.createdAt || submission.submittedDate || Date.now()), "PPpp")}
           </div>
         </SheetHeader>
 
         {isFetchingInsight ? (
-          <div className="bg-[#131618] border border-white/10 rounded-xl p-8 text-center space-y-3">
-            <Loader2 className="h-6 w-6 text-indigo-400 animate-spin mx-auto" />
-            <p className="text-xs text-[#9A9D96] font-mono">Loading insights...</p>
+          <div className="bg-card border border-border rounded-xl p-8 text-center space-y-3">
+            <Loader2 className="h-6 w-6 text-indigo-700 dark:text-indigo-400 animate-spin mx-auto" />
+            <p className="text-xs text-muted-foreground font-mono">Loading insights...</p>
           </div>
         ) : !currentInsight ? (
-          <div className="bg-[#131618] border border-white/10 rounded-xl p-6 text-center">
+          <div className="bg-card border border-border rounded-xl p-6 text-center">
             <div className="h-10 w-10 rounded-full bg-indigo-500/10 flex items-center justify-center mx-auto mb-3">
-              <FileText className="h-5 w-5 text-indigo-400" />
+              <FileText className="h-5 w-5 text-indigo-700 dark:text-indigo-400" />
             </div>
-            <h4 className="text-base font-medium text-[#F1EFEA] mb-1">No AI Analysis Yet</h4>
-            <p className="text-xs text-[#9A9D96] mb-4">
+            <h4 className="text-base font-medium text-foreground mb-1">No AI Analysis Yet</h4>
+            <p className="text-xs text-muted-foreground mb-4">
               Analyze this individual response for sentiment, executive summary, lead scoring, and spam detection.
             </p>
             <Button
               onClick={handleAnalyze}
               disabled={isAnalyzing}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs h-9 px-4 rounded-lg"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs h-9 px-4 rounded-lg"
             >
               {isAnalyzing ? (
                 <RefreshCw className="mr-2 h-3.5 w-3.5 animate-spin" />
@@ -129,28 +129,28 @@ export function SubmissionInsightDrawer({ open, onOpenChange, submission }: Subm
               <div className="bg-rose-500/10 border border-rose-500/20 rounded-lg p-4 flex gap-3">
                 <ShieldAlert className="h-5 w-5 text-rose-500 shrink-0" />
                 <div>
-                  <h4 className="text-sm font-semibold text-rose-400">Potential Spam Detected</h4>
-                  <p className="text-sm text-rose-300/80 mt-1">{currentInsight.spamReason || "This submission exhibits characteristics of spam."}</p>
+                  <h4 className="text-sm font-semibold text-rose-700 dark:text-rose-400">Potential Spam Detected</h4>
+                  <p className="text-sm text-rose-700 dark:text-rose-300/80 mt-1">{currentInsight.spamReason || "This submission exhibits characteristics of spam."}</p>
                 </div>
               </div>
             )}
 
             {/* Quick Stats */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-[#131618] border border-white/10 rounded-lg p-4">
-                <div className="text-xs text-[#9A9D96] mb-2 font-medium uppercase tracking-wider">Sentiment</div>
+              <div className="bg-card border border-border rounded-lg p-4">
+                <div className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider">Sentiment</div>
                 <SentimentBadge sentiment={currentInsight.sentiment || "NEUTRAL"} score={currentInsight.sentimentScore} />
               </div>
               
-              <div className="bg-[#131618] border border-white/10 rounded-lg p-4">
-                <div className="text-xs text-[#9A9D96] mb-2 font-medium uppercase tracking-wider flex items-center gap-1.5">
+              <div className="bg-card border border-border rounded-lg p-4">
+                <div className="text-xs text-muted-foreground mb-2 font-medium uppercase tracking-wider flex items-center gap-1.5">
                   <Activity className="h-3.5 w-3.5" /> Lead Score
                 </div>
                 <div className="flex items-end gap-2">
-                  <span className="text-2xl font-bold text-[#F1EFEA]">{currentInsight.leadScore || 0}</span>
-                  <span className="text-sm text-[#626660] mb-1">/ 100</span>
+                  <span className="text-2xl font-bold text-foreground">{currentInsight.leadScore || 0}</span>
+                  <span className="text-sm text-muted-foreground mb-1">/ 100</span>
                 </div>
-                <div className="h-1.5 w-full bg-[#1A1E21] rounded-full mt-2 overflow-hidden">
+                <div className="h-1.5 w-full bg-secondary rounded-full mt-2 overflow-hidden">
                   <div 
                     className="h-full bg-indigo-500 rounded-full"
                     style={{ width: `${currentInsight.leadScore || 0}%` }}
@@ -161,8 +161,8 @@ export function SubmissionInsightDrawer({ open, onOpenChange, submission }: Subm
 
             {/* Executive Summary */}
             <div>
-              <h3 className="text-sm font-semibold text-[#F1EFEA] mb-3">Executive Summary</h3>
-              <div className="bg-[#131618] border border-white/10 rounded-lg p-4 text-sm text-[#9A9D96] leading-relaxed">
+              <h3 className="text-sm font-semibold text-foreground mb-3">Executive Summary</h3>
+              <div className="bg-card border border-border rounded-lg p-4 text-sm text-muted-foreground leading-relaxed">
                 {currentInsight.summary || "No summary available."}
               </div>
             </div>
@@ -173,12 +173,12 @@ export function SubmissionInsightDrawer({ open, onOpenChange, submission }: Subm
               if (!tagsList || tagsList.length === 0) return null;
               return (
                 <div>
-                  <h3 className="text-sm font-semibold text-[#F1EFEA] mb-3 flex items-center gap-1.5">
-                    <Hash className="h-4 w-4 text-[#9A9D96]" /> Key Tags
+                  <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-1.5">
+                    <Hash className="h-4 w-4 text-muted-foreground" /> Key Tags
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {tagsList.map((tag: string, i: number) => (
-                      <span key={i} className="inline-flex items-center bg-[#1A1E21] border border-white/10 rounded-md px-2.5 py-1 text-xs text-[#F1EFEA]">
+                      <span key={i} className="inline-flex items-center bg-secondary border border-border rounded-md px-2.5 py-1 text-xs text-foreground">
                         {tag}
                       </span>
                     ))}
@@ -190,12 +190,12 @@ export function SubmissionInsightDrawer({ open, onOpenChange, submission }: Subm
             {/* Submission Answers Review */}
             {submission.values && submission.values.length > 0 && (
               <div>
-                <h3 className="text-sm font-semibold text-[#F1EFEA] mb-3">Submitted Answers</h3>
+                <h3 className="text-sm font-semibold text-foreground mb-3">Submitted Answers</h3>
                 <div className="space-y-2">
                   {submission.values.map((v: SubmissionValueRecord, i: number) => (
-                    <div key={i} className="bg-[#131618] border border-white/10 rounded-lg p-3">
-                      <div className="text-xs text-[#9A9D96] mb-1">{v.label || `Question #${i + 1}`}</div>
-                      <div className="text-sm text-[#F1EFEA]">{v.value || "—"}</div>
+                    <div key={i} className="bg-card border border-border rounded-lg p-3">
+                      <div className="text-xs text-muted-foreground mb-1">{v.label || `Question #${i + 1}`}</div>
+                      <div className="text-sm text-foreground">{v.value || "—"}</div>
                     </div>
                   ))}
                 </div>

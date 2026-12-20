@@ -38,7 +38,7 @@ export function SecurityFAQ() {
         return (
           <div
             key={faq.question}
-            className="group overflow-hidden rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#131618] backdrop-blur-xl transition-all duration-300 ease-out hover:border-[rgba(241,239,234,0.18)] hover:bg-[#1A1E21]"
+            className="group overflow-hidden rounded-lg border border-border bg-card backdrop-blur-xl transition-all duration-300 ease-out hover:border-input hover:bg-secondary"
           >
             <button
               type="button"
@@ -47,14 +47,14 @@ export function SecurityFAQ() {
               aria-controls={contentId}
               className="flex w-full items-center justify-between gap-5 p-6 text-left sm:p-7 cursor-pointer"
             >
-              <span className="flex items-center gap-3 text-base font-semibold tracking-tight text-[#F1EFEA]">
-                <ShieldCheck className="size-5 shrink-0 text-[#9A9D96] group-hover:text-[#F1EFEA] transition-colors" />
+              <span className="flex items-center gap-3 text-base font-semibold tracking-tight text-foreground">
+                <ShieldCheck className="size-5 shrink-0 text-muted-foreground group-hover:text-foreground transition-colors" />
                 {faq.question}
               </span>
               <motion.span
                 animate={{ rotate: isOpen ? 180 : 0 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#9A9D96] transition-colors group-hover:border-[rgba(241,239,234,0.18)] group-hover:text-[#F1EFEA]"
+                className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground"
               >
                 <ChevronDown className="size-4" strokeWidth={1.8} />
               </motion.span>
@@ -70,7 +70,7 @@ export function SecurityFAQ() {
                   transition={{ duration: 0.25, ease: "easeOut" }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-[rgba(241,239,234,0.07)] px-6 py-5 text-sm leading-relaxed text-[#9A9D96] sm:px-7 sm:py-6">
+                  <div className="border-t border-border px-6 py-5 text-sm leading-relaxed text-muted-foreground sm:px-7 sm:py-6">
                     <p>{faq.answer}</p>
                   </div>
                 </motion.div>

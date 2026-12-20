@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import LandingNavbar from "~/components/navbar";
 import Footer from "~/components/footer";
-import AmbientBackground from "~/components/AmbientBackground";
 import { CheckCircle2 } from "lucide-react";
 import { BreadcrumbSchema } from "~/components/seo-schemas";
 
@@ -30,22 +29,21 @@ export const metadata: Metadata = {
 export default function FeaturesPage() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      <AmbientBackground />
       <div className="relative z-10">
         <LandingNavbar />
         <BreadcrumbSchema items={[{ name: "Features", item: `${siteUrl}/features` }]} />
         
         <main className="mx-auto w-full max-w-5xl px-6 pt-32 pb-24 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-6">
-            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
-              Everything you need to build better forms.
+          <div className="studio-intro">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+              From a blank page to a published form.
             </h1>
-            <p className="text-lg text-neutral-400">
-              No bloated enterprise features. Just a fast, reliable tool for creating forms that look exactly how you want them to.
+            <p className="text-lg text-muted-foreground">
+              Arrange fields, map the paths between questions, and choose how your form looks and feels.
             </p>
           </div>
 
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 gap-x-14 md:grid-cols-2">
             <FeatureSection 
               title="Design & Layout"
               description="Make your form match your brand without writing custom CSS overrides."
@@ -104,15 +102,15 @@ export default function FeaturesPage() {
 
 function FeatureSection({ title, description, features }: { title: string, description: string, features: string[] }) {
   return (
-    <div className="space-y-6 p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md">
+    <div className="space-y-5 py-8 border-t border-border">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-white">{title}</h2>
-        <p className="text-sm text-neutral-400">{description}</p>
+        <h2 className="text-2xl font-bold text-foreground">{title}</h2>
+        <p className="text-sm text-muted-foreground">{description}</p>
       </div>
       <ul className="space-y-4">
         {features.map((feature, idx) => (
-          <li key={idx} className="flex items-start gap-3 text-sm text-neutral-300">
-            <CheckCircle2 className="size-5 text-emerald-500 shrink-0 mt-0.5" />
+          <li key={idx} className="flex items-start gap-3 text-sm text-muted-foreground">
+            <CheckCircle2 className="size-5 text-studio-brand shrink-0 mt-0.5" />
             <span>{feature}</span>
           </li>
         ))}

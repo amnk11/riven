@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
-import AmbientBackground from "~/components/AmbientBackground";
 import LandingNavbar from "~/components/navbar";
 import Footer from "~/components/footer";
 import { BreadcrumbSchema } from "~/components/seo-schemas";
@@ -98,13 +97,12 @@ export default async function TemplatePage({ params }: PageProps) {
         ]}
       />
       
-      <AmbientBackground />
       <div className="relative z-10">
         <LandingNavbar />
         
         <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 pt-24 sm:pt-32 pb-16 lg:px-8">
           
-          <Link href="/templates" className="inline-flex items-center gap-2 text-[#9A9D96] hover:text-[#F1EFEA] text-sm mb-8 transition-colors">
+          <Link href="/templates" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground text-sm mb-8 transition-colors">
             <ArrowLeft className="size-4" />
             Back to all templates
           </Link>
@@ -114,39 +112,39 @@ export default async function TemplatePage({ params }: PageProps) {
             {/* Left side: Information */}
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-11 mb-4">
+                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground mt-11 mb-4">
                   {template.name}
                 </h1>
-                <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
+                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                   {template.description}
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl border border-[rgba(241,239,234,0.08)] bg-sumi-surface space-y-4">
-                <h3 className="text-sm font-bold text-[#F1EFEA] uppercase tracking-wider">Template Features</h3>
+              <div className="p-6 rounded-lg border border-border bg-card space-y-4">
+                <h3 className="text-sm font-bold text-foreground uppercase tracking-wider">Template Features</h3>
                 <ul className="space-y-3">
-                  <li className="flex items-start gap-3 text-sm text-[#9A9D96]">
-                    <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <span>{template.fields.length} pre-configured fields</span>
                   </li>
-                  <li className="flex items-start gap-3 text-sm text-[#9A9D96]">
-                    <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <span>Uses the {template.theme.accentBadge} design system</span>
                   </li>
-                  <li className="flex items-start gap-3 text-sm text-[#9A9D96]">
-                    <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <li className="flex items-start gap-3 text-sm text-muted-foreground">
+                    <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                     <span>Estimated completion time: {template.estimatedTime}</span>
                   </li>
                 </ul>
 
                 <Link
                   href="/dashboard" 
-                  className="mt-6 w-full h-12 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-sm flex items-center justify-center gap-2 hover:bg-white transition-colors"
+                  className="mt-6 w-full h-12 rounded-xl bg-primary text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
                 >
                   <span>Use this Template</span>
                   <ArrowRight className="size-4" />
                 </Link>
-                <p className="text-center text-xs text-neutral-500 mt-2">
+                <p className="text-center text-xs text-muted-foreground mt-2">
                   100% free. Customize fields, colors, and logic later.
                 </p>
               </div>
@@ -154,14 +152,14 @@ export default async function TemplatePage({ params }: PageProps) {
             </div>
 
             {/* Right side: Live Preview */}
-            <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[rgba(241,239,234,0.1)] shadow-2xl bg-[#0D0F10]">
-              <div className="h-10 bg-[#1A1E21] border-b border-[rgba(241,239,234,0.08)] flex items-center px-4 gap-2">
+            <div className="lg:col-span-7 rounded-lg overflow-hidden border border-border shadow-md bg-background">
+              <div className="h-10 bg-secondary border-b border-border flex items-center px-4 gap-2">
                 <div className="flex gap-1.5">
                   <div className="size-2.5 rounded-full bg-[#ef4444] opacity-80" />
                   <div className="size-2.5 rounded-full bg-chart-3 opacity-80" />
                   <div className="size-2.5 rounded-full bg-[#10b981] opacity-80" />
                 </div>
-                <div className="text-xs font-mono text-slate-text mx-auto opacity-70">
+                <div className="text-xs font-mono text-muted-foreground mx-auto opacity-70">
                   Live Preview: {template.name}
                 </div>
               </div>
@@ -174,18 +172,18 @@ export default async function TemplatePage({ params }: PageProps) {
 
           {/* Related Templates */}
           {relatedTemplates.length > 0 && (
-            <div className="mt-24 pt-12 border-t border-sumi-border">
-              <h2 className="text-2xl font-bold text-white mb-8">Related {template.category} Templates</h2>
+            <div className="mt-24 pt-12 border-t border-border">
+              <h2 className="text-2xl font-bold text-foreground mb-8">Related {template.category} Templates</h2>
               <div className="grid gap-6 md:grid-cols-3">
                 {relatedTemplates.map((t) => (
                   <Link
                     key={t.id}
                     href={`/templates/${t.id}`}
-                    className="group flex flex-col p-5 rounded-xl border border-[rgba(241,239,234,0.08)] bg-sumi-surface hover:bg-[#1A1E21] hover:border-[rgba(241,239,234,0.15)] transition-all"
+                    className="group flex flex-col p-5 rounded-xl border border-border bg-card hover:bg-secondary hover:border-input transition-all"
                   >
-                    <h3 className="font-bold text-[#F1EFEA] group-hover:text-white mb-2">{t.name}</h3>
-                    <p className="text-xs text-neutral-400 line-clamp-2">{t.description}</p>
-                    <div className="mt-4 pt-4 border-t border-[rgba(241,239,234,0.05)] text-xs text-emerald-400 font-mono flex items-center justify-between">
+                    <h3 className="font-bold text-foreground group-hover:text-foreground mb-2">{t.name}</h3>
+                    <p className="text-xs text-muted-foreground line-clamp-2">{t.description}</p>
+                    <div className="mt-4 pt-4 border-t border-border text-xs text-emerald-700 dark:text-emerald-400 font-mono flex items-center justify-between">
                       <span>{t.fields.length} fields</span>
                       <span>View &rarr;</span>
                     </div>

@@ -159,25 +159,25 @@ export function PublicTemplatesExplorer() {
       {/* ═══════════════════════════════════════════════════════════════════
           DESKTOP: Split-View Studio Layout (lg+)
           ═══════════════════════════════════════════════════════════════════ */}
-      <div className="hidden lg:flex w-full rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.16)] bg-[#131618] backdrop-blur-xl overflow-hidden shadow-2xl" style={{ height: "calc(100vh - 260px)", minHeight: "600px" }}>
+      <div className="hidden lg:flex w-full rounded-lg border border-border bg-card backdrop-blur-xl overflow-hidden shadow-md" style={{ height: "calc(100vh - 260px)", minHeight: "600px" }}>
         {/* ── Left Panel: Template Selector ── */}
-        <div className="w-[400px] shrink-0 border-r border-[rgba(241,239,234,0.08)] flex flex-col bg-[#0D0F10]/50">
+        <div className="w-[400px] shrink-0 border-r border-border flex flex-col bg-background/50">
           {/* Search */}
-          <div className="p-4 border-b border-[rgba(241,239,234,0.07)]">
+          <div className="p-4 border-b border-border">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-[#626660]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
               <Input
                 type="text"
-                placeholder="Search templates..."
+                aria-label="Search templates" placeholder="Search templates…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="h-9 pl-9 bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] text-xs rounded-xl focus:border-[rgba(241,239,234,0.2)]"
+                className="h-9 pl-9 bg-secondary border-border text-foreground placeholder:text-muted-foreground text-xs rounded-xl focus:border-input"
               />
             </div>
           </div>
 
           {/* Mode & Category Filters */}
-          <div className="px-4 py-3 border-b border-[rgba(241,239,234,0.07)] space-y-3">
+          <div className="px-4 py-3 border-b border-border space-y-3">
             {/* Mode Filter */}
             <div className="flex items-center gap-1">
               {(
@@ -193,8 +193,8 @@ export function PublicTemplatesExplorer() {
                   onClick={() => setSelectedModeFilter(key)}
                   className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                     selectedModeFilter === key
-                      ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-                      : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                      ? "bg-muted text-foreground border border-border shadow-xs"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <Icon className="size-3" />
@@ -211,8 +211,8 @@ export function PublicTemplatesExplorer() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`text-[11px] font-medium px-2.5 py-1.5 rounded-lg transition-all shrink-0 border cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-[#F1EFEA] text-[#0D0F10] font-bold border-[#F1EFEA] shadow-xs"
-                      : "bg-[#131618] text-[#9A9D96] border-[rgba(241,239,234,0.08)] hover:text-[#F1EFEA] hover:bg-[#1A1E21]"
+                      ? "bg-primary text-primary-foreground font-bold border-foreground shadow-xs"
+                      : "bg-card text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
                   }`}
                 >
                   {cat}
@@ -225,8 +225,8 @@ export function PublicTemplatesExplorer() {
           <div className="flex-1 overflow-y-auto scrollbar-none">
             {filteredTemplates.length === 0 ? (
               <div className="p-8 text-center">
-                <p className="text-sm font-semibold text-[#F1EFEA]">No templates found</p>
-                <p className="text-xs text-[#9A9D96] mt-1">Try a different search or category.</p>
+                <p className="text-sm font-semibold text-foreground">No templates found</p>
+                <p className="text-xs text-muted-foreground mt-1">Try a different search or category.</p>
               </div>
             ) : (
               filteredTemplates.map((template) => {
@@ -242,25 +242,25 @@ export function PublicTemplatesExplorer() {
                       setSelectedTemplate(template);
                       setThemeOverride(null); // Reset theme override when switching templates
                     }}
-                    className={`w-full text-left px-4 py-3.5 border-b border-[rgba(241,239,234,0.05)] transition-all cursor-pointer group ${
+                    className={`w-full text-left px-4 py-3.5 border-b border-border transition-all cursor-pointer group ${
                       isActive
-                        ? "bg-[#1A1E21] border-l-2 border-l-[#D83A1E]"
-                        : "hover:bg-[#131618] border-l-2 border-l-transparent"
+                        ? "bg-secondary border-l-2 border-l-studio-brand"
+                        : "hover:bg-card border-l-2 border-l-transparent"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <h3
                           className={`text-sm font-bold tracking-tight truncate ${
-                            isActive ? "text-[#F1EFEA]" : "text-[#c5c3be] group-hover:text-[#F1EFEA]"
+                            isActive ? "text-foreground" : "text-muted-foreground group-hover:text-foreground"
                           }`}
                         >
                           {template.name}
                         </h3>
-                        <p className="text-[11px] text-[#9A9D96] line-clamp-1 mt-0.5 leading-relaxed">
+                        <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5 leading-relaxed">
                           {template.description}
                         </p>
-                        <div className="flex items-center gap-2.5 mt-1.5 text-[10px] text-[#626660] font-mono">
+                        <div className="flex items-center gap-2.5 mt-1.5 text-[10px] text-muted-foreground font-mono">
                           <span className="flex items-center gap-1">
                             <Layers className="size-2.5" />
                             {template.fields.length}
@@ -282,13 +282,13 @@ export function PublicTemplatesExplorer() {
                       <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
                         <Badge
                           variant="outline"
-                          className="text-[9px] font-mono border-[rgba(241,239,234,0.08)] text-[#9A9D96] bg-[#1A1E21]"
+                          className="text-[9px] font-mono border-border text-muted-foreground bg-secondary"
                         >
                           {template.category}
                         </Badge>
                         <ChevronRight
                           className={`size-3.5 transition-all ${
-                            isActive ? "text-[#D83A1E]" : "text-[#626660] opacity-0 group-hover:opacity-100"
+                            isActive ? "text-studio-brand" : "text-muted-foreground opacity-0 group-hover:opacity-100"
                           }`}
                         />
                       </div>
@@ -300,8 +300,8 @@ export function PublicTemplatesExplorer() {
           </div>
 
           {/* Theme Switcher */}
-          <div className="border-t border-[rgba(241,239,234,0.08)] p-4 space-y-3 bg-[#0D0F10]/80">
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#9A9D96] uppercase tracking-wider">
+          <div className="border-t border-border p-4 space-y-3 bg-background/80">
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
               <Palette className="size-3" />
               <span>Switch Theme</span>
             </div>
@@ -313,8 +313,8 @@ export function PublicTemplatesExplorer() {
                   onClick={() => handleThemeSwitch(opt.id)}
                   className={`flex flex-col items-center gap-1 px-1.5 py-2 rounded-xl text-center transition-all cursor-pointer border ${
                     activeThemeId === opt.id
-                      ? "bg-[#22272B] border-[rgba(241,239,234,0.18)] text-[#F1EFEA] shadow-xs"
-                      : "border-transparent text-[#9A9D96] hover:bg-[#1A1E21] hover:text-[#F1EFEA]"
+                      ? "bg-muted border-input text-foreground shadow-xs"
+                      : "border-transparent text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                   title={opt.label}
                 >
@@ -326,12 +326,12 @@ export function PublicTemplatesExplorer() {
           </div>
 
           {/* CTA Button */}
-          <div className="p-4 border-t border-[rgba(241,239,234,0.08)] bg-[#0D0F10] space-y-2.5">
+          <div className="p-4 border-t border-border bg-background space-y-2.5">
             <Button
               size="sm"
               disabled={creatingId === selectedTemplate.id}
               onClick={() => handleUseTemplate(selectedTemplate, themeOverride)}
-              className="w-full h-10 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs hover:bg-[#FFFFFF] transition-all shadow-xs cursor-pointer"
+              className="w-full h-10 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-all shadow-xs cursor-pointer"
             >
               {creatingId === selectedTemplate.id ? (
                 <>
@@ -348,7 +348,7 @@ export function PublicTemplatesExplorer() {
             
             <Link
               href={`/templates/${selectedTemplate.id}`}
-              className="w-full h-9 flex items-center justify-center rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#131618] text-[#9A9D96] font-semibold text-[11px] hover:text-[#F1EFEA] hover:bg-[#1A1E21] transition-all cursor-pointer"
+              className="w-full h-9 flex items-center justify-center rounded-xl border border-border bg-card text-muted-foreground font-semibold text-[11px] hover:text-foreground hover:bg-secondary transition-all cursor-pointer"
             >
               View Page Details &rarr;
             </Link>
@@ -370,14 +370,14 @@ export function PublicTemplatesExplorer() {
           ═══════════════════════════════════════════════════════════════════ */}
       <div className="lg:hidden w-full space-y-0">
         {/* Mobile Toggle Tabs */}
-        <div className="flex items-center bg-[#131618] rounded-t-2xl border border-b-0 border-[rgba(241,239,234,0.08)] overflow-hidden">
+        <div className="flex items-center bg-card rounded-t-2xl border border-b-0 border-border overflow-hidden">
           <button
             type="button"
             onClick={() => setMobilePanel("list")}
             className={`flex-1 flex items-center justify-center gap-2 py-3.5 text-xs font-bold transition-all cursor-pointer border-b-2 ${
               mobilePanel === "list"
-                ? "text-[#F1EFEA] border-b-[#D83A1E] bg-[#1A1E21]"
-                : "text-[#9A9D96] border-b-transparent hover:text-[#F1EFEA]"
+                ? "text-foreground border-b-[#D83A1E] bg-secondary"
+                : "text-muted-foreground border-b-transparent hover:text-foreground"
             }`}
           >
             <Layers className="size-3.5" />
@@ -388,8 +388,8 @@ export function PublicTemplatesExplorer() {
             onClick={() => setMobilePanel("preview")}
             className={`flex-1 flex items-center justify-center gap-2 py-3.5 text-xs font-bold transition-all cursor-pointer border-b-2 ${
               mobilePanel === "preview"
-                ? "text-[#F1EFEA] border-b-[#D83A1E] bg-[#1A1E21]"
-                : "text-[#9A9D96] border-b-transparent hover:text-[#F1EFEA]"
+                ? "text-foreground border-b-[#D83A1E] bg-secondary"
+                : "text-muted-foreground border-b-transparent hover:text-foreground"
             }`}
           >
             <Eye className="size-3.5" />
@@ -399,23 +399,23 @@ export function PublicTemplatesExplorer() {
 
         {/* Mobile: Template Selection Panel */}
         {mobilePanel === "list" && (
-          <div className="border border-t-0 border-[rgba(241,239,234,0.08)] bg-[#131618] rounded-b-2xl overflow-hidden">
+          <div className="border border-t-0 border-border bg-card rounded-b-2xl overflow-hidden">
             {/* Search */}
-            <div className="p-3 border-b border-[rgba(241,239,234,0.07)]">
+            <div className="p-3 border-b border-border">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-[#626660]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
                 <Input
                   type="text"
-                  placeholder="Search templates..."
+                  aria-label="Search templates" placeholder="Search templates…"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="h-9 pl-9 bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] text-xs rounded-xl"
+                  className="h-9 pl-9 bg-secondary border-border text-foreground placeholder:text-muted-foreground text-xs rounded-xl"
                 />
               </div>
             </div>
 
             {/* Filters */}
-            <div className="px-3 py-2.5 border-b border-[rgba(241,239,234,0.07)] space-y-2.5">
+            <div className="px-3 py-2.5 border-b border-border space-y-2.5">
               {/* Mode */}
               <div className="flex items-center gap-1">
                 {(
@@ -431,8 +431,8 @@ export function PublicTemplatesExplorer() {
                     onClick={() => setSelectedModeFilter(key)}
                     className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
                       selectedModeFilter === key
-                        ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-                        : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                        ? "bg-muted text-foreground border border-border shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <Icon className="size-3" />
@@ -449,8 +449,8 @@ export function PublicTemplatesExplorer() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`text-[11px] font-medium px-2.5 py-1.5 rounded-lg transition-all shrink-0 border cursor-pointer ${
                       selectedCategory === cat
-                        ? "bg-[#F1EFEA] text-[#0D0F10] font-bold border-[#F1EFEA] shadow-xs"
-                        : "bg-[#131618] text-[#9A9D96] border-[rgba(241,239,234,0.08)] hover:text-[#F1EFEA]"
+                        ? "bg-primary text-primary-foreground font-bold border-foreground shadow-xs"
+                        : "bg-card text-muted-foreground border-border hover:text-foreground"
                     }`}
                   >
                     {cat}
@@ -463,8 +463,8 @@ export function PublicTemplatesExplorer() {
             <div className="max-h-[50vh] overflow-y-auto scrollbar-none">
               {filteredTemplates.length === 0 ? (
                 <div className="p-8 text-center">
-                  <p className="text-sm font-semibold text-[#F1EFEA]">No templates found</p>
-                  <p className="text-xs text-[#9A9D96] mt-1">Try a different search.</p>
+                  <p className="text-sm font-semibold text-foreground">No templates found</p>
+                  <p className="text-xs text-muted-foreground mt-1">Try a different search.</p>
                 </div>
               ) : (
                 filteredTemplates.map((template) => {
@@ -478,22 +478,22 @@ export function PublicTemplatesExplorer() {
                         setThemeOverride(null);
                         setMobilePanel("preview");
                       }}
-                      className={`w-full text-left px-3.5 py-3 border-b border-[rgba(241,239,234,0.05)] transition-all cursor-pointer ${
+                      className={`w-full text-left px-3.5 py-3 border-b border-border transition-all cursor-pointer ${
                         isActive
-                          ? "bg-[#1A1E21] border-l-2 border-l-[#D83A1E]"
-                          : "hover:bg-[#131618] border-l-2 border-l-transparent"
+                          ? "bg-secondary border-l-2 border-l-studio-brand"
+                          : "hover:bg-card border-l-2 border-l-transparent"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="min-w-0 flex-1">
                           <h3
                             className={`text-sm font-bold truncate ${
-                              isActive ? "text-[#F1EFEA]" : "text-[#c5c3be]"
+                              isActive ? "text-foreground" : "text-muted-foreground"
                             }`}
                           >
                             {template.name}
                           </h3>
-                          <div className="flex items-center gap-2 mt-1 text-[10px] text-[#626660] font-mono">
+                          <div className="flex items-center gap-2 mt-1 text-[10px] text-muted-foreground font-mono">
                             <span>{template.fields.length} fields</span>
                             <span>•</span>
                             <span>{template.estimatedTime}</span>
@@ -501,7 +501,7 @@ export function PublicTemplatesExplorer() {
                             <span>{template.category}</span>
                           </div>
                         </div>
-                        <ChevronRight className={`size-4 shrink-0 ${isActive ? "text-[#D83A1E]" : "text-[#626660]"}`} />
+                        <ChevronRight className={`size-4 shrink-0 ${isActive ? "text-studio-brand" : "text-muted-foreground"}`} />
                       </div>
                     </button>
                   );
@@ -513,13 +513,13 @@ export function PublicTemplatesExplorer() {
 
         {/* Mobile: Live Preview Panel */}
         {mobilePanel === "preview" && (
-          <div className="border border-t-0 border-[rgba(241,239,234,0.08)] bg-[#131618] rounded-b-2xl overflow-hidden">
+          <div className="border border-t-0 border-border bg-card rounded-b-2xl overflow-hidden">
             {/* Selected Template Info Bar */}
-            <div className="flex flex-col gap-2 px-3.5 py-2.5 border-b border-[rgba(241,239,234,0.07)] bg-[#0D0F10]/60">
+            <div className="flex flex-col gap-2 px-3.5 py-2.5 border-b border-border bg-background/60">
               <div className="flex items-center justify-between">
                 <div className="min-w-0">
-                  <h3 className="text-xs font-bold text-[#F1EFEA] truncate">{selectedTemplate.name}</h3>
-                  <span className="text-[10px] text-[#9A9D96] font-mono">
+                  <h3 className="text-xs font-bold text-foreground truncate">{selectedTemplate.name}</h3>
+                  <span className="text-[10px] text-muted-foreground font-mono">
                     {selectedTemplate.fields.length} fields • {selectedTemplate.estimatedTime}
                   </span>
                 </div>
@@ -527,7 +527,7 @@ export function PublicTemplatesExplorer() {
                   size="sm"
                   disabled={creatingId === selectedTemplate.id}
                   onClick={() => handleUseTemplate(selectedTemplate, themeOverride)}
-                  className="h-8 px-3 rounded-lg bg-[#F1EFEA] text-[#0D0F10] font-bold text-[11px] hover:bg-white cursor-pointer shrink-0"
+                  className="h-8 px-3 rounded-lg bg-primary text-primary-foreground font-bold text-[11px] hover:bg-primary/90 cursor-pointer shrink-0"
                 >
                   {creatingId === selectedTemplate.id ? (
                     <Loader2 className="size-3 animate-spin" />
@@ -541,14 +541,14 @@ export function PublicTemplatesExplorer() {
               </div>
               <Link
                 href={`/templates/${selectedTemplate.id}`}
-                className="w-full text-center py-1.5 rounded-lg border border-[rgba(241,239,234,0.08)] bg-[#131618] text-[#9A9D96] text-[10px] hover:text-[#F1EFEA]"
+                className="w-full text-center py-1.5 rounded-lg border border-border bg-card text-muted-foreground text-[10px] hover:text-foreground"
               >
                 View SEO Page & Details &rarr;
               </Link>
             </div>
 
             {/* Theme Switcher (Horizontal Scroll) */}
-            <div className="px-3 py-2.5 border-b border-[rgba(241,239,234,0.07)] bg-[#0D0F10]/40">
+            <div className="px-3 py-2.5 border-b border-border bg-background/40">
               <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
                 {THEME_OPTIONS.map((opt) => (
                   <button
@@ -557,8 +557,8 @@ export function PublicTemplatesExplorer() {
                     onClick={() => handleThemeSwitch(opt.id)}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer shrink-0 border ${
                       activeThemeId === opt.id
-                        ? "bg-[#22272B] border-[rgba(241,239,234,0.18)] text-[#F1EFEA] shadow-xs"
-                        : "border-transparent text-[#9A9D96] hover:text-[#F1EFEA]"
+                        ? "bg-muted border-input text-foreground shadow-xs"
+                        : "border-transparent text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     <span>{opt.icon}</span>

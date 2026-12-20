@@ -37,7 +37,7 @@ import { trpc } from "~/trpc/client"
 const chartConfig = {
   responses: {
     label: "Responses",
-    color: "#F1EFEA",
+    color: "var(--studio-brand)",
   },
 } satisfies ChartConfig
 
@@ -81,11 +81,11 @@ export function ChartAreaInteractive() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
     >
-      <Card className="bg-[#131618] border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] text-[#F1EFEA] backdrop-blur-md transform-gpu rounded-2xl shadow-2xl relative overflow-hidden transition-all duration-300">
-        <CardHeader className="flex flex-row items-center justify-between border-b border-[rgba(241,239,234,0.07)] pb-4">
+      <Card className="bg-card border border-border border-t-input text-[var(--studio-brand)] backdrop-blur-md transform-gpu rounded-lg shadow-md relative overflow-hidden transition-all duration-300">
+        <CardHeader className="flex flex-row items-center justify-between border-b border-border pb-4">
           <div>
-            <CardTitle className="text-sm font-bold text-[#F1EFEA] tracking-tight">Form Response Growth</CardTitle>
-            <CardDescription className="text-xs text-[#9A9D96] mt-0.5 font-medium">
+            <CardTitle className="text-sm font-bold text-[var(--studio-brand)] tracking-tight">Form Response Growth</CardTitle>
+            <CardDescription className="text-xs text-[var(--muted-foreground)] mt-0.5 font-medium">
               Daily submission intake and trend analysis
             </CardDescription>
           </div>
@@ -95,24 +95,24 @@ export function ChartAreaInteractive() {
               type="single"
               value={timeRange}
               onValueChange={(val) => val && setTimeRange(val)}
-              className="hidden sm:inline-flex bg-[#22272B] p-0.5 rounded-xl border border-[rgba(241,239,234,0.08)]"
+              className="hidden sm:inline-flex bg-muted p-0.5 rounded-xl border border-border"
             >
-              <ToggleGroupItem value="90d" className="text-xs h-7 px-2.5 rounded-lg data-[state=on]:bg-[#1A1E21] data-[state=on]:text-[#F1EFEA] text-[#9A9D96]">
+              <ToggleGroupItem value="90d" className="text-xs h-7 px-2.5 rounded-lg data-[state=on]:bg-secondary data-[state=on]:text-[var(--studio-brand)] text-[var(--muted-foreground)]">
                 3 Months
               </ToggleGroupItem>
-              <ToggleGroupItem value="30d" className="text-xs h-7 px-2.5 rounded-lg data-[state=on]:bg-[#1A1E21] data-[state=on]:text-[#F1EFEA] text-[#9A9D96]">
+              <ToggleGroupItem value="30d" className="text-xs h-7 px-2.5 rounded-lg data-[state=on]:bg-secondary data-[state=on]:text-[var(--studio-brand)] text-[var(--muted-foreground)]">
                 30 Days
               </ToggleGroupItem>
-              <ToggleGroupItem value="7d" className="text-xs h-7 px-2.5 rounded-lg data-[state=on]:bg-[#1A1E21] data-[state=on]:text-[#F1EFEA] text-[#9A9D96]">
+              <ToggleGroupItem value="7d" className="text-xs h-7 px-2.5 rounded-lg data-[state=on]:bg-secondary data-[state=on]:text-[var(--studio-brand)] text-[var(--muted-foreground)]">
                 7 Days
               </ToggleGroupItem>
             </ToggleGroup>
 
             <Select value={timeRange} onValueChange={setTimeRange}>
-              <SelectTrigger className="sm:hidden h-8 w-[110px] bg-[#22272B] border-[rgba(241,239,234,0.08)] text-xs rounded-xl text-[#F1EFEA]">
+              <SelectTrigger className="sm:hidden h-8 w-[110px] bg-muted border-border text-xs rounded-xl text-[var(--studio-brand)]">
                 <SelectValue placeholder="Time Range" />
               </SelectTrigger>
-              <SelectContent className="bg-[#1A1E21] border-[rgba(241,239,234,0.12)] text-[#F1EFEA] text-xs rounded-xl">
+              <SelectContent className="bg-secondary border-border text-[var(--studio-brand)] text-xs rounded-xl">
                 <SelectItem value="90d">3 Months</SelectItem>
                 <SelectItem value="30d">30 Days</SelectItem>
                 <SelectItem value="7d">7 Days</SelectItem>
@@ -124,12 +124,12 @@ export function ChartAreaInteractive() {
         <CardContent className="px-2 pt-4 sm:px-4 sm:pt-6">
           {totalCount === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 px-4 text-center space-y-3 h-[220px]">
-              <div className="p-3.5 rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#D83A1E]">
+              <div className="p-3.5 rounded-lg border border-border bg-muted text-studio-brand">
                 <BarChart3 className="size-6" />
               </div>
               <div className="space-y-1 max-w-sm">
-                <h4 className="text-sm font-semibold text-[#F1EFEA] tracking-tight">No responses yet</h4>
-                <p className="text-xs text-[#9A9D96] font-normal">
+                <h4 className="text-sm font-semibold text-[var(--studio-brand)] tracking-tight">No responses yet</h4>
+                <p className="text-xs text-[var(--muted-foreground)] font-normal">
                   Share your form to start collecting submissions.
                 </p>
               </div>
@@ -144,24 +144,24 @@ export function ChartAreaInteractive() {
                   <linearGradient id="fillResponses" x1="0" y1="0" x2="0" y2="1">
                     <stop
                       offset="5%"
-                      stopColor="#F1EFEA"
+                      stopColor="var(--studio-brand)"
                       stopOpacity={0.22}
                     />
                     <stop
                       offset="95%"
-                      stopColor="#F1EFEA"
+                      stopColor="var(--studio-brand)"
                       stopOpacity={0.0}
                     />
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} stroke="rgba(241,239,234,0.05)" />
+                <CartesianGrid vertical={false} stroke="var(--border)" />
                 <XAxis
                   dataKey="date"
                   tickLine={false}
                   axisLine={false}
                   tickMargin={8}
                   minTickGap={32}
-                  stroke="#9A9D96"
+                  stroke="var(--muted-foreground)"
                   tickFormatter={(value) => {
                     const date = new Date(value)
                     return date.toLocaleDateString("en-US", {
@@ -189,7 +189,7 @@ export function ChartAreaInteractive() {
                   dataKey="responses"
                   type="monotone"
                   fill="url(#fillResponses)"
-                  stroke="#F1EFEA"
+                  stroke="var(--studio-brand)"
                   strokeWidth={2}
                   isAnimationActive={true}
                   animationDuration={1200}

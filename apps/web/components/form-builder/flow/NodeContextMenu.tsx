@@ -31,16 +31,16 @@ export function NodeContextMenu({
   return (
     <div
       style={{ top: y, left: x }}
-      className="fixed z-50 min-w-[160px] rounded-xl border border-[rgba(241,239,234,0.12)] bg-[#1A1E21] p-1.5 shadow-2xl backdrop-blur-2xl animate-in fade-in zoom-in-95"
+      className="fixed z-50 min-w-[160px] rounded-xl border border-border bg-secondary p-1.5 shadow-md backdrop-blur-2xl animate-in fade-in zoom-in-95"
     >
       <button
         onClick={() => {
           onEdit(nodeId);
           onClose();
         }}
-        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-[#F1EFEA] hover:bg-[#22272B] cursor-pointer"
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-foreground hover:bg-muted cursor-pointer"
       >
-        <Edit3 className="size-3.5 text-[#9A9D96]" />
+        <Edit3 className="size-3.5 text-muted-foreground" />
         <span>Edit Properties</span>
       </button>
 
@@ -49,20 +49,20 @@ export function NodeContextMenu({
           onDuplicate(nodeId);
           onClose();
         }}
-        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-[#F1EFEA] hover:bg-[#22272B] cursor-pointer"
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-foreground hover:bg-muted cursor-pointer"
       >
-        <Copy className="size-3.5 text-[#9A9D96]" />
+        <Copy className="size-3.5 text-muted-foreground" />
         <span>Duplicate Node</span>
       </button>
 
-      <div className="my-1 h-px bg-[rgba(241,239,234,0.08)]" />
+      <div className="my-1 h-px bg-border" />
 
       <button
         onClick={() => {
           onDelete(nodeId);
           onClose();
         }}
-        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-[#D83A1E] hover:bg-[#D83A1E]/10 cursor-pointer"
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-studio-brand hover:bg-studio-brand/10 cursor-pointer"
       >
         <Trash2 className="size-3.5" />
         <span>Delete Node</span>

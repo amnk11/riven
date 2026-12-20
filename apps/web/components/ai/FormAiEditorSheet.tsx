@@ -186,16 +186,16 @@ export function FormAiEditorSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full sm:max-w-md md:max-w-lg p-0 flex flex-col bg-sumi-bg border-l border-sumi-border text-bone-text focus:outline-none"
+        className="w-full sm:max-w-md md:max-w-lg p-0 flex flex-col bg-background border-l border-border text-foreground focus:outline-none"
       >
         {/* Header */}
-        <SheetHeader className="pl-5 pr-14 py-4 border-b border-sumi-border shrink-0">
+        <SheetHeader className="pl-5 pr-14 py-4 border-b border-border shrink-0">
           <div className="flex items-center justify-between gap-3">
             <div className="flex flex-col text-left min-w-0 flex-1">
-              <SheetTitle className="text-sm font-semibold text-bone-text tracking-tight leading-none truncate">
+              <SheetTitle className="text-sm font-semibold text-foreground tracking-tight leading-none truncate">
                 Edit form
               </SheetTitle>
-              <SheetDescription className="text-[11px] text-slate-text truncate max-w-45 sm:max-w-55 mt-1">
+              <SheetDescription className="text-[11px] text-muted-foreground truncate max-w-45 sm:max-w-55 mt-1">
                 {formTitle}
               </SheetDescription>
             </div>
@@ -206,7 +206,7 @@ export function FormAiEditorSheet({
                 size="sm"
                 onClick={handleUndo}
                 disabled={isUndoing}
-                className="h-7 text-[11px] bg-sumi-control border-sumi-border text-ash-text hover:bg-sumi-hover hover:text-bone-text gap-1.5 px-2.5 rounded-lg transition-colors shrink-0"
+                className="h-7 text-[11px] bg-muted border-border text-muted-foreground hover:bg-accent hover:text-foreground gap-1.5 px-2.5 rounded-lg transition-colors shrink-0"
               >
                 {isUndoing ? (
                   <Loader2 className="size-3 animate-spin" />
@@ -236,7 +236,7 @@ export function FormAiEditorSheet({
                             type="button"
                             onClick={() => handleSend(sample)}
                             disabled={isEditing}
-                            className="text-left text-[13px] px-3 py-1.5 rounded-xl border border-sumi-border bg-sumi-card hover:bg-sumi-hover text-ash-text hover:text-bone-text transition-colors cursor-pointer disabled:opacity-40"
+                            className="text-left text-[13px] px-3 py-1.5 rounded-xl border border-border bg-secondary hover:bg-accent text-muted-foreground hover:text-foreground transition-colors cursor-pointer disabled:opacity-40"
                           >
                             {sample}
                           </button>
@@ -256,36 +256,36 @@ export function FormAiEditorSheet({
                       {msg.role === "user" ? (
                         /* User instruction — right-aligned, no bubble */
                         <div className="flex justify-end">
-                          <p className="text-[14px] text-bone-text leading-relaxed max-w-[85%] text-right">
+                          <p className="text-[14px] text-foreground leading-relaxed max-w-[85%] text-right">
                             {msg.content}
                           </p>
                         </div>
                       ) : (
                         /* Diff card */
                         <div className="space-y-3 max-w-[95%]">
-                          <div className="rounded-2xl border border-sumi-border bg-sumi-surface p-4 space-y-4">
+                          <div className="rounded-lg border border-border bg-card p-4 space-y-4">
 
                             {/* Summary */}
-                            <p className="text-[13px] font-medium text-bone-text">
+                            <p className="text-[13px] font-medium text-foreground">
                               {msg.diff?.summary || "Suggested changes"}
                             </p>
 
                             {/* Added Fields */}
                             {msg.diff?.addedFields && msg.diff.addedFields.length > 0 && (
                               <div className="space-y-2 border-l-2 border-emerald-500/40 pl-3">
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400/80 block">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400/80 block">
                                   + Added ({msg.diff.addedFields.length})
                                 </span>
                                 {msg.diff.addedFields.map((added, aIdx: number) => (
                                   <div key={aIdx} className="space-y-0.5">
-                                    <div className="text-[13px] text-ash-text flex items-center justify-between gap-2">
+                                    <div className="text-[13px] text-muted-foreground flex items-center justify-between gap-2">
                                       <span className="truncate">{added.label}</span>
-                                      <span className="text-[10px] font-mono text-slate-text shrink-0 border border-sumi-border px-1.5 rounded bg-sumi-control">
+                                      <span className="text-[10px] font-mono text-muted-foreground shrink-0 border border-border px-1.5 rounded bg-muted">
                                         {added.type}
                                       </span>
                                     </div>
                                     {added.visibilityRules && added.visibilityRules.length > 0 && (
-                                      <p className="text-[11px] text-blue-400/80 font-mono">
+                                      <p className="text-[11px] text-blue-700 dark:text-blue-400/80 font-mono">
                                         Logic: {added.visibilityRules.length} rule{added.visibilityRules.length > 1 ? "s" : ""}
                                       </p>
                                     )}
@@ -297,21 +297,21 @@ export function FormAiEditorSheet({
                             {/* Modified Fields */}
                             {msg.diff?.modifiedFields && msg.diff.modifiedFields.length > 0 && (
                               <div className="space-y-2 border-l-2 border-amber-500/40 pl-3">
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400/80 block">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-amber-700 dark:text-amber-400/80 block">
                                   ~ Modified ({msg.diff.modifiedFields.length})
                                 </span>
                                 {msg.diff.modifiedFields.map((mod, mIdx: number) => (
                                   <div key={mIdx} className="space-y-0.5">
-                                    <div className="text-[13px] text-ash-text flex items-center justify-between gap-2">
+                                    <div className="text-[13px] text-muted-foreground flex items-center justify-between gap-2">
                                       <span className="truncate">{mod.label || mod.key}</span>
                                       {mod.isRequired !== undefined && (
-                                        <span className="text-[10px] text-amber-400/70 font-mono shrink-0">
+                                        <span className="text-[10px] text-amber-700 dark:text-amber-400/70 font-mono shrink-0">
                                           {mod.isRequired ? "Required" : "Optional"}
                                         </span>
                                       )}
                                     </div>
                                     {mod.visibilityRules && mod.visibilityRules.length > 0 && (
-                                      <p className="text-[11px] text-blue-400/80 font-mono">
+                                      <p className="text-[11px] text-blue-700 dark:text-blue-400/80 font-mono">
                                         Logic: {mod.visibilityRules.length} rule{mod.visibilityRules.length > 1 ? "s" : ""}
                                       </p>
                                     )}
@@ -323,11 +323,11 @@ export function FormAiEditorSheet({
                             {/* Removed Fields */}
                             {msg.diff?.removedFieldKeys && msg.diff.removedFieldKeys.length > 0 && (
                               <div className="space-y-1.5 border-l-2 border-red-500/40 pl-3">
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-red-400/80 block">
+                                <span className="text-[10px] font-mono uppercase tracking-widest text-red-700 dark:text-red-400/80 block">
                                   − Removed ({msg.diff.removedFieldKeys.length})
                                 </span>
                                 {msg.diff.removedFieldKeys.map((key: string, rIdx: number) => (
-                                  <p key={rIdx} className="text-[13px] text-slate-text line-through truncate">
+                                  <p key={rIdx} className="text-[13px] text-muted-foreground line-through truncate">
                                     {key}
                                   </p>
                                 ))}
@@ -335,9 +335,9 @@ export function FormAiEditorSheet({
                             )}
 
                             {/* Apply button */}
-                            <div className="pt-2 border-t border-sumi-border">
+                            <div className="pt-2 border-t border-border">
                               {msg.applied ? (
-                                <div className="flex items-center gap-2 text-[13px] text-emerald-400 font-medium py-1">
+                                <div className="flex items-center gap-2 text-[13px] text-emerald-700 dark:text-emerald-400 font-medium py-1">
                                   <Check className="size-3.5" />
                                   <span>Applied</span>
                                 </div>
@@ -366,22 +366,22 @@ export function FormAiEditorSheet({
                   {/* Loading state */}
                   {isEditing && (
                     <MessageScrollerItem messageId="loading-turn" scrollAnchor className="py-2">
-                      <div className="flex items-center gap-3 text-[13px] text-ash-text pl-1">
-                        <Loader2 className="size-3.5 animate-spin text-cinnabar" />
+                      <div className="flex items-center gap-3 text-[13px] text-muted-foreground pl-1">
+                        <Loader2 className="size-3.5 animate-spin text-studio-brand" />
                         <span>Analyzing…</span>
                       </div>
                     </MessageScrollerItem>
                   )}
                 </MessageScrollerContent>
               </MessageScrollerViewport>
-              <MessageScrollerButton className="absolute bottom-6 right-6 size-8 rounded-full border border-sumi-border bg-sumi-card text-bone-text shadow-xl hover:bg-sumi-hover" />
+              <MessageScrollerButton className="absolute bottom-6 right-6 size-8 rounded-full border border-border bg-secondary text-foreground shadow-sm hover:bg-accent" />
             </MessageScroller>
           </MessageScrollerProvider>
         </div>
 
         {/* Input area */}
-        <div className="p-4 sm:p-5 bg-sumi-bg border-t border-sumi-border shrink-0">
-          <div className="flex items-end gap-2 rounded-2xl bg-sumi-card border border-sumi-border p-2 pl-4 focus-within:border-sumi-border-strong transition-all">
+        <div className="p-4 sm:p-5 bg-background border-t border-border shrink-0">
+          <div className="flex items-end gap-2 rounded-lg bg-secondary border border-border p-2 pl-4 focus-within:border-input transition-all">
             <textarea
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
@@ -395,7 +395,7 @@ export function FormAiEditorSheet({
               placeholder="Describe what to change…"
               rows={1}
               aria-label="Edit instruction"
-              className="flex-1 max-h-32 bg-transparent text-[14px] text-bone-text placeholder:text-slate-text/60 focus:outline-none resize-none py-2 scrollbar-none"
+              className="flex-1 max-h-32 bg-transparent text-[14px] text-foreground placeholder:text-muted-foreground/60 focus:outline-none resize-none py-2 scrollbar-none"
             />
 
             <div className="shrink-0 pb-0.5 pr-0.5">

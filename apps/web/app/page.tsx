@@ -52,17 +52,6 @@ export default function Home() {
         media="(max-width: 500px)"
         fetchPriority="high"
       />
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-        try {
-          const theme = localStorage.getItem("riven:page-theme");
-          document.documentElement.dataset.rivenPage = theme === "dark" || theme === "light"
-            ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-        } catch {}
-      `,
-        }}
-      />
       <OrganizationSchema />
       <WebSiteSchema />
       <script

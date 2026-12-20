@@ -168,9 +168,11 @@ export const useAnalyzeSubmission = () => {
   });
 };
 
-function useSubmissionJob(formId: string, kind: "batch" | "digest") {
+function useSubmissionJob(formId: string, kind: "batch" | "digest", enabled = true) {
   const utils = trpc.useUtils();
   const status = trpc.ai.submissionJob.useQuery({formId,kind}, {
+    enabled,
+    retry: false,
     refetchOnMount: "always",
     refetchInterval: query => ["pending","running"].includes(query.state.data?.status ?? "") ? 5000 : false,
   });
@@ -192,10 +194,10 @@ function useSubmissionJob(formId: string, kind: "batch" | "digest") {
     isPending: trigger.isPending || jobStatus === "pending" || jobStatus === "running"};
 }
 
-export const useBatchAnalyze = (formId: string) => useSubmissionJob(formId, "batch");
+export const useBatchAnalyze = (formId: string, enabled = true) => useSubmissionJob(formId, "batch", enabled);
 
 export const useGetFormDigest = (formId: string, options?: { enabled?: boolean }) => {
-  return trpc.ai.getFormDigest.useQuery({ formId }, options);
+  return trpc.ai.getFormDigest.useQuery({ formId }, { ...options, retry: false });
 };
 
 export const useGenerateFormDigest = (formId: string) => useSubmissionJob(formId, "digest");

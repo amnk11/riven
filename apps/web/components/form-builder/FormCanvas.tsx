@@ -43,23 +43,23 @@ export const FormCanvas = React.memo(function FormCanvas({
     <div
       ref={setNodeRef}
       className={`flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 flex flex-col items-center min-h-full transition-all duration-200 ${
-        isOver ? "bg-[#131618]/60 ring-1 ring-[rgba(241,239,234,0.15)]" : ""
+        isOver ? "bg-card/60 ring-1 ring-input" : ""
       }`}
     >
       <div className="w-full max-w-2xl space-y-4">
         {/* Form Title & Description Header Block */}
         <div
           onClick={() => onSelectField(null)}
-          className={`group relative p-5 sm:p-6 md:p-8 rounded-3xl border backdrop-blur-xl transition-all duration-200 cursor-pointer ${
+          className={`group relative p-5 sm:p-6 md:p-8 rounded-xl border backdrop-blur-xl transition-all duration-200 cursor-pointer ${
             isHeaderSelected
-              ? "border-[rgba(241,239,234,0.35)] border-t-[rgba(241,239,234,0.45)] bg-[#1A1E21] ring-1 ring-[rgba(241,239,234,0.2)] shadow-2xl"
-              : "border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#1A1E21] hover:border-[rgba(241,239,234,0.18)]"
+              ? "border-input bg-secondary ring-1 ring-input shadow-md"
+              : "border-border bg-secondary hover:border-input"
           }`}
         >
           {/* Header indicator when selected */}
           {isHeaderSelected && (
-            <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[rgba(241,239,234,0.08)] bg-[#131618] text-[10px] font-medium text-[#F1EFEA]">
-              <span className="size-1.5 rounded-full bg-[#D83A1E]" />
+            <div className="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-border bg-card text-[10px] font-medium text-foreground">
+              <span className="size-1.5 rounded-full bg-studio-brand" />
               <span>Editing Form Settings</span>
             </div>
           )}
@@ -67,7 +67,7 @@ export const FormCanvas = React.memo(function FormCanvas({
           {/* Form Title */}
           <h1
             className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tight transition-colors ${
-              formTitle.trim() ? "text-[#F1EFEA]" : "text-[#626660] font-normal italic"
+              formTitle.trim() ? "text-foreground" : "text-muted-foreground font-normal italic"
             }`}
           >
             {formTitle.trim() || "Untitled Form"}
@@ -76,7 +76,7 @@ export const FormCanvas = React.memo(function FormCanvas({
           {/* Form Description */}
           <p
             className={`mt-2 text-sm leading-relaxed transition-colors ${
-              formDescription.trim() ? "text-[#9A9D96]" : "text-[#626660] italic"
+              formDescription.trim() ? "text-muted-foreground" : "text-muted-foreground italic"
             }`}
           >
             {formDescription.trim() || "Add a short description..."}
@@ -84,31 +84,31 @@ export const FormCanvas = React.memo(function FormCanvas({
         </div>
 
         {isLoading ? (
-          <div className="py-16 text-center text-xs text-[#626660] font-mono animate-pulse">
+          <div className="py-16 text-center text-xs text-muted-foreground font-mono animate-pulse">
             Loading canvas fields...
           </div>
         ) : fields.length === 0 ? (
           /* Empty State */
           <div
-            className={`group relative flex flex-col items-center justify-center p-12 text-center rounded-3xl border border-dashed backdrop-blur-xl transition-all duration-300 ${
+            className={`group relative flex flex-col items-center justify-center p-12 text-center rounded-xl border border-dashed backdrop-blur-xl transition-all duration-300 ${
               isOver
-                ? "border-[rgba(241,239,234,0.3)] bg-[#131618] ring-1 ring-[rgba(241,239,234,0.2)] scale-[1.01]"
-                : "border-[rgba(241,239,234,0.1)] bg-[#131618]/70 hover:border-[rgba(241,239,234,0.2)] hover:bg-[#131618]"
+                ? "border-input bg-card ring-1 ring-input scale-[1.01]"
+                : "border-border bg-card/70 hover:border-input hover:bg-card"
             }`}
           >
-            <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#D83A1E] group-hover:scale-105 transition-all duration-300 shadow-inner">
+            <div className="mb-4 flex size-12 items-center justify-center rounded-lg border border-border bg-muted text-studio-brand group-hover:scale-105 transition-all duration-300 shadow-inner">
               <MousePointerClick className="size-5" />
             </div>
 
-            <h3 className="text-base font-bold text-[#F1EFEA] tracking-tight mb-1">
+            <h3 className="text-base font-bold text-foreground tracking-tight mb-1">
               Start Building Your Form
             </h3>
-            <p className="text-xs text-[#9A9D96] max-w-sm leading-relaxed mb-4">
+            <p className="text-xs text-muted-foreground max-w-sm leading-relaxed mb-4">
               Add fields from the palette, then click or tap a field card to edit its properties.
             </p>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[11px] text-[#9A9D96]">
-              <Layers className="size-3 text-[#9A9D96]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-secondary text-[11px] text-muted-foreground">
+              <Layers className="size-3 text-muted-foreground" />
               <span>Supports visual reordering &amp; live properties</span>
             </div>
           </div>

@@ -12,13 +12,12 @@ import {
   Check,
   ChevronDown,
   Menu,
-  Moon,
-  Sun,
   List,
   Workflow,
   Pencil,
   X,
 } from "lucide-react";
+import { ThemeToggle } from "~/components/ThemeToggle";
 import { saveInquiry } from "./inquiry-handoff";
 import { HostPreview } from "./HostPreview";
 import { Workbench } from "./Workbench";
@@ -49,18 +48,6 @@ function Mark() {
 export function Landing() {
   const { data: session } = authClient.useSession();
   const [brief, setBrief] = useState(initialBrief);
-  useEffect(() => {
-    const root = document.documentElement;
-    if (root.dataset.rivenPage) return;
-    const system = matchMedia("(prefers-color-scheme: dark)");
-    root.dataset.rivenPage = system.matches ? "dark" : "light";
-    try {
-      const saved = localStorage.getItem("riven:page-theme");
-      if (saved === "light" || saved === "dark") root.dataset.rivenPage = saved;
-    } catch {
-      // Keep the device preference.
-    }
-  }, []);
   const [listView, setListView] = useState(false);
   const followUp = brief.branching ? brief.prompts[brief.project] : generalQuestion;
   const response = brief.answers[brief.branching ? brief.project : "general"].trim();
@@ -170,27 +157,7 @@ export function Landing() {
           ))}
         </nav>
         <div className="rv-header-actions">
-          <button
-            className="rv-mode"
-            aria-label="Switch landing page theme"
-            onClick={(event) => {
-              const root = document.documentElement;
-              const dark = getComputedStyle(event.currentTarget).colorScheme === "dark";
-              root.dataset.rivenPage = dark ? "light" : "dark";
-              try {
-                localStorage.setItem("riven:page-theme", root.dataset.rivenPage);
-              } catch {
-                // The switch still works when storage is disabled.
-              }
-            }}
-          >
-            <Moon size={18} aria-hidden="true" />
-            <Sun size={19} aria-hidden="true" />
-            <span className="rv-sr" aria-live="polite">
-              <span>Light mode</span>
-              <span>Dark mode</span>
-            </span>
-          </button>
+          <ThemeToggle />
           {!session?.user && (
             <a className="rv-signin" href="/login">
               Sign in

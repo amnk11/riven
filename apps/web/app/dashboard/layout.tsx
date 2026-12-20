@@ -11,9 +11,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!session) redirect("/login");
 
   return (
-    <div className="flex flex-col lg:flex-row h-dvh lg:h-screen w-full max-w-full overflow-hidden bg-[#0D0F10] text-[#F1EFEA] selection:bg-white/20 relative">
+    <div className="studio-workspace flex flex-col lg:flex-row h-dvh lg:h-screen w-full max-w-full overflow-hidden bg-background text-foreground selection:bg-secondary relative">
       <AppSidebar />
-      <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#0D0F10] relative z-10">
+      <div className="flex-1 flex flex-col h-full overflow-hidden bg-background relative z-10">
         {children}
       </div>
     </div>

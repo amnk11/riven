@@ -151,16 +151,16 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
   const activeTemplates = currentMode === "conversational" ? conversationalTemplates : classicTemplates;
 
   return (
-    <aside className="w-80 shrink-0 border-l border-[rgba(241,239,234,0.07)] bg-[#131618] backdrop-blur-2xl h-full flex flex-col overflow-hidden">
+    <aside className="w-80 shrink-0 border-l border-border bg-card backdrop-blur-2xl h-full flex flex-col overflow-hidden">
       {/* Panel Header */}
-      <div className="p-4 border-b border-[rgba(241,239,234,0.07)] flex items-center justify-between">
+      <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex size-7 items-center justify-center rounded-lg border border-[rgba(241,239,234,0.1)] bg-[#1A1E21] text-[#D83A1E]">
+          <div className="flex size-7 items-center justify-center rounded-lg border border-border bg-secondary text-studio-brand">
             <Sliders className="size-4" />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-xs font-bold text-[#F1EFEA] truncate">Form Settings</span>
-            <span className="text-[10px] text-[#626660] font-mono uppercase">
+            <span className="text-xs font-bold text-foreground truncate">Form Settings</span>
+            <span className="text-[10px] text-muted-foreground font-mono uppercase">
               General Config
             </span>
           </div>
@@ -171,40 +171,40 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
       <div className="flex-1 overflow-y-auto p-4 space-y-5 scrollbar-thin scrollbar-thumb-[#22272B] text-xs">
         {/* Form Title Input */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-[#F1EFEA] flex items-center gap-1.5">
-            <FileText className="size-3.5 text-[#9A9D96]" />
+          <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+            <FileText className="size-3.5 text-muted-foreground" />
             <span>Form Title</span>
           </Label>
           <Input
             value={title}
             onChange={(e) => handleTitleChange(e.target.value)}
-            placeholder="Untitled Form"
-            className="h-8 text-base md:text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] rounded-lg focus-visible:border-[rgba(241,239,234,0.3)]"
+            aria-label="Form title" placeholder="Untitled form"
+            className="h-8 text-base md:text-xs bg-secondary border-border text-foreground placeholder:text-muted-foreground rounded-lg focus-visible:border-input"
           />
-          <p className="text-[10px] text-[#626660]">
+          <p className="text-[10px] text-muted-foreground">
             Main heading displayed on the canvas and public form page
           </p>
         </div>
 
         {/* Form Description Textarea */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-[#F1EFEA]">Form Description</Label>
+          <Label className="text-xs font-semibold text-foreground">Form Description</Label>
           <Textarea
             value={description}
             onChange={(e) => handleDescriptionChange(e.target.value)}
-            placeholder="Add a short description..."
-            className="text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] rounded-lg resize-none h-20 focus-visible:border-[rgba(241,239,234,0.3)]"
+            aria-label="Form description" placeholder="Add a short description…"
+            className="text-xs bg-secondary border-border text-foreground placeholder:text-muted-foreground rounded-lg resize-none h-20 focus-visible:border-input"
           />
-          <p className="text-[10px] text-[#626660]">
+          <p className="text-[10px] text-muted-foreground">
             Subtext displayed directly beneath the form title
           </p>
         </div>
 
         {/* Presentation Mode Selector */}
-        <div className="space-y-2 pt-3 border-t border-[rgba(241,239,234,0.07)]">
-          <Label className="text-xs font-semibold text-[#F1EFEA] flex items-center justify-between">
+        <div className="space-y-2 pt-3 border-t border-border">
+          <Label className="text-xs font-semibold text-foreground flex items-center justify-between">
             <span>Presentation Mode</span>
-            <span className="text-[10px] font-mono text-[#626660] uppercase">{currentMode}</span>
+            <span className="text-[10px] font-mono text-muted-foreground uppercase">{currentMode}</span>
           </Label>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -212,8 +212,8 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
               onClick={() => handlePresentationModeChange("classic")}
               className={`p-2.5 rounded-xl border text-center flex items-center justify-center transition-all cursor-pointer ${
                 currentMode === "classic"
-                  ? "bg-[#F1EFEA] border-[#F1EFEA] text-[#0D0F10] font-bold shadow-xs"
-                  : "bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+                  ? "bg-primary border-foreground text-primary-foreground font-bold shadow-xs"
+                  : "bg-secondary border-border text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
               <span className="text-xs font-semibold">Classic</span>
@@ -224,8 +224,8 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
               onClick={() => handlePresentationModeChange("conversational")}
               className={`p-2.5 rounded-xl border text-center flex items-center justify-center transition-all cursor-pointer ${
                 currentMode === "conversational"
-                  ? "bg-[#F1EFEA] border-[#F1EFEA] text-[#0D0F10] font-bold shadow-xs"
-                  : "bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+                  ? "bg-primary border-foreground text-primary-foreground font-bold shadow-xs"
+                  : "bg-secondary border-border text-muted-foreground hover:text-foreground hover:bg-muted"
               }`}
             >
               <span className="text-xs font-semibold">Conversational</span>
@@ -234,8 +234,8 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
         </div>
 
         {/* Visual Template Selector */}
-        <div className="space-y-2 pt-3 border-t border-[rgba(241,239,234,0.07)]">
-          <Label className="text-xs font-semibold text-[#F1EFEA] flex items-center justify-between">
+        <div className="space-y-2 pt-3 border-t border-border">
+          <Label className="text-xs font-semibold text-foreground flex items-center justify-between">
             <span>Visual Template Layout</span>
           </Label>
           <div className="space-y-1.5">
@@ -248,12 +248,12 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
                   onClick={() => handleTemplateChange(tpl.id)}
                   className={`w-full p-2.5 rounded-xl border text-left flex items-center justify-between transition-all cursor-pointer ${
                     active
-                      ? "bg-[#22272B] border-[rgba(241,239,234,0.3)] text-[#F1EFEA] font-semibold shadow-xs"
-                      : "bg-[#1A1E21] border-[rgba(241,239,234,0.07)] text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+                      ? "bg-muted border-input text-foreground font-semibold shadow-xs"
+                      : "bg-secondary border-border text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
                   <span className="text-xs font-medium">{tpl.label}</span>
-                  {active && <Check className="size-3.5 text-[#F1EFEA] shrink-0" />}
+                  {active && <Check className="size-3.5 text-foreground shrink-0" />}
                 </button>
               );
             })}
@@ -262,8 +262,8 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
       </div>
 
       {/* Footer Note */}
-      <div className="p-3 border-t border-[rgba(241,239,234,0.07)] bg-[#131618] text-[10px] font-mono flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[#9A9D96]">
+      <div className="p-3 border-t border-border bg-card text-[10px] font-mono flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-muted-foreground">
           <span className={`size-1.5 rounded-full ${
             saveStatus === "saving"
               ? "bg-indigo-400 animate-pulse"
@@ -283,7 +283,7 @@ const FormSettingsInspector = memo(function FormSettingsInspector({
               : "Saved"}
           </span>
         </div>
-        <span className="text-[#626660]">Real-time sync</span>
+        <span className="text-muted-foreground">Real-time sync</span>
       </div>
     </aside>
   );
@@ -480,18 +480,18 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
   );
 
   return (
-    <aside className="w-80 shrink-0 border-l border-[rgba(241,239,234,0.07)] bg-[#131618] backdrop-blur-2xl h-full flex flex-col overflow-hidden">
+    <aside className="w-80 shrink-0 border-l border-border bg-card backdrop-blur-2xl h-full flex flex-col overflow-hidden">
       {/* Panel Header */}
-      <div className="p-4 border-b border-[rgba(241,239,234,0.07)] flex items-center justify-between">
+      <div className="p-4 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex size-7 items-center justify-center rounded-lg border border-[rgba(241,239,234,0.1)] bg-[#1A1E21] text-[#D83A1E]">
+          <div className="flex size-7 items-center justify-center rounded-lg border border-border bg-secondary text-studio-brand">
             <Icon className="size-4" />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-xs font-bold text-[#F1EFEA] truncate">
+            <span className="text-xs font-bold text-foreground truncate">
               {label || selectedField.label}
             </span>
-            <span className="text-[10px] text-[#626660] font-mono uppercase">
+            <span className="text-[10px] text-muted-foreground font-mono uppercase">
               {selectedField.type}
             </span>
           </div>
@@ -501,7 +501,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
           type="button"
           variant="ghost"
           size="icon"
-          className="size-7 rounded-lg text-[#9A9D96] hover:text-rose-400 hover:bg-rose-500/10"
+          className="size-7 rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10"
           onClick={() => onDeleteField(selectedField.id)}
           title="Delete field"
         >
@@ -513,48 +513,48 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
       <div className="flex-1 overflow-y-auto p-4 space-y-5 scrollbar-thin scrollbar-thumb-[#22272B] text-xs">
         {/* Field Label */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-[#F1EFEA]">Field Label</Label>
+          <Label className="text-xs font-semibold text-foreground">Field Label</Label>
           <Input
             value={label}
             onChange={(e) => handleLabelChange(e.target.value)}
-            className="h-8 text-base md:text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg focus-visible:border-[rgba(241,239,234,0.3)]"
+            className="h-8 text-base md:text-xs bg-secondary border-border text-foreground rounded-lg focus-visible:border-input"
           />
         </div>
 
         {/* Helper Description */}
         <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-[#F1EFEA]">Description / Help Text</Label>
+          <Label className="text-xs font-semibold text-foreground">Description / Help Text</Label>
           <Textarea
             value={description}
             onChange={(e) => handleDescriptionChange(e.target.value)}
-            placeholder="Subtext shown below the field"
-            className="text-base md:text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] rounded-lg resize-none h-18 focus-visible:border-[rgba(241,239,234,0.3)]"
+            aria-label="Field description" placeholder="Subtext shown below the field"
+            className="text-base md:text-xs bg-secondary border-border text-foreground placeholder:text-muted-foreground rounded-lg resize-none h-18 focus-visible:border-input"
           />
         </div>
 
         {/* Placeholder */}
         {hasPlaceholder && (
           <div className="space-y-1.5">
-            <Label className="text-xs font-semibold text-[#F1EFEA]">Placeholder</Label>
+            <Label className="text-xs font-semibold text-foreground">Placeholder</Label>
             <Input
               value={placeholder}
               onChange={(e) => handlePlaceholderChange(e.target.value)}
-              placeholder="e.g. Enter value..."
-              className="h-8 text-base md:text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] rounded-lg focus-visible:border-[rgba(241,239,234,0.3)]"
+              aria-label="Placeholder" placeholder="Enter a value…"
+              className="h-8 text-base md:text-xs bg-secondary border-border text-foreground placeholder:text-muted-foreground rounded-lg focus-visible:border-input"
             />
           </div>
         )}
 
         {/* Options Manager for Select fields */}
         {hasOptions && (
-          <div className="space-y-2.5 pt-2 border-t border-[rgba(241,239,234,0.08)]">
+          <div className="space-y-2.5 pt-2 border-t border-border">
             <div className="flex items-center justify-between">
-              <Label className="text-xs font-semibold text-[#F1EFEA]">Choices / Options</Label>
+              <Label className="text-xs font-semibold text-foreground">Choices / Options</Label>
               <Button
                 type="button"
                 variant="ghost"
                 size="sm"
-                className="h-6 px-2 text-[11px] text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B] rounded-md cursor-pointer"
+                className="h-6 px-2 text-[11px] text-muted-foreground hover:text-foreground hover:bg-muted rounded-md cursor-pointer"
                 onClick={addOption}
               >
                 <Plus className="size-3 mr-1" />
@@ -568,13 +568,13 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                   <Input
                     value={opt}
                     onChange={(e) => updateOptionText(idx, e.target.value)}
-                    className="h-7 text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-md focus-visible:border-[rgba(241,239,234,0.3)]"
+                    className="h-7 text-xs bg-secondary border-border text-foreground rounded-md focus-visible:border-input"
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="size-7 text-[#626660] hover:text-[#D83A1E] shrink-0 cursor-pointer"
+                    className="size-7 text-muted-foreground hover:text-studio-brand shrink-0 cursor-pointer"
                     onClick={() => removeOption(idx)}
                   >
                     <X className="size-3.5" />
@@ -587,9 +587,9 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
 
         {/* File Upload Settings Inspector */}
         {selectedField.type === "FILE_UPLOAD" && (
-          <div className="space-y-3 pt-3 border-t border-[rgba(241,239,234,0.08)]">
-            <Label className="text-xs font-semibold text-[#F1EFEA] flex items-center gap-1.5">
-              <UploadCloud className="size-3.5 text-[#9A9D96]" />
+          <div className="space-y-3 pt-3 border-t border-border">
+            <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+              <UploadCloud className="size-3.5 text-muted-foreground" />
               <span>Upload Restrictions</span>
             </Label>
 
@@ -621,11 +621,11 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
               return (
                 <div className="space-y-2.5">
                   <div className="space-y-1">
-                    <Label className="text-[10px] font-mono text-[#9A9D96]">ALLOWED FILE TYPES</Label>
+                    <Label className="text-[10px] font-mono text-muted-foreground">ALLOWED FILE TYPES</Label>
                     <select
                       value={allowedTypes}
                       onChange={(e) => saveSettings("allowedTypes", e.target.value)}
-                      className="w-full h-7 text-xs bg-[#1A1E21] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)]"
+                      className="w-full h-7 text-xs bg-secondary border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input"
                     >
                       <option value="all">All File Formats (*)</option>
                       <option value="images">Images Only (JPG, PNG, GIF, WebP)</option>
@@ -637,26 +637,26 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <Label className="text-[10px] font-mono text-[#9A9D96]">MAX SIZE (MB)</Label>
+                      <Label className="text-[10px] font-mono text-muted-foreground">MAX SIZE (MB)</Label>
                       <Input
                         type="number"
                         min={1}
                         max={100}
                         value={maxFileSizeMB}
                         onChange={(e) => saveSettings("maxFileSizeMB", Math.max(1, parseInt(e.target.value) || 10))}
-                        className="h-7 text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg"
+                        className="h-7 text-xs bg-secondary border-border text-foreground rounded-lg"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <Label className="text-[10px] font-mono text-[#9A9D96]">MAX FILES COUNT</Label>
+                      <Label className="text-[10px] font-mono text-muted-foreground">MAX FILES COUNT</Label>
                       <Input
                         type="number"
                         min={1}
                         max={100}
                         value={maxFiles}
                         onChange={(e) => saveSettings("maxFiles", Math.max(1, parseInt(e.target.value) || 1))}
-                        className="h-7 text-xs bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg"
+                        className="h-7 text-xs bg-secondary border-border text-foreground rounded-lg"
                       />
                     </div>
                   </div>
@@ -667,10 +667,10 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
         )}
 
         {/* Visibility Rules Section */}
-        <div className="space-y-3 pt-3 border-t border-[rgba(241,239,234,0.08)]">
+        <div className="space-y-3 pt-3 border-t border-border">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-semibold text-[#F1EFEA] flex items-center gap-1.5">
-              <Eye className="size-3.5 text-[#9A9D96]" />
+            <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+              <Eye className="size-3.5 text-muted-foreground" />
               <span>Visibility Rules</span>
             </Label>
 
@@ -679,7 +679,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                 <button
                   type="button"
                   onClick={() => setCompactRuleView(!compactRuleView)}
-                  className="px-2 py-0.5 rounded-md border border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[10px] text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B] transition-all font-mono cursor-pointer"
+                  className="px-2 py-0.5 rounded-md border border-border bg-secondary text-[10px] text-muted-foreground hover:text-foreground hover:bg-muted transition-all font-mono cursor-pointer"
                   title="Toggle compact summary view"
                 >
                   {compactRuleView ? "Expand" : "Chips"}
@@ -687,14 +687,14 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
               )}
 
               {visibilityRules.length > 1 && (
-                <div className="flex items-center rounded-lg border border-[rgba(241,239,234,0.08)] bg-[#0D0F10] p-0.5 text-[10px]">
+                <div className="flex items-center rounded-lg border border-border bg-background p-0.5 text-[10px]">
                   <button
                     type="button"
                     onClick={() => handleLogicOpChange("AND")}
                     className={`px-2 py-0.5 rounded-md transition-all cursor-pointer ${
                       visibilityLogicOperator === "AND"
-                        ? "bg-[#F1EFEA] text-[#0D0F10] font-bold shadow-xs"
-                        : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                        ? "bg-primary text-primary-foreground font-bold shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     ALL
@@ -704,8 +704,8 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                     onClick={() => handleLogicOpChange("OR")}
                     className={`px-2 py-0.5 rounded-md transition-all cursor-pointer ${
                       visibilityLogicOperator === "OR"
-                        ? "bg-[#F1EFEA] text-[#0D0F10] font-bold shadow-xs"
-                        : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                        ? "bg-primary text-primary-foreground font-bold shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                   >
                     ANY
@@ -716,18 +716,18 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
           </div>
 
           {cycleError && (
-            <div className="p-2.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-[11px] flex items-start gap-2">
-              <AlertTriangle className="size-4 text-red-400 shrink-0 mt-0.5" />
+            <div className="p-2.5 rounded-xl border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300 text-[11px] flex items-start gap-2">
+              <AlertTriangle className="size-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
               <span>{cycleError}</span>
             </div>
           )}
 
           {precedingFields.length === 0 ? (
-            <div className="p-2.5 rounded-xl border border-amber-500/20 bg-amber-500/5 text-amber-400/80 text-[11px]">
+            <div className="p-2.5 rounded-xl border border-amber-500/20 bg-amber-500/5 text-amber-700 dark:text-amber-400/80 text-[11px]">
               No preceding questions available. Add questions before this one to create visibility rules.
             </div>
           ) : visibilityRules.length === 0 ? (
-            <p className="text-[11px] text-[#626660] italic">
+            <p className="text-[11px] text-muted-foreground italic">
               Always visible. No visibility conditions configured.
             </p>
           ) : compactRuleView && visibilityRules.length > 1 ? (
@@ -740,19 +740,19 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                 return (
                   <div
                     key={vIdx}
-                    className="flex items-center justify-between gap-2 p-2 rounded-lg border border-[rgba(241,239,234,0.12)] bg-[#1A1E21] text-xs hover:border-[rgba(241,239,234,0.25)] transition-all cursor-pointer group"
+                    className="flex items-center justify-between gap-2 p-2 rounded-lg border border-border bg-secondary text-xs hover:border-input transition-all cursor-pointer group"
                     onClick={() => setCompactRuleView(false)}
                     title="Click to expand and edit rule"
                   >
                     <div className="flex items-center gap-1.5 min-w-0 flex-1 text-[11px]">
-                      <span className="text-[10px] font-mono font-bold text-[#D83A1E]">
+                      <span className="text-[10px] font-mono font-bold text-studio-brand">
                         {vIdx === 0 ? "IF" : visibilityLogicOperator}
                       </span>
-                      <span className="font-medium text-[#F1EFEA] truncate max-w-[90px]">
+                      <span className="font-medium text-foreground truncate max-w-[90px]">
                         {sourceField?.label || "Question"}
                       </span>
-                      <span className="text-[#9A9D96] font-mono text-[10px]">{opLabel}</span>
-                      <span className="text-[#F1EFEA] font-semibold truncate max-w-[80px]">
+                      <span className="text-muted-foreground font-mono text-[10px]">{opLabel}</span>
+                      <span className="text-foreground font-semibold truncate max-w-[80px]">
                         &quot;{valLabel}&quot;
                       </span>
                     </div>
@@ -763,7 +763,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                         e.stopPropagation();
                         removeVisibilityRule(vIdx);
                       }}
-                      className="text-[#626660] hover:text-[#D83A1E] p-1 cursor-pointer"
+                      className="text-muted-foreground hover:text-studio-brand p-1 cursor-pointer"
                       title="Remove rule"
                     >
                       <X className="size-3" />
@@ -781,15 +781,15 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                 const isChoiceType = sourceField?.type === "SINGLE_SELECT" || sourceField?.type === "MULTI_SELECT";
 
                 return (
-                  <div key={vIdx} className="p-3 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#1A1E21] space-y-2">
+                  <div key={vIdx} className="p-3 rounded-xl border border-border bg-secondary space-y-2">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-semibold text-[#F1EFEA] font-mono text-[10px]">
+                      <span className="font-semibold text-foreground font-mono text-[10px]">
                         {vIdx === 0 ? "IF" : visibilityLogicOperator} QUESTION
                       </span>
                       <button
                         type="button"
                         onClick={() => removeVisibilityRule(vIdx)}
-                        className="text-[#626660] hover:text-[#D83A1E] cursor-pointer"
+                        className="text-muted-foreground hover:text-studio-brand cursor-pointer"
                       >
                         <X className="size-3.5" />
                       </button>
@@ -799,7 +799,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                     <select
                       value={rule.sourceFieldId || ""}
                       onChange={(e) => updateVisibilityRule(vIdx, "sourceFieldId", e.target.value)}
-                      className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)]"
+                      className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input"
                     >
                       <option value="">Select preceding question...</option>
                       {precedingFields.map((pf) => (
@@ -811,11 +811,11 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
 
                     {/* Operator Dropdown */}
                     <div className="space-y-1">
-                      <label className="text-[10px] text-[#9A9D96] font-mono">CONDITION</label>
+                      <label className="text-[10px] text-muted-foreground font-mono">CONDITION</label>
                       <select
                         value={rule.operator || "equals"}
                         onChange={(e) => updateVisibilityRule(vIdx, "operator", e.target.value)}
-                        className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)]"
+                        className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input"
                       >
                         <option value="equals">equals</option>
                         <option value="not_equals">not equals</option>
@@ -833,12 +833,12 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                     {/* Value Input or Option Select */}
                     {!hasNoVal && (
                       <div className="space-y-1">
-                        <label className="text-[10px] text-[#9A9D96] font-mono">COMPARISON VALUE</label>
+                        <label className="text-[10px] text-muted-foreground font-mono">COMPARISON VALUE</label>
                         {isChoiceType && sourceOptions.length > 0 ? (
                           <select
                             value={rule.value || ""}
                             onChange={(e) => updateVisibilityRule(vIdx, "value", e.target.value, false)}
-                            className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)]"
+                            className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input"
                           >
                             <option value="">Select option value...</option>
                             {sourceOptions.map((opt) => (
@@ -851,7 +851,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                           <select
                             value={rule.value || ""}
                             onChange={(e) => updateVisibilityRule(vIdx, "value", e.target.value, false)}
-                            className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)]"
+                            className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input"
                           >
                             <option value="">Select value...</option>
                             <option value="yes">Yes</option>
@@ -861,7 +861,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                           <select
                             value={rule.value || ""}
                             onChange={(e) => updateVisibilityRule(vIdx, "value", e.target.value, false)}
-                            className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)] font-medium"
+                            className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input font-medium"
                           >
                             <option value="">Select rating...</option>
                             <option value="1">1 Star (1)</option>
@@ -875,7 +875,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
                             placeholder="e.g. 18 / Yes / John"
                             value={rule.value || ""}
                             onChange={(e) => updateVisibilityRule(vIdx, "value", e.target.value, false)}
-                            className="h-7 text-xs bg-[#22272B] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg"
+                            className="h-7 text-xs bg-muted border-border text-foreground rounded-lg"
                           />
                         )}
                       </div>
@@ -892,36 +892,36 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
               variant="outline"
               size="sm"
               onClick={addVisibilityRule}
-              className="w-full h-8 text-xs border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] rounded-xl cursor-pointer"
+              className="w-full h-8 text-xs border-border bg-muted text-foreground hover:bg-accent rounded-xl cursor-pointer"
             >
-              <Plus className="size-3 mr-1.5 text-[#9A9D96]" />
+              <Plus className="size-3 mr-1.5 text-muted-foreground" />
               <span>Add Visibility Rule</span>
             </Button>
           )}
         </div>
 
         {/* Logic Rules & Branching Manager */}
-        <div className="space-y-3 pt-3 border-t border-[rgba(241,239,234,0.08)]">
+        <div className="space-y-3 pt-3 border-t border-border">
           <div className="flex items-center justify-between">
-            <Label className="text-xs font-semibold text-[#F1EFEA] flex items-center gap-1.5">
+            <Label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
               <span>Conditional Branching</span>
             </Label>
           </div>
 
           {logicRules.length === 0 ? (
-            <p className="text-[11px] text-[#626660] italic">
+            <p className="text-[11px] text-muted-foreground italic">
               No branching rules. Follows standard sequential flow.
             </p>
           ) : (
             <div className="space-y-2.5">
               {logicRules.map((rule, rIdx) => (
-                <div key={rIdx} className="p-3 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#1A1E21] space-y-2">
-                  <div className="flex items-center justify-between text-[11px] text-[#9A9D96]">
-                    <span className="font-semibold text-[#F1EFEA]">Rule #{rIdx + 1}</span>
+                <div key={rIdx} className="p-3 rounded-xl border border-border bg-secondary space-y-2">
+                  <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                    <span className="font-semibold text-foreground">Rule #{rIdx + 1}</span>
                     <button
                       type="button"
                       onClick={() => removeLogicRule(rIdx)}
-                      className="text-[#626660] hover:text-[#D83A1E] cursor-pointer"
+                      className="text-muted-foreground hover:text-studio-brand cursor-pointer"
                     >
                       <X className="size-3.5" />
                     </button>
@@ -929,11 +929,11 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
 
                   {/* Condition Operator Dropdown */}
                   <div className="space-y-1">
-                    <label className="text-[10px] text-[#9A9D96] font-mono">IF ANSWER</label>
+                    <label className="text-[10px] text-muted-foreground font-mono">IF ANSWER</label>
                     <select
                       value={rule.condition || "equals"}
                       onChange={(e) => updateLogicRule(rIdx, "condition", e.target.value, true)}
-                      className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)]"
+                      className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input"
                     >
                       <option value="equals">equals</option>
                       <option value="contains">contains</option>
@@ -944,22 +944,22 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
 
                   {/* Match Value Input */}
                   <div className="space-y-1">
-                    <label className="text-[10px] text-[#9A9D96] font-mono">MATCH VALUE</label>
+                    <label className="text-[10px] text-muted-foreground font-mono">MATCH VALUE</label>
                     <Input
                       placeholder="e.g. Yes / aman / 5"
                       value={rule.value || ""}
                       onChange={(e) => updateLogicRule(rIdx, "value", e.target.value, false)}
-                      className="h-7 text-xs bg-[#22272B] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg"
+                      className="h-7 text-xs bg-muted border-border text-foreground rounded-lg"
                     />
                   </div>
 
                   {/* Target Question Dropdown */}
                   <div className="space-y-1">
-                    <label className="text-[10px] font-mono text-[#D83A1E]">JUMP TO QUESTION</label>
+                    <label className="text-[10px] font-mono text-studio-brand">JUMP TO QUESTION</label>
                     <select
                       value={rule.targetFieldId || ""}
                       onChange={(e) => updateLogicRule(rIdx, "targetFieldId", e.target.value, true)}
-                      className="w-full h-7 text-xs bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-[#F1EFEA] rounded-lg px-2 focus:outline-none focus:border-[rgba(241,239,234,0.3)] font-medium"
+                      className="w-full h-7 text-xs bg-muted border border-border text-foreground rounded-lg px-2 focus:outline-none focus:border-input font-medium"
                     >
                       <option value="">Select target question...</option>
                       <option value="submit">Submit Form / End</option>
@@ -982,20 +982,20 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
             variant="outline"
             size="sm"
             onClick={addLogicRule}
-            className="w-full h-8 text-xs border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] rounded-xl cursor-pointer"
+            className="w-full h-8 text-xs border-border bg-muted text-foreground hover:bg-accent rounded-xl cursor-pointer"
           >
-            <Plus className="size-3 mr-1.5 text-[#9A9D96]" />
+            <Plus className="size-3 mr-1.5 text-muted-foreground" />
             <span>Add Branch Rule</span>
           </Button>
         </div>
 
         {/* Required Field Checkbox */}
-        <div className="pt-3 border-t border-[rgba(241,239,234,0.08)] flex items-center justify-between">
+        <div className="pt-3 border-t border-border flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="isRequiredToggle" className="text-xs font-semibold text-[#F1EFEA] cursor-pointer">
+            <Label htmlFor="isRequiredToggle" className="text-xs font-semibold text-foreground cursor-pointer">
               Required Field
             </Label>
-            <p className="text-[10px] text-[#626660]">
+            <p className="text-[10px] text-muted-foreground">
               Mandatory before form submission
             </p>
           </div>
@@ -1008,8 +1008,8 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
       </div>
 
       {/* Footer Note */}
-      <div className="p-3 border-t border-[rgba(241,239,234,0.07)] bg-[#0D0F10] text-[10px] font-mono flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[#9A9D96]">
+      <div className="p-3 border-t border-border bg-background text-[10px] font-mono flex items-center justify-between">
+        <div className="flex items-center gap-1.5 text-muted-foreground">
           <span className={`size-1.5 rounded-full ${
             saveStatus === "saving"
               ? "bg-indigo-400 animate-pulse"
@@ -1029,7 +1029,7 @@ const FieldPropertiesInspector = memo(function FieldPropertiesInspector({
               : "Changes saved"}
           </span>
         </div>
-        <span className="text-[#626660]">Auto-synced</span>
+        <span className="text-muted-foreground">Auto-synced</span>
       </div>
     </aside>
   );

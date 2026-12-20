@@ -16,25 +16,25 @@ export function ComparisonTable({ categories, competitorName }: ComparisonTableP
     <section
       id="comparison-table"
       aria-labelledby="compare-table-heading"
-      className="relative w-full py-14 sm:py-20 md:py-28 border-t border-sumi-border"
+      className="relative w-full py-14 sm:py-20 md:py-28 border-t border-border"
     >
       <div className="mx-auto max-w-6xl">
         {/* Section header */}
         <div className="max-w-3xl space-y-3 mb-10 sm:mb-14">
           <h2
             id="compare-table-heading"
-            className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#F1EFEA] leading-[1.08] sm:leading-[1.04]"
+            className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-foreground leading-[1.08] sm:leading-[1.04]"
           >
             Feature by feature
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-[#9A9D96] max-w-xl">
+          <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-xl">
             A factual look at how Riven and {competitorName} compare across the capabilities that
             matter most.
           </p>
         </div>
 
         {/* Table container */}
-        <div className="rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#0D0F10] overflow-hidden">
+        <div className="rounded-lg border border-border bg-background overflow-hidden">
           <div className="overflow-x-auto">
             <table
               className="w-full text-left border-collapse min-w-140 lg:min-w-full"
@@ -52,25 +52,25 @@ export function ComparisonTable({ categories, competitorName }: ComparisonTableP
 
               {/* Table header */}
               <thead>
-                <tr className="border-b border-[rgba(241,239,234,0.08)] bg-sumi-surface">
+                <tr className="border-b border-border bg-card">
                   <th
                     scope="col"
-                    className="py-5 px-5 sm:px-6 text-xs font-mono uppercase tracking-wider text-[#9A9D96] sticky left-0 bg-sumi-surface z-20"
+                    className="py-5 px-5 sm:px-6 text-xs font-mono uppercase tracking-wider text-muted-foreground sticky left-0 bg-card z-20"
                   >
                     Feature
                   </th>
                   {/* Riven column — highlighted */}
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 bg-[#171A1C] border-x border-[rgba(241,239,234,0.12)] z-10"
+                    className="py-5 px-4 sm:px-5 bg-secondary border-x border-border z-10"
                   >
-                    <span className="text-sm sm:text-base font-bold text-[#F1EFEA] tracking-tight">
+                    <span className="text-sm sm:text-base font-bold text-foreground tracking-tight">
                       Riven
                     </span>
                   </th>
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#9A9D96]"
+                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-muted-foreground"
                   >
                     {competitorName}
                   </th>
@@ -78,14 +78,14 @@ export function ComparisonTable({ categories, competitorName }: ComparisonTableP
               </thead>
 
               {/* Table body */}
-              <tbody className="divide-y divide-[rgba(241,239,234,0.05)]">
+              <tbody className="divide-y divide-border">
                 {categories.map((group) => (
                   <React.Fragment key={group.name}>
                     {/* Category header row */}
-                    <tr className="border-t border-b border-[rgba(241,239,234,0.08)] bg-[#111315]">
+                    <tr className="border-t border-b border-border bg-card">
                       <td
                         colSpan={3}
-                        className="py-3 px-5 sm:px-6 text-[11px] font-mono font-semibold uppercase tracking-widest text-[#9A9D96]"
+                        className="py-3 px-5 sm:px-6 text-[11px] font-mono font-semibold uppercase tracking-widest text-muted-foreground"
                       >
                         {group.name}
                       </td>
@@ -95,23 +95,23 @@ export function ComparisonTable({ categories, competitorName }: ComparisonTableP
                     {group.features.map((row) => (
                       <tr
                         key={row.label}
-                        className="group transition-colors duration-150 hover:bg-[#141719]/60"
+                        className="group transition-colors duration-150 hover:bg-muted/60"
                       >
                         {/* Feature label — sticky on mobile scroll */}
                         <th
                           scope="row"
-                          className="py-4 px-5 sm:px-6 text-xs sm:text-sm font-medium text-[#F1EFEA] sticky left-0 bg-[#0D0F10] group-hover:bg-[#111315] transition-colors z-20"
+                          className="py-4 px-5 sm:px-6 text-xs sm:text-sm font-medium text-foreground sticky left-0 bg-background group-hover:bg-card transition-colors z-20"
                         >
                           {row.label}
                         </th>
 
                         {/* Riven value — highlighted column */}
-                        <td className="py-4 px-4 sm:px-5 bg-[#171A1C]/90 border-x border-[rgba(241,239,234,0.12)]">
+                        <td className="py-4 px-4 sm:px-5 bg-secondary/90 border-x border-border">
                           <span
                             className={`text-xs sm:text-sm font-semibold ${
                               row.rivenAdvantage === "honest"
-                                ? "text-[#9A9D96]"
-                                : "text-[#F1EFEA]"
+                                ? "text-muted-foreground"
+                                : "text-foreground"
                             }`}
                           >
                             {row.riven}
@@ -119,7 +119,7 @@ export function ComparisonTable({ categories, competitorName }: ComparisonTableP
                         </td>
 
                         {/* Competitor value */}
-                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-[#9A9D96] font-normal">
+                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-muted-foreground font-normal">
                           {row.competitor}
                         </td>
                       </tr>
@@ -132,7 +132,7 @@ export function ComparisonTable({ categories, competitorName }: ComparisonTableP
         </div>
 
         {/* Disclaimer */}
-        <p className="mt-4 text-[11px] font-mono text-slate-text leading-relaxed">
+        <p className="mt-4 text-[11px] font-mono text-muted-foreground leading-relaxed">
           Competitor information is based on publicly available documentation and may change.
           Verify current features and pricing at the competitor&apos;s website before making a
           decision.

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTheme } from "next-themes";
 import { useState, useCallback, useEffect, useMemo } from "react";
 import {
   ReactFlow,
@@ -68,6 +69,7 @@ function FlowCanvasInner({
   savedVisualFlow,
   onReorderFields,
 }: FlowCanvasInnerProps) {
+  const { resolvedTheme } = useTheme();
   const { zoomIn, zoomOut, fitView } = useReactFlow();
 
   const [menu, setMenu] = useState<{ x: number; y: number; nodeId: string } | null>(null);
@@ -159,7 +161,7 @@ function FlowCanvasInner({
           target: sortedFields[i + 1]!.id,
           type: "smoothstep",
           animated: true,
-          style: { stroke: "rgba(255, 255, 255, 0.35)", strokeWidth: 2 },
+          style: { stroke: "var(--muted-foreground)", strokeWidth: 2 },
         });
       }
 
@@ -224,6 +226,11 @@ function FlowCanvasInner({
     return edgesList;
   }, [fields]);
 
+  // The full graph can span thousands of pixels. Start with a readable question on phones.
+  const [focusQuestion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches
+  );
+  const firstQuestion = initialNodes.find(node => node.selected) ?? initialNodes[1];
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
@@ -250,7 +257,7 @@ function FlowCanvasInner({
           {
             ...params,
             animated: true,
-            style: { stroke: "rgba(255,255,255,0.4)", strokeWidth: 2 },
+            style: { stroke: "var(--muted-foreground)", strokeWidth: 2 },
           },
           eds
         )
@@ -358,7 +365,7 @@ function FlowCanvasInner({
   );
 
   return (
-    <div className="relative size-full bg-[#0D0F10] overflow-hidden">
+    <div className="relative size-full bg-background overflow-hidden">
       <FlowToolbar
         onAddQuestion={onAddField}
         onZoomIn={() => zoomIn({ duration: 300 })}
@@ -383,19 +390,23 @@ function FlowCanvasInner({
         onNodeContextMenu={handleNodeContextMenu}
         onNodeDragStop={handleNodeDragStop}
         fitView
-        colorMode="dark"
-        className="bg-[#0D0F10]"
+        minZoom={0.1}
+        fitViewOptions={focusQuestion && firstQuestion
+          ? { nodes: [firstQuestion], padding: 0.22, maxZoom: 1.15 }
+          : undefined}
+        colorMode={resolvedTheme === "dark" ? "dark" : "light"}
+        className="bg-background"
       >
-        <Background variant={BackgroundVariant.Dots} gap={24} size={1.5} color="rgba(241, 239, 234, 0.08)" />
-        <Controls showInteractive={false} className="!hidden lg:!block !bg-[#131618] !border-[rgba(241,239,234,0.08)] !rounded-xl overflow-hidden !fill-[#F1EFEA]" />
+        <Background variant={BackgroundVariant.Dots} gap={24} size={1.5} color="var(--input)" />
+        <Controls showInteractive={false} className="!hidden lg:!block !bg-card !border-border !rounded-xl overflow-hidden !fill-foreground" />
         <MiniMap
           nodeColor={(node) => {
             if (node.type === "start") return "#10b981";
-            if (node.type === "submit") return "#D83A1E";
-            return "#1A1E21";
+            if (node.type === "submit") return "var(--studio-brand)";
+            return "var(--muted-foreground)";
           }}
-          className="!hidden lg:!block !bg-[#131618] !border-[rgba(241,239,234,0.08)] !rounded-xl overflow-hidden"
-          maskColor="rgba(13, 15, 16, 0.85)"
+          className="!hidden lg:!block !bg-card !border-border !rounded-xl overflow-hidden"
+          maskColor="color-mix(in srgb, var(--background) 80%, transparent)"
         />
       </ReactFlow>
 

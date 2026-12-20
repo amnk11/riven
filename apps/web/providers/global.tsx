@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 import React, { useEffect, useRef, useState } from "react";
@@ -37,6 +38,7 @@ function PostHogIdentifier() {
 }
 
 export const GlobalProviders: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const publicForm = usePathname().startsWith("/form/");
   const [queryClient] = useState(() => new QueryClient({
     defaultOptions: {
       queries: {
@@ -54,12 +56,15 @@ export const GlobalProviders: React.FC<{ children: React.ReactNode }> = ({ child
   return (
     <QueryClientProvider client={queryClient}>
       <NextThemesProvider
-        attribute="class"
-        defaultTheme="dark"
+        key={publicForm ? "respondent" : "studio"}
+        attribute={publicForm ? "class" : ["class", "data-riven-page"]}
+        storageKey={publicForm ? "theme" : "riven:page-theme"}
+        defaultTheme={publicForm ? "dark" : "system"}
         enableSystem
         disableTransitionOnChange
       >
         <trpc.Provider queryClient={queryClient} client={trpcClient}>
+          {!publicForm && <span hidden data-studio-root="" />}
           <PostHogIdentifier />
           {children}
           <Toaster />

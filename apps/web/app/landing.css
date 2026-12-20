@@ -1346,20 +1346,6 @@
   }
 }
 
-.rv-mode {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 44px;
-  border-radius: 50%;
-}
-.rv-mode .lucide-sun,
-.rv-mode span span:last-child {
-  display: none;
-}
-.rv-mode:hover {
-  background: var(--canvas);
-}
 .rv-header-actions {
   gap: 16px;
 }
@@ -1467,14 +1453,6 @@ html[data-riven-page="dark"] .rv {
   --rule: #3a443f;
   --focus: #b1d7ff;
   --accent: #c4dfbb;
-}
-[data-riven-page="dark"] .rv-mode .lucide-sun,
-[data-riven-page="dark"] .rv-mode span span:last-child {
-  display: block;
-}
-[data-riven-page="dark"] .rv-mode .lucide-moon,
-[data-riven-page="dark"] .rv-mode span span:first-child {
-  display: none;
 }
 [data-riven-page="dark"] .rv-brand img {
   filter: grayscale(1);

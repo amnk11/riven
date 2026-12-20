@@ -90,26 +90,26 @@ export function TemplatePreviewModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-[#131618] border-[rgba(241,239,234,0.12)] border-t-[rgba(241,239,234,0.2)] text-[#F1EFEA] backdrop-blur-2xl w-full max-w-full sm:max-w-3xl h-dvh sm:h-auto sm:max-h-[92vh] p-0 sm:p-7 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col z-50">
+      <DialogContent className="bg-card border-border border-t-border text-foreground backdrop-blur-2xl w-full max-w-full sm:max-w-3xl h-dvh sm:h-auto sm:max-h-[92vh] p-0 sm:p-7 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col z-50">
         {/* Mobile Full-Screen Header */}
-        <div className="sm:hidden flex items-center justify-between p-4 border-b border-[rgba(241,239,234,0.07)] bg-[#131618] shrink-0">
+        <div className="sm:hidden flex items-center justify-between p-4 border-b border-border bg-card shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => onOpenChange(false)}
-              className="size-8 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] cursor-pointer"
+              className="size-8 rounded-xl border border-border bg-muted text-foreground hover:bg-accent cursor-pointer"
             >
               <ArrowLeft className="size-4" />
               <span className="sr-only">Close Preview</span>
             </Button>
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-[#F1EFEA] truncate">{template.name}</h2>
-              <span className="text-[10px] text-[#9A9D96] font-mono">{template.category} • {template.fields.length} fields</span>
+              <h2 className="text-sm font-bold text-foreground truncate">{template.name}</h2>
+              <span className="text-[10px] text-muted-foreground font-mono">{template.category} • {template.fields.length} fields</span>
             </div>
           </div>
 
-          <Badge variant="outline" className="text-[10px] font-mono border-[rgba(241,239,234,0.08)] text-[#9A9D96] bg-[#22272B] shrink-0">
+          <Badge variant="outline" className="text-[10px] font-mono border-border text-muted-foreground bg-muted shrink-0">
             {template.estimatedTime}
           </Badge>
         </div>
@@ -117,11 +117,11 @@ export function TemplatePreviewModal({
         {/* Desktop Header */}
         <DialogHeader className="hidden sm:flex space-y-1.5 text-left shrink-0">
           <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[11px] font-semibold text-[#F1EFEA]">
-              <span className="size-1.5 rounded-full bg-[#D83A1E]" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-border bg-secondary text-[11px] font-semibold text-foreground">
+              <span className="size-1.5 rounded-full bg-studio-brand" />
               <span className="capitalize">{template.theme.name || template.category}</span>
             </div>
-            <div className="flex items-center gap-3 text-xs text-[#9A9D96] font-mono">
+            <div className="flex items-center gap-3 text-xs text-muted-foreground font-mono">
               <span className="flex items-center gap-1">
                 <Clock className="size-3.5" />
                 {template.estimatedTime}
@@ -133,10 +133,10 @@ export function TemplatePreviewModal({
             </div>
           </div>
 
-          <DialogTitle className="text-xl md:text-2xl font-bold tracking-tight text-[#F1EFEA]">
+          <DialogTitle className="text-xl md:text-2xl font-bold tracking-tight text-foreground">
             {template.name}
           </DialogTitle>
-          <DialogDescription className="text-xs text-[#9A9D96] leading-relaxed">
+          <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
             {template.description}
           </DialogDescription>
         </DialogHeader>
@@ -469,12 +469,12 @@ export function TemplatePreviewModal({
         </div>
 
         {/* Sticky Mobile Bottom CTA Bar */}
-        <div className="sm:hidden p-4 border-t border-[rgba(241,239,234,0.08)] bg-[#131618] backdrop-blur-xl shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="sm:hidden p-4 border-t border-border bg-card backdrop-blur-xl shrink-0 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <Button
             size="lg"
             disabled={isCreating}
             onClick={handleUseTemplate}
-            className="w-full h-12 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-sm hover:bg-[#FFFFFF] shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-bold text-sm hover:bg-primary/90 shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             {isCreating ? <Loader2 className="size-4 animate-spin" /> : null}
             <span>{isCreating ? "Creating Form..." : "Use This Template"}</span>
@@ -483,13 +483,13 @@ export function TemplatePreviewModal({
         </div>
 
         {/* Desktop Actions Footer */}
-        <div className="hidden sm:flex items-center justify-between gap-3 pt-3 shrink-0 border-t border-[rgba(241,239,234,0.08)]">
+        <div className="hidden sm:flex items-center justify-between gap-3 pt-3 shrink-0 border-t border-border">
           <Button
             variant="outline"
             size="sm"
             onClick={() => onOpenChange(false)}
             disabled={isCreating}
-            className="border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] text-xs font-medium cursor-pointer"
+            className="border-border bg-muted text-foreground hover:bg-accent text-xs font-medium cursor-pointer"
           >
             Close Preview
           </Button>
@@ -498,7 +498,7 @@ export function TemplatePreviewModal({
             size="sm"
             disabled={isCreating}
             onClick={handleUseTemplate}
-            className="bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs hover:bg-[#FFFFFF] shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
+            className="bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 shadow-lg transition-all flex items-center gap-1.5 cursor-pointer"
           >
             {isCreating ? <Loader2 className="size-3.5 animate-spin" /> : null}
             <span>{isCreating ? "Creating Form..." : "Use Template"}</span>

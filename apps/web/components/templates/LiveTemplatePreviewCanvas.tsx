@@ -100,14 +100,15 @@ export function LiveTemplatePreviewCanvas({
   return (
     <div className="flex flex-col h-full">
       {/* Viewport Toggle Bar */}
-      <div className="flex items-center justify-center gap-1.5 py-2.5 px-3 border-b border-[rgba(241,239,234,0.07)] bg-[#0D0F10]/60 backdrop-blur-sm shrink-0">
+      <div className="flex items-center justify-center gap-1.5 py-2.5 px-3 border-b border-border bg-card backdrop-blur-sm shrink-0">
         <button
           type="button"
+          aria-label="Desktop preview" aria-pressed={viewport === "desktop"}
           onClick={() => setViewport("desktop")}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
             viewport === "desktop"
-              ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-              : "text-[#9A9D96] hover:text-[#F1EFEA]"
+              ? "bg-muted text-foreground border border-border shadow-xs"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <Monitor className="size-3.5" />
@@ -115,11 +116,12 @@ export function LiveTemplatePreviewCanvas({
         </button>
         <button
           type="button"
+          aria-label="Mobile preview" aria-pressed={viewport === "mobile"}
           onClick={() => setViewport("mobile")}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
             viewport === "mobile"
-              ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-              : "text-[#9A9D96] hover:text-[#F1EFEA]"
+              ? "bg-muted text-foreground border border-border shadow-xs"
+              : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <Smartphone className="size-3.5" />
@@ -128,11 +130,12 @@ export function LiveTemplatePreviewCanvas({
       </div>
 
       {/* Live Form Preview Container */}
-      <div className="flex-1 overflow-y-auto overflow-x-hidden bg-[#0a0b0d] flex justify-center py-4 px-2 sm:px-4">
+      <div className="flex-1 overflow-y-auto overflow-x-hidden bg-muted flex justify-center py-4 px-2 sm:px-4">
         <div
-          className={`transition-all duration-300 ease-out h-fit ${
+          style={{ backgroundColor: activeTheme.backgroundColor, color: activeTheme.textColor }}
+          className={`transition-[width] duration-200 ease-out h-fit ${
             viewport === "mobile"
-              ? "w-[375px] max-w-full rounded-2xl ring-1 ring-[rgba(241,239,234,0.08)] shadow-2xl overflow-hidden"
+              ? "w-[375px] max-w-full rounded-2xl ring-1 ring-border shadow-md overflow-hidden"
               : "w-full max-w-full"
           }`}
         >

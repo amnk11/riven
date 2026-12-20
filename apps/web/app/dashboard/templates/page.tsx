@@ -111,18 +111,14 @@ export default function TemplatesPage() {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#0D0F10] text-[#F1EFEA] p-6 md:p-8 space-y-8 scrollbar-thin scrollbar-thumb-neutral-800 relative">
+    <div className="flex-1 overflow-y-auto bg-background text-foreground p-6 md:p-8 space-y-8 scrollbar-thin scrollbar-thumb-neutral-800 relative">
       {/* Header */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[rgba(241,239,234,0.07)] pb-6">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-[rgba(241,239,234,0.08)] bg-[#131618] text-[11px] font-semibold text-[#F1EFEA] backdrop-blur-md mb-1">
-            <span className="size-1.5 rounded-full bg-[#D83A1E]" />
-            <span>Theme Catalog &amp; Starter Layouts</span>
-          </div>
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#F1EFEA]">
+          <h1 className="studio-title text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">
             Templates &amp; Layouts
           </h1>
-          <p className="text-xs md:text-sm text-[#9A9D96] font-normal">
+          <p className="text-xs md:text-sm text-muted-foreground font-normal">
             Start with a pre-styled template or pick a visual theme and customize fields from scratch.
           </p>
         </div>
@@ -133,25 +129,25 @@ export default function TemplatesPage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           {/* Instant Search Bar */}
           <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#626660]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Search templates by name, style..."
+              aria-label="Search templates by name, style" placeholder="Search templates by name, style…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 bg-[#131618] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] text-xs h-9 rounded-xl focus-visible:border-[rgba(241,239,234,0.3)] focus-visible:ring-0"
+              className="pl-9 bg-card border-border text-foreground placeholder:text-muted-foreground text-xs h-9 rounded-xl focus-visible:border-input focus-visible:ring-0"
             />
           </div>
 
           {/* Mode Filter Segmented Control */}
-          <div className="flex items-center p-1 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#131618] shrink-0">
+          <div className="flex items-center p-1 rounded-xl border border-border bg-card shrink-0">
             <button
               type="button"
               onClick={() => setSelectedModeFilter("all")}
               className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 selectedModeFilter === "all"
-                  ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-                  : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                  ? "bg-muted text-foreground border border-border shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               All Formats
@@ -161,8 +157,8 @@ export default function TemplatesPage() {
               onClick={() => setSelectedModeFilter("classic")}
               className={`flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 selectedModeFilter === "classic"
-                  ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-                  : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                  ? "bg-muted text-foreground border border-border shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <LayoutGrid className="size-3" />
@@ -173,8 +169,8 @@ export default function TemplatesPage() {
               onClick={() => setSelectedModeFilter("conversational")}
               className={`flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 selectedModeFilter === "conversational"
-                  ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-                  : "text-[#9A9D96] hover:text-[#F1EFEA]"
+                  ? "bg-muted text-foreground border border-border shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <MessageSquare className="size-3" />
@@ -192,8 +188,8 @@ export default function TemplatesPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`text-xs font-medium px-3 py-1.5 rounded-xl transition-all duration-200 shrink-0 border cursor-pointer ${
                     active
-                      ? "bg-[#F1EFEA] text-[#0D0F10] font-bold border-[#F1EFEA] shadow-xs"
-                      : "bg-[#131618] text-[#9A9D96] border-[rgba(241,239,234,0.08)] hover:text-[#F1EFEA] hover:bg-[#1A1E21]"
+                      ? "bg-primary text-primary-foreground font-bold border-foreground shadow-xs"
+                      : "bg-card text-muted-foreground border-border hover:text-foreground hover:bg-secondary"
                   }`}
                 >
                   {cat}
@@ -207,15 +203,15 @@ export default function TemplatesPage() {
       {/* Templates Grid */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredTemplates.length === 0 ? (
-          <div className="col-span-full py-16 text-center border border-[rgba(241,239,234,0.08)] rounded-2xl bg-[#131618]">
-            <p className="text-sm font-semibold text-[#F1EFEA]">No templates found</p>
-            <p className="text-xs text-[#9A9D96] mt-1">Try adjusting your search query or category filter.</p>
+          <div className="col-span-full py-16 text-center border border-border rounded-lg bg-card">
+            <p className="text-sm font-semibold text-foreground">No templates found</p>
+            <p className="text-xs text-muted-foreground mt-1">Try adjusting your search query or category filter.</p>
           </div>
         ) : (
           filteredTemplates.map((template) => (
             <div
               key={template.id}
-                className="group relative rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] backdrop-blur-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-[rgba(241,239,234,0.2)] hover:shadow-2xl"
+                className="group relative rounded-lg border border-border bg-card backdrop-blur-xl overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-input hover:shadow-md"
               >
                 {/* Authentic Theme Miniature Preview */}
                 <AuthenticThemeCardPreview template={template} />
@@ -224,37 +220,37 @@ export default function TemplatesPage() {
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-base font-bold text-[#F1EFEA] tracking-tight line-clamp-1">
+                      <h3 className="text-base font-bold text-foreground tracking-tight line-clamp-1">
                         {template.name}
                       </h3>
-                      <Badge variant="outline" className="text-[10px] font-mono border-[rgba(241,239,234,0.08)] text-[#9A9D96] bg-[#1A1E21] shrink-0">
+                      <Badge variant="outline" className="text-[10px] font-mono border-border text-muted-foreground bg-secondary shrink-0">
                         {template.category}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#9A9D96] line-clamp-2 leading-relaxed font-normal">
+                    <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed font-normal">
                       {template.description}
                     </p>
-                    <div className="flex items-center gap-3 text-[11px] text-[#626660] font-mono pt-1">
+                    <div className="flex items-center gap-3 text-[11px] text-muted-foreground font-mono pt-1">
                       <span className="flex items-center gap-1">
-                        <Layers className="size-3 text-[#9A9D96]" />
+                        <Layers className="size-3 text-muted-foreground" />
                         {template.fields.length} Fields
                       </span>
-                      <span className="flex items-center gap-1 text-zinc-400 capitalize">
-                        <CheckCircle2 className="size-3 text-emerald-400" />
+                      <span className="flex items-center gap-1 text-muted-foreground capitalize">
+                        <CheckCircle2 className="size-3 text-emerald-700 dark:text-emerald-400" />
                         {template.theme.name}
                       </span>
                     </div>
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex items-center gap-2 pt-2 border-t border-[rgba(241,239,234,0.07)]">
+                  <div className="flex items-center gap-2 pt-2 border-t border-border">
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => setPreviewTemplate(template)}
-                      className="flex-1 h-9 rounded-xl border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] hover:text-white text-xs font-semibold cursor-pointer"
+                      className="flex-1 h-9 rounded-xl border-border bg-muted text-foreground hover:bg-accent hover:text-foreground text-xs font-semibold cursor-pointer"
                     >
-                      <Eye className="size-3.5 mr-1.5 text-[#9A9D96]" />
+                      <Eye className="size-3.5 mr-1.5 text-muted-foreground" />
                       <span>Preview</span>
                     </Button>
 
@@ -262,7 +258,7 @@ export default function TemplatesPage() {
                       size="sm"
                       disabled={creatingId === template.id}
                       onClick={() => handleUseTemplate(template)}
-                      className="flex-1 h-9 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs hover:bg-[#FFFFFF] transition-all shadow-xs cursor-pointer"
+                      className="flex-1 h-9 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-all shadow-xs cursor-pointer"
                     >
                       <span>{creatingId === template.id ? "Creating..." : "Use Template"}</span>
                       <ArrowRight className="size-3.5 ml-1" />

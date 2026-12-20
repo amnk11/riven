@@ -45,17 +45,17 @@ export function EmbedCodeBlock({ formId, formTitle, height }: EmbedCodeBlockProp
   }, [activeCode, activeTab]);
 
   return (
-    <div className="rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#0D0F10] overflow-hidden shadow-2xl text-left">
+    <div className="rounded-lg border border-border border-t-input bg-background overflow-hidden shadow-md text-left">
       {/* Framework Selector & Header */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-sumi-border bg-sumi-surface flex-wrap gap-2">
-        <div className="flex items-center gap-1.5 bg-[#22272B] p-1 rounded-xl border border-[rgba(241,239,234,0.08)]">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-card flex-wrap gap-2">
+        <div className="flex items-center gap-1.5 bg-muted p-1 rounded-xl border border-border">
           <Button
             size="sm"
             variant="ghost"
             type="button"
             onClick={() => setActiveTab("html")}
             className={`h-7 px-3 text-xs rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeTab === "html" ? "bg-[#1A1E21] text-[#F1EFEA] font-bold shadow-xs border border-[rgba(241,239,234,0.14)]" : "text-[#9A9D96] hover:text-[#F1EFEA]"
+              activeTab === "html" ? "bg-secondary text-foreground font-bold shadow-xs border border-input" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Code className="size-3.5" />
@@ -68,7 +68,7 @@ export function EmbedCodeBlock({ formId, formTitle, height }: EmbedCodeBlockProp
             type="button"
             onClick={() => setActiveTab("react")}
             className={`h-7 px-3 text-xs rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeTab === "react" ? "bg-[#1A1E21] text-[#F1EFEA] font-bold shadow-xs border border-[rgba(241,239,234,0.14)]" : "text-[#9A9D96] hover:text-[#F1EFEA]"
+              activeTab === "react" ? "bg-secondary text-foreground font-bold shadow-xs border border-input" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <FileCode className="size-3.5" />
@@ -81,7 +81,7 @@ export function EmbedCodeBlock({ formId, formTitle, height }: EmbedCodeBlockProp
             type="button"
             onClick={() => setActiveTab("webflow")}
             className={`h-7 px-3 text-xs rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeTab === "webflow" ? "bg-[#1A1E21] text-[#F1EFEA] font-bold shadow-xs border border-[rgba(241,239,234,0.14)]" : "text-[#9A9D96] hover:text-[#F1EFEA]"
+              activeTab === "webflow" ? "bg-secondary text-foreground font-bold shadow-xs border border-input" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             <Layers className="size-3.5" />
@@ -92,7 +92,7 @@ export function EmbedCodeBlock({ formId, formTitle, height }: EmbedCodeBlockProp
         <Button
           size="sm"
           onClick={handleCopy}
-          className="h-8 px-3.5 text-xs font-bold bg-[#F1EFEA] text-[#0D0F10] hover:bg-[#FFFFFF] rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+          className="h-8 px-3.5 text-xs font-bold bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
         >
           {copied ? (
             <>
@@ -101,7 +101,7 @@ export function EmbedCodeBlock({ formId, formTitle, height }: EmbedCodeBlockProp
             </>
           ) : (
             <>
-              <Copy className="size-3.5 text-[#0D0F10]" />
+              <Copy className="size-3.5 text-primary-foreground" />
               <span>Copy Code</span>
             </>
           )}
@@ -109,7 +109,7 @@ export function EmbedCodeBlock({ formId, formTitle, height }: EmbedCodeBlockProp
       </div>
 
       {/* Code Viewer */}
-      <div className="p-4 font-mono text-xs text-[#F1EFEA]/90 overflow-x-auto whitespace-pre leading-relaxed select-all max-h-75 custom-scrollbar bg-[#0D0F10]">
+      <div className="p-4 font-mono text-xs text-foreground/90 overflow-x-auto whitespace-pre leading-relaxed select-all max-h-75 custom-scrollbar bg-background">
         {activeCode}
       </div>
     </div>

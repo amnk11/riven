@@ -3,7 +3,7 @@ import { logger } from "@repo/logger";
 import cors from "cors";
 import { apiReference } from "@scalar/express-api-reference";
 import uploads from "./uploads.js";
-import { pool } from "@repo/database";
+import { connectionTimeoutMs, pool } from "@repo/database";
 
 import * as trpcExpress from "@trpc/server/adapters/express";
 import { generateOpenApiDocument, createOpenApiExpressMiddleware } from "trpc-to-openapi";
@@ -93,7 +93,8 @@ app.get("/ready", async (_req, res) => {
     await Promise.race([
       pool.query("select 1"),
       new Promise<never>((_, reject) => {
-        deadline = setTimeout(() => reject(new Error("Readiness deadline exceeded")), 2000);
+        // Budget for pool acquisition plus the readiness query itself.
+        deadline = setTimeout(() => reject(new Error("Readiness deadline exceeded")), connectionTimeoutMs + 2000);
       }),
     ]);
     res.json({ready:true});

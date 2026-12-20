@@ -79,22 +79,18 @@ function FormsContent() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#0D0F10] text-[#F1EFEA] p-4 md:p-8 space-y-6 scrollbar-thin scrollbar-thumb-neutral-800 relative">
+    <div className="flex-1 overflow-y-auto bg-background text-foreground p-4 md:p-8 space-y-6 scrollbar-thin scrollbar-thumb-neutral-800 relative">
       {/* Header */}
-      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sumi-border pb-6">
+      <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(241,239,234,0.08)] bg-sumi-surface text-xs text-[#F1EFEA] backdrop-blur-md mb-1">
-            <span className="size-1.5 rounded-full bg-[#D83A1E]" />
-            <span>Form Catalog</span>
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#F1EFEA]">Forms</h1>
+          <h1 className="studio-title text-2xl md:text-3xl font-bold tracking-tight text-foreground">Forms</h1>
         </div>
 
         <div className="flex items-center gap-2">
           <Button
             onClick={() => setViewMode("ai")}
             variant="outline"
-            className="h-10 sm:h-9 px-3.5 rounded-xl border-cinnabar/40 text-cinnabar hover:bg-cinnabar/10 hover:border-cinnabar/60 font-semibold text-xs transition-all duration-200 ease-out flex items-center justify-center gap-1.5 cursor-pointer"
+            className="h-10 sm:h-9 px-3.5 rounded-xl border-studio-brand/40 text-studio-brand hover:bg-studio-brand/10 hover:border-studio-brand/60 font-semibold text-xs transition-all duration-200 ease-out flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <PenLine className="size-3.5" />
             <span>Describe a form</span>
@@ -102,9 +98,9 @@ function FormsContent() {
 
           <Button
             onClick={() => setCreateModalOpen(true)}
-            className="h-10 sm:h-9 px-4 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs transition-all duration-200 ease-out shadow-xs hover:bg-[#FFFFFF] flex items-center justify-center gap-1.5 cursor-pointer"
+            className="h-10 sm:h-9 px-4 rounded-xl bg-primary text-primary-foreground font-bold text-xs transition-all duration-200 ease-out shadow-xs hover:bg-primary/90 flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <Plus className="size-4 text-[#0D0F10]" />
+            <Plus className="size-4 text-primary-foreground" />
             <span>Create Form</span>
           </Button>
         </div>
@@ -113,26 +109,26 @@ function FormsContent() {
       {/* Search & Filter Bar */}
       <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-text" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="Search forms by name or description..."
+            aria-label="Search forms by name or description" placeholder="Search forms by name or description…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 bg-sumi-surface border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-slate-text text-xs h-9 rounded-xl focus-visible:border-[rgba(241,239,234,0.3)] focus-visible:ring-0"
+            className="pl-9 bg-card border-border text-foreground placeholder:text-muted-foreground text-xs h-9 rounded-xl focus-visible:border-input focus-visible:ring-0"
           />
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl border border-[rgba(241,239,234,0.08)] bg-sumi-surface">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl border border-border bg-card">
           {(["all", "published", "draft"] as const).map((mode) => (
             <button
               key={mode}
               onClick={() => setStatusFilter(mode)}
               className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition-all cursor-pointer ${
                 statusFilter === mode
-                  ? "bg-[#22272B] text-[#F1EFEA] border border-[rgba(241,239,234,0.12)] shadow-xs"
-                  : "text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#1A1E21]"
+                  ? "bg-muted text-foreground border border-border shadow-xs"
+                  : "text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
             >
               {mode}
@@ -157,9 +153,9 @@ function FormsContent() {
           !searchQuery && statusFilter === "all" ? (
             <Button
               onClick={() => setCreateModalOpen(true)}
-              className="h-9 px-4 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs shadow-xs hover:bg-[#FFFFFF] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-4 rounded-xl bg-primary text-primary-foreground font-bold text-xs shadow-xs hover:bg-primary/90 inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <Plus className="size-4 text-[#0D0F10]" />
+              <Plus className="size-4 text-primary-foreground" />
               <span>Create First Form</span>
             </Button>
           ) : undefined
@@ -177,13 +173,13 @@ function FormsContent() {
             <div
               key={form.id}
               onClick={() => router.push(`/dashboard/forms/${form.id}/submissions`)}
-              className="block rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-sumi-surface p-4 transition-all active:bg-[#1A1E21] cursor-pointer space-y-3 shadow-md"
+              className="block rounded-lg border border-border bg-card p-4 transition-all active:bg-secondary cursor-pointer space-y-3 shadow-md"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-sm font-semibold text-[#F1EFEA]">{form.title}</h2>
+                  <h2 className="truncate text-sm font-semibold text-foreground">{form.title}</h2>
                   {form.description && (
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9A9D96]">
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                       {form.description}
                     </p>
                   )}
@@ -192,33 +188,33 @@ function FormsContent() {
                   variant={form.isPublished ? "default" : "secondary"}
                   className={`shrink-0 text-[10px] font-mono uppercase px-2 py-0.5 rounded-full ${
                     form.isPublished
-                      ? "bg-[#F1EFEA] text-[#0D0F10] font-bold"
-                      : "bg-[#22272B] text-[#9A9D96] border border-[rgba(241,239,234,0.08)]"
+                      ? "bg-primary text-primary-foreground font-bold"
+                      : "bg-muted text-muted-foreground border border-border"
                   }`}
                 >
                   {form.isPublished ? "Published" : "Draft"}
                 </Badge>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#9A9D96] pt-1 border-t border-sumi-border font-mono">
+              <div className="flex items-center justify-between text-xs text-muted-foreground pt-1 border-t border-border font-mono">
                 <span>{`${form.submissionCount ?? 0} response${(form.submissionCount ?? 0) === 1 ? "" : "s"}`}</span>
-                <span className="text-[11px] text-slate-text">
+                <span className="text-[11px] text-muted-foreground">
                   {form.createdAt ? new Date(form.createdAt).toLocaleDateString() : "—"}
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 pt-2 border-t border-sumi-border">
+              <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 pt-2 border-t border-border">
                 {form.isPublished && (
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[11px] sm:text-xs text-[#F1EFEA] shrink-0"
+                    className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-border bg-muted text-[11px] sm:text-xs text-foreground shrink-0"
                     onClick={(e) => {
                       e.stopPropagation();
                       setSharingForm({ id: form.id, title: form.title });
                     }}
                   >
-                    <Share2 className="size-3 sm:size-3.5 mr-1 text-[#9A9D96]" />
+                    <Share2 className="size-3 sm:size-3.5 mr-1 text-muted-foreground" />
                     <span>Share</span>
                   </Button>
                 )}
@@ -226,46 +222,47 @@ function FormsContent() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[11px] sm:text-xs text-[#F1EFEA] shrink-0"
+                  className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-border bg-muted text-[11px] sm:text-xs text-foreground shrink-0"
                   onClick={(e) => {
                     e.stopPropagation();
                     router.push(`/dashboard/forms/${form.id}/submissions`);
                   }}
                 >
-                  <Inbox className="size-3 sm:size-3.5 mr-1 text-[#9A9D96]" />
+                  <Inbox className="size-3 sm:size-3.5 mr-1 text-muted-foreground" />
                   <span>Submissions</span>
                 </Button>
 
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[11px] sm:text-xs text-[#F1EFEA] shrink-0"
+                  className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-border bg-muted text-[11px] sm:text-xs text-foreground shrink-0"
                   onClick={(e) => {
                     e.stopPropagation();
                     router.push(`/dashboard/forms/${form.id}/integrations`);
                   }}
                 >
-                  <Blocks className="size-3 sm:size-3.5 mr-1 text-[#9A9D96]" />
+                  <Blocks className="size-3 sm:size-3.5 mr-1 text-muted-foreground" />
                   <span>Integrations</span>
                 </Button>
 
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[11px] sm:text-xs text-[#F1EFEA] shrink-0"
+                  className="h-7 sm:h-8 px-2 sm:px-3 rounded-lg border-border bg-muted text-[11px] sm:text-xs text-foreground shrink-0"
                   onClick={(e) => {
                     e.stopPropagation();
                     router.push(`/dashboard/forms/${form.id}`);
                   }}
                 >
-                  <PencilIcon className="size-3 sm:size-3.5 mr-1 text-[#9A9D96]" />
+                  <PencilIcon className="size-3 sm:size-3.5 mr-1 text-muted-foreground" />
                   <span>Edit</span>
                 </Button>
 
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-lg text-slate-text hover:text-rose-400 hover:bg-rose-500/10"
+                  aria-label={`Delete ${form.title}`}
+                  className="size-8 rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10"
                   onClick={(e) => {
                     e.stopPropagation();
                     setDeletingForm({ id: form.id, title: form.title });
@@ -279,25 +276,25 @@ function FormsContent() {
         </div>
 
         {/* Desktop Table View */}
-        <div className="relative z-10 hidden md:block rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-sumi-surface backdrop-blur-xl overflow-x-auto">
+        <div className="relative z-10 hidden md:block rounded-lg border border-border bg-card backdrop-blur-xl overflow-x-auto">
           <Table>
-            <TableHeader className="bg-[#1A1E21]/60">
-              <TableRow className="border-sumi-border hover:bg-transparent">
-                <TableHead className="text-xs font-semibold text-[#9A9D96]">Title</TableHead>
-                <TableHead className="text-xs font-semibold text-[#9A9D96]">Status</TableHead>
-                <TableHead className="text-xs font-semibold text-[#9A9D96]">Description</TableHead>
-                <TableHead className="text-xs font-semibold text-[#9A9D96]">Created</TableHead>
-                <TableHead className="text-xs font-semibold text-[#9A9D96] text-right w-24">Actions</TableHead>
+            <TableHeader className="bg-secondary/60">
+              <TableRow className="border-border hover:bg-transparent">
+                <TableHead className="text-xs font-semibold text-muted-foreground">Title</TableHead>
+                <TableHead className="text-xs font-semibold text-muted-foreground">Status</TableHead>
+                <TableHead className="text-xs font-semibold text-muted-foreground">Description</TableHead>
+                <TableHead className="text-xs font-semibold text-muted-foreground">Created</TableHead>
+                <TableHead className="text-xs font-semibold text-muted-foreground text-right w-24">Actions</TableHead>
               </TableRow>
             </TableHeader>
 
             <TableBody>
               {filteredForms.map((form) => (
-                <TableRow key={form.id} className="border-sumi-border hover:bg-[#1A1E21] text-xs transition-colors">
-                  <TableCell className="font-semibold text-[#F1EFEA]">
+                <TableRow key={form.id} className="border-border hover:bg-secondary text-xs transition-colors">
+                  <TableCell className="font-semibold text-foreground">
                     <Link
                       href={`/dashboard/forms/${form.id}/submissions`}
-                      className="hover:underline hover:text-white transition-colors"
+                      className="hover:underline hover:text-foreground transition-colors"
                       title="View form submissions"
                     >
                       {form.title}
@@ -308,15 +305,15 @@ function FormsContent() {
                       variant={form.isPublished ? "default" : "secondary"}
                       className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${
                         form.isPublished
-                          ? "bg-[#F1EFEA] text-[#0D0F10] font-bold shadow-xs"
-                          : "bg-[#22272B] text-[#9A9D96] border border-[rgba(241,239,234,0.08)]"
+                          ? "bg-primary text-primary-foreground font-bold shadow-xs"
+                          : "bg-muted text-muted-foreground border border-border"
                       }`}
                     >
                       {form.isPublished ? "Published" : "Draft"}
                     </Badge>
                   </TableCell>
-                  <TableCell className="text-[#9A9D96] max-w-xs truncate">{form.description ?? "—"}</TableCell>
-                  <TableCell className="text-slate-text font-mono text-[11px]">
+                  <TableCell className="text-muted-foreground max-w-xs truncate">{form.description ?? "—"}</TableCell>
+                  <TableCell className="text-muted-foreground font-mono text-[11px]">
                     {form.createdAt ? new Date(form.createdAt).toLocaleDateString() : "—"}
                   </TableCell>
                   <TableCell className="text-right">
@@ -325,7 +322,7 @@ function FormsContent() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="size-7 text-[#9A9D96] hover:text-[#F1EFEA] cursor-pointer"
+                          className="size-7 text-muted-foreground hover:text-foreground cursor-pointer"
                           title="Share form"
                           onClick={() => setSharingForm({ id: form.id, title: form.title })}
                         >
@@ -334,21 +331,21 @@ function FormsContent() {
                         </Button>
                       )}
 
-                      <Button variant="ghost" size="icon" className="size-7 text-[#9A9D96] hover:text-[#F1EFEA] cursor-pointer" title="View Submissions" asChild>
+                      <Button variant="ghost" size="icon" className="size-7 text-muted-foreground hover:text-foreground cursor-pointer" title="View Submissions" asChild>
                         <Link href={`/dashboard/forms/${form.id}/submissions`}>
                           <Inbox className="size-3.5" />
                           <span className="sr-only">Submissions for {form.title}</span>
                         </Link>
                       </Button>
 
-                      <Button variant="ghost" size="icon" className="size-7 text-[#9A9D96] hover:text-[#F1EFEA] cursor-pointer" title="Manage Integrations" asChild>
+                      <Button variant="ghost" size="icon" className="size-7 text-muted-foreground hover:text-foreground cursor-pointer" title="Manage Integrations" asChild>
                         <Link href={`/dashboard/forms/${form.id}/integrations`}>
                           <Blocks className="size-3.5" />
                           <span className="sr-only">Integrations for {form.title}</span>
                         </Link>
                       </Button>
 
-                      <Button variant="ghost" size="icon" className="size-7 text-[#9A9D96] hover:text-[#F1EFEA] cursor-pointer" title="Edit form" asChild>
+                      <Button variant="ghost" size="icon" className="size-7 text-muted-foreground hover:text-foreground cursor-pointer" title="Edit form" asChild>
                         <Link href={`/dashboard/forms/${form.id}`}>
                           <PencilIcon className="size-3.5" />
                           <span className="sr-only">Edit {form.title}</span>
@@ -358,7 +355,7 @@ function FormsContent() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="size-7 text-slate-text hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
+                        className="size-7 text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                         onClick={() => setDeletingForm({ id: form.id, title: form.title })}
                         title="Delete form"
                       >
@@ -392,10 +389,10 @@ function FormsContent() {
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={!!deletingForm} onOpenChange={(open) => !isDeleting && !open && setDeletingForm(null)}>
-        <DialogContent className="bg-[#1A1E21] border-[rgba(241,239,234,0.12)] text-[#F1EFEA] backdrop-blur-2xl rounded-2xl max-w-sm">
+        <DialogContent className="bg-secondary border-border text-foreground backdrop-blur-2xl rounded-lg max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-base font-bold text-[#F1EFEA]">Delete Form?</DialogTitle>
-            <DialogDescription className="text-xs text-[#9A9D96]">
+            <DialogTitle className="text-base font-bold text-foreground">Delete Form?</DialogTitle>
+            <DialogDescription className="text-xs text-muted-foreground">
               Are you sure you want to delete &ldquo;{deletingForm?.title}&rdquo;? This permanently removes the form and all recorded responses.
             </DialogDescription>
           </DialogHeader>
@@ -405,7 +402,7 @@ function FormsContent() {
               variant="outline"
               size="sm"
               disabled={isDeleting}
-              className="border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] text-xs cursor-pointer"
+              className="border-border bg-muted text-foreground hover:bg-accent text-xs cursor-pointer"
               onClick={() => setDeletingForm(null)}
             >
               Cancel
@@ -446,9 +443,9 @@ export default function FormsPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex-1 overflow-y-auto bg-[#0D0F10] text-[#F1EFEA] p-4 md:p-8 space-y-6">
-          <div className="h-16 rounded-2xl bg-sumi-surface border border-[rgba(241,239,234,0.08)] animate-pulse" />
-          <div className="h-64 rounded-2xl border border-[rgba(241,239,234,0.08)] bg-sumi-surface animate-pulse" />
+        <div className="flex-1 overflow-y-auto bg-background text-foreground p-4 md:p-8 space-y-6">
+          <div className="h-16 rounded-lg bg-card border border-border animate-pulse" />
+          <div className="h-64 rounded-lg border border-border bg-card animate-pulse" />
         </div>
       }
     >

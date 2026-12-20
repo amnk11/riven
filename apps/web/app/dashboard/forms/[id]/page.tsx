@@ -72,7 +72,7 @@ const FlowCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex-1 h-full w-full bg-neutral-950 flex items-center justify-center text-xs text-neutral-400">
+      <div className="flex-1 h-full w-full bg-card flex items-center justify-center text-xs text-muted-foreground">
         Loading Flow Canvas...
       </div>
     ),
@@ -511,21 +511,21 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
   };
 
   return (
-    <div className="relative flex flex-col h-screen overflow-hidden bg-[#0D0F10] text-[#F1EFEA] selection:bg-white/20">
+    <div className="relative flex flex-col h-screen overflow-hidden bg-background text-foreground selection:bg-secondary">
       {/* Top Studio Toolbar */}
-      <header className="h-14 shrink-0 px-4 md:px-6 border-b border-sumi-border bg-sumi-surface/90 backdrop-blur-2xl flex items-center justify-between gap-4 z-20">
+      <header className="h-14 shrink-0 px-4 md:px-6 border-b border-border bg-card/90 backdrop-blur-2xl flex items-center justify-between gap-4 z-20">
         <div className="flex items-center gap-3 min-w-0">
-          <Button variant="ghost" size="icon" className="size-8 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA]" asChild>
+          <Button variant="ghost" size="icon" className="size-8 rounded-lg text-muted-foreground hover:text-foreground" asChild>
             <Link href="/dashboard/forms">
               <ArrowLeft className="size-4" />
               <span className="sr-only">Back to forms</span>
             </Link>
           </Button>
 
-          <div className="h-4 w-px bg-[rgba(241,239,234,0.1)]" />
+          <div className="h-4 w-px bg-border" />
 
           <div className="flex items-center gap-2 min-w-0">
-            <h1 className="text-sm font-bold tracking-tight text-[#F1EFEA] truncate max-w-xs sm:max-w-md">
+            <h1 className="text-sm font-bold tracking-tight text-foreground truncate max-w-xs sm:max-w-md">
               {isFormLoading ? "Loading..." : formTitle || "Untitled Form"}
             </h1>
 
@@ -534,8 +534,8 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                 variant={form.isPublished ? "default" : "secondary"}
                 className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full ${
                   form.isPublished
-                    ? "bg-[#F1EFEA] text-[#0D0F10] font-bold"
-                    : "bg-[#22272B] text-[#9A9D96] border border-[rgba(241,239,234,0.08)]"
+                    ? "bg-primary text-primary-foreground font-bold"
+                    : "bg-muted text-muted-foreground border border-border"
                 }`}
               >
                 {form.isPublished ? "Published" : "Draft"}
@@ -544,19 +544,19 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
             {/* Live Autosave Indicator */}
             {saveStatus === "saving" && (
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-[10px] font-mono text-indigo-400">
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-indigo-500/20 bg-indigo-500/10 text-[10px] font-mono text-indigo-700 dark:text-indigo-400">
                 <Loader2 className="size-2.5 animate-spin" />
                 <span>Saving…</span>
               </div>
             )}
             {saveStatus === "saved" && (
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-[10px] font-mono text-emerald-400">
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 text-[10px] font-mono text-emerald-700 dark:text-emerald-400">
                 <span className="size-1.5 rounded-full bg-emerald-400" />
                 <span>Saved</span>
               </div>
             )}
             {saveStatus === "unsaved" && (
-              <div className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-amber-500/20 bg-amber-500/10 text-[10px] font-mono text-amber-400">
+              <div className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-amber-500/20 bg-amber-500/10 text-[10px] font-mono text-amber-700 dark:text-amber-400">
                 <span className="size-1.5 rounded-full bg-amber-400" />
                 <span>Unsaved changes</span>
               </div>
@@ -567,7 +567,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
                 onClick={() => {
                   handleUpdateFormInfo({ title: formTitle, description: formDescription });
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-rose-500/30 bg-rose-500/10 text-[10px] font-mono text-rose-400 hover:bg-rose-500/20 cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-rose-500/30 bg-rose-500/10 text-[10px] font-mono text-rose-700 dark:text-rose-400 hover:bg-rose-500/20 cursor-pointer"
                 title="Click to retry saving"
               >
                 <span className="size-1.5 rounded-full bg-rose-400" />
@@ -578,13 +578,13 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
         </div>
 
         {/* Segmented View Mode Switcher */}
-        <div className="hidden sm:flex items-center p-1 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B]">
+        <div className="hidden sm:flex items-center p-1 rounded-xl border border-border bg-muted">
           <button
             onClick={() => setBuilderMode("classic")}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               builderMode === "classic"
-                ? "bg-[#1A1E21] text-[#F1EFEA] border border-[rgba(241,239,234,0.14)] shadow-xs"
-                : "text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#2A3035]"
+                ? "bg-secondary text-foreground border border-input shadow-xs"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent"
             }`}
           >
             <LayoutGrid className="size-3.5" />
@@ -595,8 +595,8 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             onClick={() => setBuilderMode("flow")}
             className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               builderMode === "flow"
-                ? "bg-[#1A1E21] text-[#F1EFEA] border border-[rgba(241,239,234,0.14)] shadow-xs"
-                : "text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#2A3035]"
+                ? "bg-secondary text-foreground border border-input shadow-xs"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent"
             }`}
           >
             <GitBranch className="size-3.5" />
@@ -609,17 +609,17 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
           <Button
             variant="outline"
             size="sm"
-            className="h-8 rounded-full border-[#D83A1E]/30 bg-[#D83A1E]/10 text-[#F1EFEA] hover:bg-[#D83A1E]/20 hover:border-[#D83A1E]/50 text-xs font-medium px-3.5 gap-1.5 cursor-pointer shadow-xs"
+            className="h-8 rounded-full border-studio-brand/30 bg-studio-brand/10 text-foreground hover:bg-studio-brand/20 hover:border-studio-brand/50 text-xs font-medium px-3.5 gap-1.5 cursor-pointer shadow-xs"
             onClick={() => setAiEditorOpen(true)}
           >
-            <Bot className="size-3.5 text-[#D83A1E]" />
+            <Bot className="size-3.5 text-studio-brand" />
             <span>AI Assistant</span>
           </Button>
 
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+            className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
             onClick={() => setShortcutsOpen(true)}
             title="Keyboard Shortcuts (?)"
           >
@@ -632,20 +632,20 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
               <Button
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-full border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[#F1EFEA] hover:bg-[#22272B] hover:text-white backdrop-blur-md text-xs font-medium px-3.5"
+                className="h-8 rounded-full border-border bg-secondary text-foreground hover:bg-muted hover:text-foreground backdrop-blur-md text-xs font-medium px-3.5"
                 onClick={() => setShareOpen(true)}
               >
-                <Share2 className="size-3.5 mr-1.5 text-[#9A9D96]" />
+                <Share2 className="size-3.5 mr-1.5 text-muted-foreground" />
                 <span>Share</span>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="sm"
-                className="h-8 rounded-full border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[#F1EFEA] hover:bg-[#22272B] hover:text-white backdrop-blur-md text-xs font-medium px-3.5"
+                className="h-8 rounded-full border-border bg-secondary text-foreground hover:bg-muted hover:text-foreground backdrop-blur-md text-xs font-medium px-3.5"
               >
                 <Link href={`/dashboard/forms/${formId}/integrations`}>
-                  <Blocks className="size-3.5 mr-1.5 text-[#9A9D96]" />
+                  <Blocks className="size-3.5 mr-1.5 text-muted-foreground" />
                   <span>Integrations</span>
                 </Link>
               </Button>
@@ -656,10 +656,10 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             asChild
             variant="outline"
             size="sm"
-            className="h-8 rounded-full border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[#F1EFEA] hover:bg-[#22272B] hover:text-white backdrop-blur-md text-xs font-medium px-3.5"
+            className="h-8 rounded-full border-border bg-secondary text-foreground hover:bg-muted hover:text-foreground backdrop-blur-md text-xs font-medium px-3.5"
           >
             <Link href={`/form/${formId}?preview=true`} target="_blank">
-              <EyeIcon className="size-3.5 mr-1.5 text-[#9A9D96]" />
+              <EyeIcon className="size-3.5 mr-1.5 text-muted-foreground" />
               <span>Preview</span>
             </Link>
           </Button>
@@ -669,8 +669,8 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             onClick={handleTogglePublish}
             className={`h-8 rounded-full text-xs font-medium px-4 shadow-sm transition-all duration-200 cursor-pointer ${
               form?.isPublished
-                ? "bg-[#22272B] text-[#9A9D96] hover:bg-[#2A3035] hover:text-[#F1EFEA] border border-[rgba(241,239,234,0.08)]"
-                : "bg-[#D83A1E] text-white hover:bg-[#B32B13]"
+                ? "bg-muted text-muted-foreground hover:bg-accent hover:text-foreground border border-border"
+                : "bg-primary text-primary-foreground hover:bg-primary/90"
             }`}
           >
             <GlobeIcon className="size-3.5 mr-1.5" />
@@ -685,8 +685,8 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             onClick={handleTogglePublish}
             className={`h-8 px-2.5 rounded-full text-xs font-medium ${
               form?.isPublished
-                ? "bg-[#22272B] text-[#9A9D96] border border-[rgba(241,239,234,0.08)]"
-                : "bg-[#D83A1E] text-white"
+                ? "bg-muted text-muted-foreground border border-border"
+                : "bg-primary text-primary-foreground"
             }`}
           >
             <GlobeIcon className="size-3.5 mr-1" />
@@ -697,7 +697,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             <Button
               variant="outline"
               size="sm"
-              className="h-8 px-2.5 rounded-full border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[#F1EFEA]"
+              className="h-8 px-2.5 rounded-full border-border bg-secondary text-foreground"
               onClick={() => setShareOpen(true)}
             >
               <Share2 className="size-3.5" />
@@ -711,41 +711,41 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
               <Button
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+                className="size-8 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted"
               >
                 <MoreVertical className="size-4" />
                 <span className="sr-only">More options</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-48 bg-[#1A1E21] border-[rgba(241,239,234,0.12)] text-[#F1EFEA] rounded-xl shadow-2xl">
-              <DropdownMenuItem onClick={() => setAiEditorOpen(true)} className="text-xs cursor-pointer py-2 text-[#F1EFEA] hover:bg-[#22272B]">
-                <Bot className="size-3.5 mr-2 text-[#D83A1E]" />
+            <DropdownMenuContent align="end" className="w-48 bg-secondary border-border text-foreground rounded-xl shadow-md">
+              <DropdownMenuItem onClick={() => setAiEditorOpen(true)} className="text-xs cursor-pointer py-2 text-foreground hover:bg-muted">
+                <Bot className="size-3.5 mr-2 text-studio-brand" />
                 AI Assistant
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2 text-[#F1EFEA] hover:bg-[#22272B]">
+              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2 text-foreground hover:bg-muted">
                 <Link href={`/form/${formId}?preview=true`} target="_blank">
-                  <EyeIcon className="size-3.5 mr-2 text-[#9A9D96]" />
+                  <EyeIcon className="size-3.5 mr-2 text-muted-foreground" />
                   Preview Form
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2 text-[#F1EFEA] hover:bg-[#22272B]">
+              <DropdownMenuItem asChild className="text-xs cursor-pointer py-2 text-foreground hover:bg-muted">
                 <Link href={`/dashboard/forms/${formId}/integrations`}>
-                  <Blocks className="size-3.5 mr-2 text-[#9A9D96]" />
+                  <Blocks className="size-3.5 mr-2 text-muted-foreground" />
                   Integrations
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => setBuilderMode(builderMode === "classic" ? "flow" : "classic")}
-                className="text-xs cursor-pointer py-2 border-t border-[rgba(241,239,234,0.08)] mt-1 text-[#F1EFEA] hover:bg-[#22272B]"
+                className="text-xs cursor-pointer py-2 border-t border-border mt-1 text-foreground hover:bg-muted"
               >
                 {builderMode === "classic" ? (
                   <>
-                    <GitBranch className="size-3.5 mr-2 text-[#D83A1E]" />
+                    <GitBranch className="size-3.5 mr-2 text-studio-brand" />
                     Switch to Flow Mode
                   </>
                 ) : (
                   <>
-                    <LayoutGrid className="size-3.5 mr-2 text-[#D83A1E]" />
+                    <LayoutGrid className="size-3.5 mr-2 text-studio-brand" />
                     Switch to Classic Mode
                   </>
                 )}
@@ -769,8 +769,8 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
               <SidebarPalette isOpen={sidebarOpen} onToggle={() => setSidebarOpen((prev) => !prev)} />
             </div>
 
-            <main className="flex-1 flex flex-col bg-black overflow-hidden relative w-full">
-              <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 size-120 bg-white/2.5 blur-[150px] pointer-events-none rounded-full" />
+            <main className="flex-1 flex flex-col bg-background overflow-hidden relative w-full">
+              <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 size-120 bg-secondary blur-[150px] pointer-events-none rounded-full" />
 
               <FormCanvas
                 formTitle={formTitle}
@@ -818,7 +818,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
         </DndContext>
       ) : (
         <div className="flex-1 flex overflow-hidden relative z-10 pb-20 lg:pb-0">
-          <main className="flex-1 relative bg-black overflow-hidden w-full">
+          <main className="flex-1 relative bg-background overflow-hidden w-full">
             <FlowCanvas
               fields={localFields}
               selectedFieldId={selectedFieldId}
@@ -856,10 +856,10 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
       {/* Mobile Classic Builder action bar. Flow mode uses its own compact canvas bar. */}
       {builderMode === "classic" && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 bg-neutral-950/95 border-t border-white/10 backdrop-blur-xl flex items-center justify-around gap-2 px-3 pt-2 mobile-safe-bottom z-40">
+        <div className="lg:hidden fixed bottom-0 inset-x-0 bg-card border-t border-border backdrop-blur-xl flex items-center justify-around gap-2 px-3 pt-2 mobile-safe-bottom z-40">
           <Button
             onClick={() => setMobilePaletteOpen(true)}
-            className="h-11 px-4 rounded-xl bg-white text-black font-semibold text-xs flex items-center gap-2 shadow-lg"
+            className="h-11 px-4 rounded-xl bg-primary text-primary-foreground font-semibold text-xs flex items-center gap-2 shadow-lg"
           >
             <Plus className="size-4 shrink-0" />
             <span>Add Field</span>
@@ -869,7 +869,7 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
             variant={mobileReorderMode ? "default" : "outline"}
             onClick={() => setMobileReorderMode((current) => !current)}
             className={`h-11 px-3 rounded-xl font-medium text-xs flex items-center gap-2 ${
-              mobileReorderMode ? "bg-white text-black" : "border-white/15 bg-neutral-900/60 text-white"
+              mobileReorderMode ? "bg-primary text-primary-foreground" : "border-border bg-card text-foreground"
             }`}
           >
             <Layers className="size-4 shrink-0" />
@@ -879,9 +879,9 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
           <Button
             variant="outline"
             onClick={() => setMobileInspectorOpen(true)}
-            className="h-11 px-3 rounded-xl border-white/15 bg-neutral-900/60 text-white font-medium text-xs flex items-center gap-2"
+            className="h-11 px-3 rounded-xl border-border bg-card text-foreground font-medium text-xs flex items-center gap-2"
           >
-            <Sliders className="size-4 shrink-0 text-zinc-300" />
+            <Sliders className="size-4 shrink-0 text-muted-foreground" />
             <span>{selectedField ? "Edit Field" : "Form Settings"}</span>
           </Button>
         </div>
@@ -889,10 +889,10 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
       {/* Mobile Field Library Sheet */}
       <Sheet open={mobilePaletteOpen} onOpenChange={setMobilePaletteOpen}>
-        <SheetContent side="bottom" showCloseButton className="mobile-sheet-height bg-neutral-950 border-t border-white/10 text-white p-0 flex flex-col">
-          <SheetHeader className="p-4 border-b border-white/10 text-left">
-            <SheetTitle className="flex items-center gap-2 text-white text-base">
-              <Layers className="size-4 text-zinc-300" />
+        <SheetContent side="bottom" showCloseButton className="mobile-sheet-height bg-card border-t border-border text-foreground p-0 flex flex-col">
+          <SheetHeader className="p-4 border-b border-border text-left">
+            <SheetTitle className="flex items-center gap-2 text-foreground text-base">
+              <Layers className="size-4 text-muted-foreground" />
               <span>Field Library</span>
             </SheetTitle>
           </SheetHeader>
@@ -917,10 +917,10 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
       {/* Mobile Property Inspector Sheet */}
       <Sheet open={mobileInspectorOpen} onOpenChange={setMobileInspectorOpen}>
-        <SheetContent side="bottom" showCloseButton className="mobile-sheet-height bg-neutral-950 border-t border-white/10 text-white p-0 flex flex-col">
-          <SheetHeader className="p-4 border-b border-white/10 text-left">
-            <SheetTitle className="flex items-center gap-2 text-white text-base">
-              <Sliders className="size-4 text-zinc-300" />
+        <SheetContent side="bottom" showCloseButton className="mobile-sheet-height bg-card border-t border-border text-foreground p-0 flex flex-col">
+          <SheetHeader className="p-4 border-b border-border text-left">
+            <SheetTitle className="flex items-center gap-2 text-foreground text-base">
+              <Sliders className="size-4 text-muted-foreground" />
               <span>{selectedField ? `Edit "${selectedField.label}"` : "Form Settings"}</span>
             </SheetTitle>
           </SheetHeader>
@@ -954,36 +954,36 @@ export default function FormBuilderPage({ params }: { params: Promise<{ id: stri
 
       {/* Keyboard Shortcuts Help Dialog */}
       <Dialog open={shortcutsOpen} onOpenChange={setShortcutsOpen}>
-        <DialogContent className="bg-neutral-950 border-white/10 text-white backdrop-blur-2xl rounded-2xl max-w-sm p-5 shadow-2xl">
-          <DialogHeader className="space-y-1 text-left pb-2 border-b border-white/6">
-            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-[10px] font-mono text-neutral-300 w-fit">
-              <Keyboard className="size-3 text-zinc-400" />
+        <DialogContent className="bg-card border-border text-foreground backdrop-blur-2xl rounded-lg max-w-sm p-5 shadow-md">
+          <DialogHeader className="space-y-1 text-left pb-2 border-b border-border">
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border border-border bg-secondary text-[10px] font-mono text-muted-foreground w-fit">
+              <Keyboard className="size-3 text-muted-foreground" />
               <span>Shortcuts Reference</span>
             </div>
-            <DialogTitle className="text-base font-bold tracking-tight text-white pt-1">
+            <DialogTitle className="text-base font-bold tracking-tight text-foreground pt-1">
               Keyboard Shortcuts
             </DialogTitle>
-            <DialogDescription className="text-xs text-neutral-400">
+            <DialogDescription className="text-xs text-muted-foreground">
               Power-user keys for faster form building.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-2.5 pt-2 text-xs">
-            <div className="flex items-center justify-between py-1 border-b border-white/4">
-              <span className="text-neutral-300">Open shortcuts reference</span>
-              <kbd className="px-2 py-0.5 rounded bg-neutral-900 border border-white/15 text-[11px] font-mono text-white">?</kbd>
+            <div className="flex items-center justify-between py-1 border-b border-border">
+              <span className="text-muted-foreground">Open shortcuts reference</span>
+              <kbd className="px-2 py-0.5 rounded bg-card border border-border text-[11px] font-mono text-foreground">?</kbd>
             </div>
-            <div className="flex items-center justify-between py-1 border-b border-white/4">
-              <span className="text-neutral-300">Deselect active field</span>
-              <kbd className="px-2 py-0.5 rounded bg-neutral-900 border border-white/15 text-[11px] font-mono text-white">Esc</kbd>
+            <div className="flex items-center justify-between py-1 border-b border-border">
+              <span className="text-muted-foreground">Deselect active field</span>
+              <kbd className="px-2 py-0.5 rounded bg-card border border-border text-[11px] font-mono text-foreground">Esc</kbd>
             </div>
-            <div className="flex items-center justify-between py-1 border-b border-white/4">
-              <span className="text-neutral-300">Delete selected field</span>
-              <kbd className="px-2 py-0.5 rounded bg-neutral-900 border border-white/15 text-[11px] font-mono text-white">Del / Backspace</kbd>
+            <div className="flex items-center justify-between py-1 border-b border-border">
+              <span className="text-muted-foreground">Delete selected field</span>
+              <kbd className="px-2 py-0.5 rounded bg-card border border-border text-[11px] font-mono text-foreground">Del / Backspace</kbd>
             </div>
             <div className="flex items-center justify-between py-1">
-              <span className="text-neutral-300">Force sync & save</span>
-              <kbd className="px-2 py-0.5 rounded bg-neutral-900 border border-white/15 text-[11px] font-mono text-white">Ctrl / ⌘ + S</kbd>
+              <span className="text-muted-foreground">Force sync & save</span>
+              <kbd className="px-2 py-0.5 rounded bg-card border border-border text-[11px] font-mono text-foreground">Ctrl / ⌘ + S</kbd>
             </div>
           </div>
         </DialogContent>

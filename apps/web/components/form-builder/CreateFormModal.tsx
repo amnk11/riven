@@ -61,12 +61,12 @@ export function CreateFormModal({ open, onOpenChange, onSelectAI }: CreateFormMo
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-[#1A1E21] border-[rgba(241,239,234,0.12)] border-t-[rgba(241,239,234,0.2)] text-[#F1EFEA] backdrop-blur-2xl rounded-2xl max-w-md p-6 shadow-2xl">
+      <DialogContent className="bg-secondary border-border border-t-input text-foreground backdrop-blur-2xl rounded-lg max-w-md p-6 shadow-md">
         <DialogHeader className="space-y-1 text-left">
-          <DialogTitle className="text-xl font-bold tracking-tight text-[#F1EFEA]">
+          <DialogTitle className="text-xl font-bold tracking-tight text-foreground">
             Create New Form
           </DialogTitle>
-          <DialogDescription className="text-xs text-[#9A9D96]">
+          <DialogDescription className="text-xs text-muted-foreground">
             Choose how you want to start building.
           </DialogDescription>
         </DialogHeader>
@@ -77,16 +77,16 @@ export function CreateFormModal({ open, onOpenChange, onSelectAI }: CreateFormMo
             type="button"
             onClick={handleOpenAIModal}
             disabled={isCreatingBlank}
-            className="w-full text-left group relative p-4 rounded-xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] backdrop-blur-xl hover:bg-[#22272B] hover:border-[rgba(241,239,234,0.2)] focus-visible:ring-2 focus-visible:ring-[#F1EFEA] focus-visible:outline-none transition-all duration-200 cursor-pointer shadow-md flex items-start gap-3.5"
+            className="w-full text-left group relative p-4 rounded-xl border border-border bg-card backdrop-blur-xl hover:bg-muted hover:border-input focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none transition-all duration-200 cursor-pointer shadow-md flex items-start gap-3.5"
           >
-            <div className="p-2.5 rounded-lg border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#9A9D96] group-hover:bg-[#F1EFEA] group-hover:text-[#0D0F10] transition-all shrink-0">
+            <div className="p-2.5 rounded-lg border border-border bg-muted text-muted-foreground group-hover:bg-primary/90 group-hover:text-primary-foreground transition-all shrink-0">
               <PenLine className="size-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-xs font-semibold text-[#F1EFEA] tracking-tight">
+              <h4 className="text-xs font-semibold text-foreground tracking-tight">
                 Generate with AI
               </h4>
-              <p className="text-[11px] text-[#9A9D96] mt-0.5 leading-normal">
+              <p className="text-[11px] text-muted-foreground mt-0.5 leading-normal">
                 Describe your form prompt and generate questions and layout automatically.
               </p>
             </div>
@@ -97,19 +97,19 @@ export function CreateFormModal({ open, onOpenChange, onSelectAI }: CreateFormMo
             type="button"
             onClick={handleCreateBlank}
             disabled={isCreatingBlank}
-            className={`w-full text-left group relative p-4 rounded-xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] backdrop-blur-xl hover:bg-[#22272B] hover:border-[rgba(241,239,234,0.2)] focus-visible:ring-2 focus-visible:ring-[#F1EFEA] focus-visible:outline-none transition-all duration-200 cursor-pointer shadow-md flex items-start gap-3.5 ${
+            className={`w-full text-left group relative p-4 rounded-xl border border-border bg-card backdrop-blur-xl hover:bg-muted hover:border-input focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none transition-all duration-200 cursor-pointer shadow-md flex items-start gap-3.5 ${
               isCreatingBlank ? "opacity-60 pointer-events-none" : ""
             }`}
           >
-            <div className="p-2.5 rounded-lg border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#9A9D96] group-hover:bg-[#F1EFEA] group-hover:text-[#0D0F10] transition-all shrink-0">
+            <div className="p-2.5 rounded-lg border border-border bg-muted text-muted-foreground group-hover:bg-primary/90 group-hover:text-primary-foreground transition-all shrink-0">
               {isCreatingBlank ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-xs font-semibold text-[#F1EFEA] tracking-tight flex items-center gap-2">
+              <h4 className="text-xs font-semibold text-foreground tracking-tight flex items-center gap-2">
                 <span>Blank Form</span>
-                {isCreatingBlank && <span className="text-[10px] text-amber-400 font-mono">Creating…</span>}
+                {isCreatingBlank && <span className="text-[10px] text-amber-700 dark:text-amber-400 font-mono">Creating…</span>}
               </h4>
-              <p className="text-[11px] text-[#9A9D96] mt-0.5 leading-normal">
+              <p className="text-[11px] text-muted-foreground mt-0.5 leading-normal">
                 Start with a blank canvas and add fields manually.
               </p>
             </div>
@@ -120,16 +120,16 @@ export function CreateFormModal({ open, onOpenChange, onSelectAI }: CreateFormMo
             type="button"
             onClick={handleUseTemplate}
             disabled={isCreatingBlank}
-            className="w-full text-left group relative p-4 rounded-xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] backdrop-blur-xl hover:bg-[#22272B] hover:border-[rgba(241,239,234,0.2)] focus-visible:ring-2 focus-visible:ring-[#F1EFEA] focus-visible:outline-none transition-all duration-200 cursor-pointer shadow-md flex items-start gap-3.5"
+            className="w-full text-left group relative p-4 rounded-xl border border-border bg-card backdrop-blur-xl hover:bg-muted hover:border-input focus-visible:ring-2 focus-visible:ring-foreground focus-visible:outline-none transition-all duration-200 cursor-pointer shadow-md flex items-start gap-3.5"
           >
-            <div className="p-2.5 rounded-lg border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#9A9D96] group-hover:bg-[#F1EFEA] group-hover:text-[#0D0F10] transition-all shrink-0">
+            <div className="p-2.5 rounded-lg border border-border bg-muted text-muted-foreground group-hover:bg-primary/90 group-hover:text-primary-foreground transition-all shrink-0">
               <LayoutTemplate className="size-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-xs font-semibold text-[#F1EFEA] tracking-tight">
+              <h4 className="text-xs font-semibold text-foreground tracking-tight">
                 Use Template
               </h4>
-              <p className="text-[11px] text-[#9A9D96] mt-0.5 leading-normal">
+              <p className="text-[11px] text-muted-foreground mt-0.5 leading-normal">
                 Pick from pre-built layouts and tailored themes.
               </p>
             </div>

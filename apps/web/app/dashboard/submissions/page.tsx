@@ -85,15 +85,15 @@ function SubmissionAttachmentBadge({ values }: { values?: SubmissionAttachmentVa
       target="_blank"
       rel="noreferrer"
       onClick={(e) => e.stopPropagation()}
-      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#22272B] border border-[rgba(241,239,234,0.08)] text-xs text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#2A3035] hover:border-[rgba(241,239,234,0.18)] transition-colors max-w-[170px]"
+      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-muted border border-border text-xs text-muted-foreground hover:text-foreground hover:bg-accent hover:border-input transition-colors max-w-[170px]"
     >
       {isImg ? (
-        <Eye className="size-3 text-[#9A9D96] shrink-0" />
+        <Eye className="size-3 text-muted-foreground shrink-0" />
       ) : (
-        <Paperclip className="size-3 text-[#9A9D96] shrink-0" />
+        <Paperclip className="size-3 text-muted-foreground shrink-0" />
       )}
       <span className="truncate">{firstFile.fileName}</span>
-      {extraCount > 0 && <span className="font-mono font-bold text-[#F1EFEA] shrink-0">+{extraCount}</span>}
+      {extraCount > 0 && <span className="font-mono font-bold text-foreground shrink-0">+{extraCount}</span>}
     </a>
   );
 }
@@ -191,37 +191,33 @@ export default function GlobalSubmissionsPage() {
   }, [processedSubmissions, currentPage, pageSize]);
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#0D0F10] text-[#F1EFEA] p-4 md:p-8 space-y-6 md:space-y-8 scrollbar-thin scrollbar-thumb-neutral-800 relative">
+    <div className="flex-1 overflow-y-auto bg-background text-foreground p-4 md:p-8 space-y-6 md:space-y-8 scrollbar-thin scrollbar-thumb-neutral-800 relative">
       {/* Header */}
-      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[rgba(241,239,234,0.07)] pb-6">
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-6">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[rgba(241,239,234,0.08)] bg-[#131618] text-xs text-[#F1EFEA] backdrop-blur-md mb-1">
-            <span className="size-1.5 rounded-full bg-[#D83A1E]" />
-            <span>Global Submissions Hub</span>
-          </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#F1EFEA]">Submissions</h1>
-          <p className="text-xs md:text-sm text-[#9A9D96]">
+          <h1 className="studio-title text-2xl md:text-3xl font-bold tracking-tight text-foreground">Submissions</h1>
+          <p className="text-xs md:text-sm text-muted-foreground">
             Review, filter, and export responses across all forms in your workspace.
           </p>
         </div>
       </div>
 
       {/* Main Table Container & Filter Controls */}
-      <div className="relative z-10 rounded-2xl border border-[rgba(241,239,234,0.08)] border-t-[rgba(241,239,234,0.14)] bg-[#131618] backdrop-blur-xl p-4 sm:p-6 space-y-4">
+      <div className="relative z-10 rounded-lg border border-border bg-card backdrop-blur-xl p-4 sm:p-6 space-y-4">
         {/* Controls Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 flex-1 max-w-xl">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#626660]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
               <Input
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                   setCurrentPage(1);
                 }}
-                placeholder="Search respondent or form..."
-                className="bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] placeholder:text-[#626660] text-xs h-9 pl-9 rounded-xl focus-visible:border-[rgba(241,239,234,0.3)] focus-visible:ring-0"
+                aria-label="Search respondent or form" placeholder="Search respondent or form…"
+                className="bg-secondary border-border text-foreground placeholder:text-muted-foreground text-xs h-9 pl-9 rounded-xl focus-visible:border-input focus-visible:ring-0"
               />
             </div>
 
@@ -234,15 +230,15 @@ export default function GlobalSubmissionsPage() {
                   setCurrentPage(1);
                 }}
               >
-                <SelectTrigger className="w-full bg-[#1A1E21] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] text-xs h-9 px-3 rounded-xl focus:ring-0 focus:border-[rgba(241,239,234,0.3)]">
+                <SelectTrigger className="w-full bg-secondary border-border text-foreground text-xs h-9 px-3 rounded-xl focus:ring-0 focus:border-input">
                   <SelectValue placeholder="Filter by form" />
                 </SelectTrigger>
-                <SelectContent className="bg-[#1A1E21] border-[rgba(241,239,234,0.12)] text-[#F1EFEA] rounded-xl backdrop-blur-xl">
-                  <SelectItem value="ALL" className="text-xs focus:bg-[#22272B] focus:text-[#F1EFEA]">
+                <SelectContent className="bg-secondary border-border text-foreground rounded-xl backdrop-blur-xl">
+                  <SelectItem value="ALL" className="text-xs focus:bg-muted focus:text-foreground">
                     All Forms ({submissions?.length || 0})
                   </SelectItem>
                   {forms?.map((f) => (
-                    <SelectItem key={f.id} value={f.id} className="text-xs focus:bg-[#22272B] focus:text-[#F1EFEA]">
+                    <SelectItem key={f.id} value={f.id} className="text-xs focus:bg-muted focus:text-foreground">
                       {f.title}
                     </SelectItem>
                   ))}
@@ -257,9 +253,9 @@ export default function GlobalSubmissionsPage() {
               variant="outline"
               size="sm"
               onClick={() => setSortOrder((prev) => (prev === "desc" ? "asc" : "desc"))}
-              className="h-9 px-3 rounded-xl border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] text-xs font-medium cursor-pointer"
+              className="h-9 px-3 rounded-xl border-border bg-muted text-foreground hover:bg-accent text-xs font-medium cursor-pointer"
             >
-              <ArrowUpDown className="size-3.5 mr-1.5 text-[#9A9D96]" />
+              <ArrowUpDown className="size-3.5 mr-1.5 text-muted-foreground" />
               <span>{sortOrder === "desc" ? "Newest First" : "Oldest First"}</span>
             </Button>
 
@@ -270,32 +266,32 @@ export default function GlobalSubmissionsPage() {
                   variant="outline"
                   size="sm"
                   disabled={processedSubmissions.length === 0}
-                  className="h-9 px-3 rounded-xl border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] text-xs font-medium cursor-pointer"
+                  className="h-9 px-3 rounded-xl border-border bg-muted text-foreground hover:bg-accent text-xs font-medium cursor-pointer"
                 >
-                  <Download className="size-3.5 mr-1.5 text-[#9A9D96]" />
+                  <Download className="size-3.5 mr-1.5 text-muted-foreground" />
                   <span>Export</span>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52 bg-[#1A1E21] border-[rgba(241,239,234,0.12)] text-[#F1EFEA] rounded-xl shadow-2xl p-1">
+              <DropdownMenuContent align="end" className="w-52 bg-secondary border-border text-foreground rounded-xl shadow-md p-1">
                 <DropdownMenuItem
                   onClick={() => void download("XLSX")}
-                  className="text-xs cursor-pointer py-2 rounded-lg font-medium text-[#F1EFEA] hover:bg-[#22272B]"
+                  className="text-xs cursor-pointer py-2 rounded-lg font-medium text-foreground hover:bg-muted"
                 >
-                  <FileSpreadsheet className="size-3.5 mr-2 text-emerald-400" />
+                  <FileSpreadsheet className="size-3.5 mr-2 text-emerald-700 dark:text-emerald-400" />
                   Excel (.xlsx)
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => void download("CSV")}
-                  className="text-xs cursor-pointer py-2 rounded-lg font-medium text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+                  className="text-xs cursor-pointer py-2 rounded-lg font-medium text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <FileText className="size-3.5 mr-2 text-[#9A9D96]" />
+                  <FileText className="size-3.5 mr-2 text-muted-foreground" />
                   CSV (.csv)
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => void download("JSON")}
-                  className="text-xs cursor-pointer py-2 rounded-lg font-medium text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B]"
+                  className="text-xs cursor-pointer py-2 rounded-lg font-medium text-muted-foreground hover:text-foreground hover:bg-muted"
                 >
-                  <FileCode className="size-3.5 mr-2 text-[#D83A1E]" />
+                  <FileCode className="size-3.5 mr-2 text-studio-brand" />
                   JSON (.json)
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -328,75 +324,75 @@ export default function GlobalSubmissionsPage() {
               <Link
                 key={sub.id}
                 href={`/dashboard/submissions/${sub.id}`}
-                className="block p-3.5 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#0D0F10] active:bg-[#1A1E21] transition-colors space-y-2"
+                className="block p-3.5 rounded-xl border border-border bg-background active:bg-secondary transition-colors space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className="size-1.5 rounded-full bg-[#D83A1E] shrink-0" />
-                    <span className="text-xs font-semibold text-[#F1EFEA] truncate">{sub.respondentName}</span>
+                    <span className="size-1.5 rounded-full bg-studio-brand shrink-0" />
+                    <span className="text-xs font-semibold text-foreground truncate">{sub.respondentName}</span>
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-[9px] font-mono border-emerald-500/30 text-emerald-400 bg-emerald-500/10 shrink-0"
+                    className="text-[9px] font-mono border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 shrink-0"
                   >
                     Received
                   </Badge>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-[#9A9D96] font-mono pt-1 border-t border-[rgba(241,239,234,0.07)]">
-                  <span className="truncate max-w-[170px] text-[#F1EFEA] font-sans">{sub.formTitle}</span>
-                  <span className="text-[#626660]">{sub.relativeTime}</span>
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground font-mono pt-1 border-t border-border">
+                  <span className="truncate max-w-[170px] text-foreground font-sans">{sub.formTitle}</span>
+                  <span className="text-muted-foreground">{sub.relativeTime}</span>
                 </div>
               </Link>
             ))}
           </div>
 
           {/* Desktop View: Table */}
-          <div className="hidden sm:block rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#0D0F10] overflow-hidden">
+          <div className="hidden sm:block rounded-xl border border-border bg-background overflow-hidden">
             <Table>
-              <TableHeader className="bg-[#1A1E21]/60">
-                <TableRow className="border-[rgba(241,239,234,0.07)] hover:bg-transparent">
-                  <TableHead className="text-xs font-semibold text-[#9A9D96]">Respondent Name</TableHead>
-                  <TableHead className="text-xs font-semibold text-[#9A9D96]">Form Name</TableHead>
-                  <TableHead className="text-xs font-semibold text-[#9A9D96]">Submitted At</TableHead>
-                  <TableHead className="text-xs font-semibold text-[#9A9D96]">Status</TableHead>
-                  <TableHead className="text-xs font-semibold text-[#9A9D96] text-right">Actions</TableHead>
+              <TableHeader className="bg-secondary/60">
+                <TableRow className="border-border hover:bg-transparent">
+                  <TableHead className="text-xs font-semibold text-muted-foreground">Respondent Name</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground">Form Name</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground">Submitted At</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground">Status</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
 
               <TableBody>
                 {paginatedSubmissions.map((sub) => (
-                  <TableRow key={sub.id} className="border-[rgba(241,239,234,0.07)] text-xs hover:bg-[#1A1E21] transition-colors">
-                    <TableCell className="font-semibold text-[#F1EFEA]">
+                  <TableRow key={sub.id} className="border-border text-xs hover:bg-secondary transition-colors">
+                    <TableCell className="font-semibold text-foreground">
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/dashboard/submissions/${sub.id}`}
-                          className="hover:underline hover:text-white inline-flex items-center gap-2"
+                          className="hover:underline hover:text-foreground inline-flex items-center gap-2"
                         >
-                          <span className="size-1.5 rounded-full bg-[#D83A1E]" />
+                          <span className="size-1.5 rounded-full bg-studio-brand" />
                           <span>{sub.respondentName}</span>
                         </Link>
                         <SubmissionAttachmentBadge values={sub.values} />
                       </div>
                     </TableCell>
 
-                    <TableCell className="text-[#9A9D96]">
+                    <TableCell className="text-muted-foreground">
                       <Link
                         href={`/dashboard/forms/${sub.formId}/submissions`}
-                        className="hover:underline text-[#9A9D96] hover:text-[#F1EFEA]"
+                        className="hover:underline text-muted-foreground hover:text-foreground"
                       >
                         {sub.formTitle}
                       </Link>
                     </TableCell>
 
-                    <TableCell className="text-[#626660] font-mono text-[11px]">
+                    <TableCell className="text-muted-foreground font-mono text-[11px]">
                       {sub.relativeTime}
                     </TableCell>
 
                     <TableCell>
                       <Badge
                         variant="outline"
-                        className="text-[10px] font-mono border-emerald-500/30 text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5"
+                        className="text-[10px] font-mono border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5"
                       >
                         Received
                       </Badge>
@@ -406,7 +402,7 @@ export default function GlobalSubmissionsPage() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-7 px-2.5 text-xs text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[#22272B] rounded-lg cursor-pointer"
+                        className="h-7 px-2.5 text-xs text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg cursor-pointer"
                         asChild
                       >
                         <Link href={`/dashboard/submissions/${sub.id}`}>
@@ -426,7 +422,7 @@ export default function GlobalSubmissionsPage() {
         {hasNextPage && <Button disabled={isFetchingNextPage} onClick={() => void fetchNextPage()}>Load more responses</Button>}
         {totalPages > 1 && (
           <div className="flex items-center justify-between pt-2">
-            <span className="text-xs text-[#626660] font-mono">
+            <span className="text-xs text-muted-foreground font-mono">
               Page {currentPage} of {totalPages} &bull; {processedSubmissions.length} entries
             </span>
 
@@ -436,7 +432,7 @@ export default function GlobalSubmissionsPage() {
                 size="icon"
                 disabled={currentPage === 1}
                 onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-                className="size-8 rounded-lg border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] disabled:opacity-30 cursor-pointer"
+                className="size-8 rounded-lg border-border bg-muted text-foreground disabled:opacity-30 cursor-pointer"
               >
                 <ChevronLeft className="size-4" />
               </Button>
@@ -446,7 +442,7 @@ export default function GlobalSubmissionsPage() {
                 size="icon"
                 disabled={currentPage === totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-                className="size-8 rounded-lg border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] disabled:opacity-30 cursor-pointer"
+                className="size-8 rounded-lg border-border bg-muted text-foreground disabled:opacity-30 cursor-pointer"
               >
                 <ChevronRight className="size-4" />
               </Button>

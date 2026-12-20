@@ -19,7 +19,7 @@ function FAQItem({
   const contentId = `compare-faq-answer-${index}`;
 
   return (
-    <div className="border-b border-[rgba(241,239,234,0.08)] py-4 sm:py-6 transition-colors">
+    <div className="border-b border-border py-4 sm:py-6 transition-colors">
       <button
         type="button"
         onClick={onToggle}
@@ -27,13 +27,13 @@ function FAQItem({
         aria-controls={contentId}
         className="flex w-full items-center justify-between gap-4 sm:gap-6 text-left cursor-pointer group min-h-12"
       >
-        <span className="text-sm sm:text-base font-semibold tracking-tight text-[#F1EFEA] group-hover:text-white transition-colors">
+        <span className="text-sm sm:text-base font-semibold tracking-tight text-foreground group-hover:text-foreground transition-colors">
           {item.question}
         </span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-[rgba(241,239,234,0.08)] bg-[#1A1E21] text-[#9A9D96] group-hover:text-[#F1EFEA] group-hover:border-sumi-border-strong transition-colors"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-muted-foreground group-hover:text-foreground group-hover:border-input transition-colors"
           aria-hidden
         >
           <ChevronDown className="size-4" strokeWidth={1.8} />
@@ -52,7 +52,7 @@ function FAQItem({
             transition={{ duration: 0.25, ease: "easeOut" }}
             className="overflow-hidden"
           >
-            <p className="pt-2 sm:pt-4 pb-2 text-xs sm:text-sm leading-relaxed text-[#9A9D96] max-w-2xl">
+            <p className="pt-2 sm:pt-4 pb-2 text-xs sm:text-sm leading-relaxed text-muted-foreground max-w-2xl">
               {item.answer}
             </p>
           </motion.div>
@@ -77,18 +77,18 @@ export function ComparisonFAQ({ items, competitorName }: ComparisonFAQProps) {
   return (
     <section
       aria-labelledby="compare-faq-heading"
-      className="relative w-full overflow-hidden py-14 sm:py-24 md:py-32 border-t border-sumi-border"
+      className="relative w-full overflow-hidden py-14 sm:py-24 md:py-32 border-t border-border"
     >
       <div className="relative z-10 mx-auto max-w-6xl">
         <h2
           id="compare-faq-heading"
-          className="text-2xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] sm:leading-[1.04] tracking-[-0.035em] text-[#F1EFEA]"
+          className="text-2xl sm:text-4xl lg:text-5xl font-bold leading-[1.08] sm:leading-[1.04] tracking-[-0.035em] text-foreground"
         >
           Common questions about Riven vs {competitorName}
         </h2>
 
         {/* Mobile & Tablet: single list */}
-        <div className="mt-8 sm:mt-10 md:mt-14 lg:hidden border-t border-[rgba(241,239,234,0.08)]">
+        <div className="mt-8 sm:mt-10 md:mt-14 lg:hidden border-t border-border">
           {items.map((item, index) => (
             <FAQItem
               key={item.question}
@@ -105,7 +105,7 @@ export function ComparisonFAQ({ items, competitorName }: ComparisonFAQProps) {
           {[leftColumn, rightColumn].map((column, colIdx) => (
             <div
               key={colIdx}
-              className="flex flex-col border-t border-[rgba(241,239,234,0.08)]"
+              className="flex flex-col border-t border-border"
             >
               {column.map((item, itemIdx) => {
                 const globalIndex = colIdx * half + itemIdx;

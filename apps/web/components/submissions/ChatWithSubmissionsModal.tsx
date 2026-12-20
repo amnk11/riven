@@ -75,17 +75,17 @@ export function ChatWithSubmissionsModal({ open, onOpenChange, formId }: ChatWit
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-2xl bg-[#0D0F10] border-white/10 text-[#F1EFEA] p-0 overflow-hidden flex flex-col h-[80vh]">
-        <DialogHeader className="p-4 border-b border-white/10 bg-[#131618]">
+      <DialogContent className="sm:max-w-2xl bg-background border-border text-foreground p-0 overflow-hidden flex flex-col h-[80vh]">
+        <DialogHeader className="p-4 border-b border-border bg-card">
           <DialogTitle className="flex items-center gap-2">
             <div className="bg-indigo-500/10 p-1.5 rounded-md">
-              <Bot className="h-5 w-5 text-indigo-400" />
+              <Bot className="h-5 w-5 text-indigo-700 dark:text-indigo-400" />
             </div>
             Ask AI about these responses
           </DialogTitle>
         </DialogHeader>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#0D0F10]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-background">
           {messages.map((msg, idx) => (
             <div
               key={idx}
@@ -97,17 +97,17 @@ export function ChatWithSubmissionsModal({ open, onOpenChange, formId }: ChatWit
               <div
                 className={cn(
                   "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
-                  msg.role === "user" ? "bg-emerald-500/20 text-emerald-400" : "bg-indigo-500/20 text-indigo-400"
+                  msg.role === "user" ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400" : "bg-indigo-500/20 text-indigo-700 dark:text-indigo-400"
                 )}
               >
                 {msg.role === "user" ? <User className="h-4 w-4" /> : <Bot className="h-4 w-4" />}
               </div>
               <div
                 className={cn(
-                  "rounded-2xl px-4 py-2.5 text-sm",
+                  "rounded-lg px-4 py-2.5 text-sm",
                   msg.role === "user"
-                    ? "bg-[#1A1E21] text-[#F1EFEA] rounded-tr-sm"
-                    : "bg-[#131618] border border-white/5 text-[#9A9D96] rounded-tl-sm"
+                    ? "bg-secondary text-foreground rounded-tr-sm"
+                    : "bg-card border border-border text-muted-foreground rounded-tl-sm"
                 )}
               >
                 {msg.content}
@@ -116,10 +116,10 @@ export function ChatWithSubmissionsModal({ open, onOpenChange, formId }: ChatWit
           ))}
           {isPending && (
             <div className="flex gap-3 max-w-[85%] mr-auto">
-              <div className="h-8 w-8 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="h-8 w-8 rounded-full bg-indigo-500/20 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0">
                 <Bot className="h-4 w-4" />
               </div>
-              <div className="bg-[#131618] border border-white/5 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-1">
+              <div className="bg-card border border-border rounded-lg rounded-tl-sm px-4 py-3 flex items-center gap-1">
                 <div className="h-1.5 w-1.5 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
                 <div className="h-1.5 w-1.5 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
                 <div className="h-1.5 w-1.5 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
@@ -129,14 +129,14 @@ export function ChatWithSubmissionsModal({ open, onOpenChange, formId }: ChatWit
           <div ref={bottomRef} />
         </div>
 
-        <div className="p-4 bg-[#131618] border-t border-white/10">
+        <div className="p-4 bg-card border-t border-border">
           <div className="flex flex-wrap gap-2 mb-3">
             {SUGGESTIONS.map((suggestion, i) => (
               <button
                 key={i}
                 onClick={() => handleSend(suggestion)}
                 disabled={isPending}
-                className="text-xs bg-[#1A1E21] hover:bg-[#22272B] border border-white/5 text-[#9A9D96] hover:text-[#F1EFEA] rounded-full px-3 py-1.5 transition-colors"
+                className="text-xs bg-secondary hover:bg-muted border border-border text-muted-foreground hover:text-foreground rounded-full px-3 py-1.5 transition-colors"
               >
                 {suggestion}
               </button>
@@ -153,14 +153,14 @@ export function ChatWithSubmissionsModal({ open, onOpenChange, formId }: ChatWit
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask anything about the submissions..."
-              className="bg-[#0D0F10] border-white/10 text-[#F1EFEA] focus-visible:ring-indigo-500/50"
+              className="bg-background border-border text-foreground focus-visible:ring-indigo-500/50"
               disabled={isPending}
             />
             <Button
               type="submit"
               size="icon"
               disabled={!input.trim() || isPending}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white shrink-0"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0"
             >
               {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </Button>

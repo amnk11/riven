@@ -74,12 +74,12 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
         e.stopPropagation();
         onSelect(field.id);
       }}
-      className={`group relative rounded-2xl border p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-200 cursor-pointer ${
+      className={`group relative rounded-lg border p-3.5 sm:p-4.5 backdrop-blur-xl transition-all duration-200 cursor-pointer ${
         isDragging
-          ? "opacity-30 border-[rgba(241,239,234,0.2)] bg-[#1A1E21] scale-[0.98] shadow-none"
+          ? "opacity-30 border-input bg-secondary scale-[0.98] shadow-none"
           : isSelected
-          ? "border-[rgba(241,239,234,0.35)] bg-[#1A1E21] ring-1 ring-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.95)]"
-          : "border-[rgba(241,239,234,0.07)] border-t-[rgba(241,239,234,0.14)] bg-[#1A1E21] hover:border-[rgba(241,239,234,0.18)] hover:shadow-[0_15px_35px_-10px_rgba(0,0,0,0.8)]"
+          ? "border-input bg-secondary ring-1 ring-border shadow-md"
+          : "border-border bg-secondary hover:border-input hover:shadow-sm"
       }`}
     >
       {/* Top Header Row / Meta Row */}
@@ -91,8 +91,8 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
             {...(isDragEnabled ? attributes : {})}
             {...(isDragEnabled ? listeners : {})}
             onClick={(e) => e.stopPropagation()}
-            className={`size-8 sm:size-8 lg:size-auto lg:p-1 flex items-center justify-center rounded-md text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[rgba(241,239,234,0.05)] transition-colors ${
-              isDragEnabled ? "cursor-grab active:cursor-grabbing text-[#F1EFEA] bg-[#22272B] touch-none" : "cursor-default"
+            className={`size-8 sm:size-8 lg:size-auto lg:p-1 flex items-center justify-center rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors ${
+              isDragEnabled ? "cursor-grab active:cursor-grabbing text-foreground bg-muted touch-none" : "cursor-default"
             }`}
             title={isDragEnabled ? "Drag to reorder" : "Enable Reorder mode to drag"}
             aria-label={isDragEnabled ? "Drag to reorder" : "Drag handle"}
@@ -100,15 +100,15 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
             <GripVertical className="size-4 shrink-0" />
           </button>
 
-          {Icon && <Icon className="size-4 text-[#D83A1E] shrink-0" />}
+          {Icon && <Icon className="size-4 text-studio-brand shrink-0" />}
 
           {/* Desktop Title / Label */}
           <div className="hidden lg:flex items-center gap-1.5 min-w-0">
-            <span className="font-semibold text-sm text-[#F1EFEA] truncate">
+            <span className="font-semibold text-sm text-foreground truncate">
               {field.label}
             </span>
             {field.isRequired && (
-              <span className="text-[#D83A1E] font-medium text-xs">*</span>
+              <span className="text-studio-brand font-medium text-xs">*</span>
             )}
           </div>
 
@@ -116,12 +116,12 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
           <div className="flex lg:hidden items-center gap-1.5 min-w-0">
             <Badge
               variant="outline"
-              className="text-xs uppercase font-mono tracking-wider bg-[#22272B] border-[rgba(241,239,234,0.08)] text-[#9A9D96] py-0.5 px-2 truncate max-w-[140px]"
+              className="text-xs uppercase font-mono tracking-wider bg-muted border-border text-muted-foreground py-0.5 px-2 truncate max-w-[140px]"
             >
               {catalogEntry?.label || field.type}
             </Badge>
             {field.isRequired && (
-              <span className="text-[#D83A1E] font-medium text-xs shrink-0">*</span>
+              <span className="text-studio-brand font-medium text-xs shrink-0">*</span>
             )}
           </div>
         </div>
@@ -130,7 +130,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
           {/* Desktop Badge */}
           <Badge
             variant="outline"
-            className="hidden lg:inline-flex text-xs uppercase font-mono tracking-wider bg-[#22272B] border-[rgba(241,239,234,0.08)] text-[#9A9D96]"
+            className="hidden lg:inline-flex text-xs uppercase font-mono tracking-wider bg-muted border-border text-muted-foreground"
           >
             {catalogEntry?.label || field.type}
           </Badge>
@@ -146,7 +146,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 sm:size-7 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[rgba(241,239,234,0.1)] lg:hidden"
+                className="size-8 sm:size-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent lg:hidden"
                 onClick={(e) => {
                   e.stopPropagation();
                   onMoveField(field.id, "up");
@@ -163,7 +163,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
                 type="button"
                 variant="ghost"
                 size="icon"
-                className="size-8 sm:size-7 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[rgba(241,239,234,0.1)] lg:hidden"
+                className="size-8 sm:size-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent lg:hidden"
                 onClick={(e) => {
                   e.stopPropagation();
                   onMoveField(field.id, "down");
@@ -179,7 +179,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
               type="button"
               variant="ghost"
               size="icon"
-              className="size-8 sm:size-7 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[rgba(241,239,234,0.1)]"
+              className="size-8 sm:size-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent"
               onClick={(e) => {
                 e.stopPropagation();
                 onSelect(field.id);
@@ -194,7 +194,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
               type="button"
               variant="ghost"
               size="icon"
-              className="size-8 sm:size-7 rounded-lg text-[#9A9D96] hover:text-[#F1EFEA] hover:bg-[rgba(241,239,234,0.1)]"
+              className="size-8 sm:size-7 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent"
               onClick={(e) => {
                 e.stopPropagation();
                 onDuplicate(field);
@@ -209,7 +209,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
               type="button"
               variant="ghost"
               size="icon"
-              className="size-8 sm:size-7 rounded-lg text-[#9A9D96] hover:text-rose-400 hover:bg-rose-500/10"
+              className="size-8 sm:size-7 rounded-lg text-muted-foreground hover:text-rose-400 hover:bg-rose-500/10"
               onClick={(e) => {
                 e.stopPropagation();
                 onDelete(field.id);
@@ -225,14 +225,14 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
 
       {/* Mobile Field Label / Question */}
       <div className="lg:hidden mt-2 mb-1.5 ml-0.5">
-        <span className="font-semibold text-sm text-[#F1EFEA] break-words leading-snug">
+        <span className="font-semibold text-sm text-foreground break-words leading-snug">
           {field.label}
         </span>
       </div>
 
       {/* Description */}
       {field.description && (
-        <p className="text-xs text-[#9A9D96] mb-3 ml-0.5 lg:ml-7 leading-relaxed">
+        <p className="text-xs text-muted-foreground mb-3 ml-0.5 lg:ml-7 leading-relaxed">
           {field.description}
         </p>
       )}
@@ -240,20 +240,20 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
       {/* Field Control Preview */}
       <div className="ml-0.5 lg:ml-7 pointer-events-none opacity-80">
         {field.type === "LONG_TEXT" ? (
-          <div className="w-full h-18 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] px-3 py-2 text-xs text-[#626660] font-mono">
+          <div className="w-full h-18 rounded-xl border border-border bg-muted px-3 py-2 text-xs text-muted-foreground font-mono">
             {field.placeholder || "Long text answer..."}
           </div>
         ) : field.type === "SINGLE_SELECT" ? (
-          <div className="w-full h-9 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] px-3 flex items-center justify-between text-xs text-[#626660]">
+          <div className="w-full h-9 rounded-xl border border-border bg-muted px-3 flex items-center justify-between text-xs text-muted-foreground">
             <span>{field.placeholder || "Select option..."}</span>
-            <ChevronDown className="size-3.5 text-[#626660]" />
+            <ChevronDown className="size-3.5 text-muted-foreground" />
           </div>
         ) : field.type === "MULTI_SELECT" ? (
           <div className="flex flex-wrap gap-2 pt-1">
             {(field.options || ["Option A", "Option B"]).map((opt, i) => (
               <div
                 key={i}
-                className="px-2.5 py-1 rounded-lg border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-xs text-[#9A9D96]"
+                className="px-2.5 py-1 rounded-lg border border-border bg-muted text-xs text-muted-foreground"
               >
                 {opt}
               </div>
@@ -261,17 +261,17 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
           </div>
         ) : field.type === "CHECKBOX" ? (
           <div className="flex items-center gap-2 pt-1">
-            <div className="size-4 rounded border border-[rgba(241,239,234,0.15)] bg-[#22272B]" />
-            <span className="text-xs text-[#9A9D96]">Checkbox toggle option</span>
+            <div className="size-4 rounded border border-input bg-muted" />
+            <span className="text-xs text-muted-foreground">Checkbox toggle option</span>
           </div>
         ) : field.type === "YES_NO" ? (
           <div className="flex items-center gap-4 pt-1">
-            <div className="flex items-center gap-1.5 text-xs text-[#9A9D96]">
-              <div className="size-3.5 rounded-full border border-[rgba(241,239,234,0.15)] bg-[#22272B]" />
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <div className="size-3.5 rounded-full border border-input bg-muted" />
               <span>Yes</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-[#9A9D96]">
-              <div className="size-3.5 rounded-full border border-[rgba(241,239,234,0.15)] bg-[#22272B]" />
+            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <div className="size-3.5 rounded-full border border-input bg-muted" />
               <span>No</span>
             </div>
           </div>
@@ -282,7 +282,7 @@ export const CanvasFieldCard = React.memo(function CanvasFieldCard({
             ))}
           </div>
         ) : (
-          <div className="w-full h-9 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] px-3 flex items-center text-xs text-[#626660]">
+          <div className="w-full h-9 rounded-xl border border-border bg-muted px-3 flex items-center text-xs text-muted-foreground">
             {field.placeholder || `Enter ${field.label.toLowerCase()}...`}
           </div>
         )}

@@ -145,32 +145,32 @@ export function ShareModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-[#1A1E21] border-[rgba(241,239,234,0.12)] border-t-[rgba(241,239,234,0.2)] text-[#F1EFEA] backdrop-blur-2xl rounded-2xl max-w-lg p-6 shadow-2xl">
+      <DialogContent className="bg-secondary border-border border-t-input text-foreground backdrop-blur-2xl rounded-lg max-w-lg p-6 shadow-md">
         <DialogHeader className="space-y-1 text-left">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-[rgba(241,239,234,0.08)] bg-[#131618] text-[11px] font-medium text-[#F1EFEA] w-fit">
-            <span className="size-1.5 rounded-full bg-[#D83A1E]" />
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-border bg-card text-[11px] font-medium text-foreground w-fit">
+            <span className="size-1.5 rounded-full bg-studio-brand" />
             <span>Live Distribution</span>
           </div>
-          <DialogTitle className="text-xl font-bold tracking-tight text-[#F1EFEA] pt-1">
+          <DialogTitle className="text-xl font-bold tracking-tight text-foreground pt-1">
             Share Form
           </DialogTitle>
-          <DialogDescription className="text-xs text-[#9A9D96] leading-relaxed">
+          <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
             {formTitle ? `"${formTitle}" is published and live.` : "Your form is published and live."} Share via public link, QR code, or embed on your website.
           </DialogDescription>
         </DialogHeader>
 
         <Tabs defaultValue="link" className="mt-4 space-y-4">
-          <TabsList className="grid grid-cols-2 w-full bg-[#131618] border border-[rgba(241,239,234,0.08)] p-1 rounded-xl">
+          <TabsList className="grid grid-cols-2 w-full bg-card border border-border p-1 rounded-xl">
             <TabsTrigger
               value="link"
-              className="text-xs font-semibold data-[state=active]:bg-[#22272B] data-[state=active]:text-[#F1EFEA] rounded-lg transition-all flex items-center gap-2 text-[#9A9D96] cursor-pointer"
+              className="text-xs font-semibold data-[state=active]:bg-muted data-[state=active]:text-foreground rounded-lg transition-all flex items-center gap-2 text-muted-foreground cursor-pointer"
             >
               <LinkIcon className="size-3.5" />
               <span>Public Link &amp; QR</span>
             </TabsTrigger>
             <TabsTrigger
               value="embed"
-              className="text-xs font-semibold data-[state=active]:bg-[#22272B] data-[state=active]:text-[#F1EFEA] rounded-lg transition-all flex items-center gap-2 text-[#9A9D96] cursor-pointer"
+              className="text-xs font-semibold data-[state=active]:bg-muted data-[state=active]:text-foreground rounded-lg transition-all flex items-center gap-2 text-muted-foreground cursor-pointer"
             >
               <Code2 className="size-3.5" />
               <span>Embed Page</span>
@@ -181,23 +181,23 @@ export function ShareModal({
           <TabsContent value="link" className="space-y-5 mt-0 outline-none data-[state=inactive]:hidden" forceMount>
             {/* Public Link Section */}
             <div className="space-y-2">
-              <label className="text-[11px] font-semibold text-[#9A9D96] uppercase tracking-wider">
+              <label className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
                 Public Link
               </label>
               <div className="flex items-center gap-2">
                 <Input
                   readOnly
                   value={publicUrl}
-                  className="font-mono text-xs bg-[#131618] border-[rgba(241,239,234,0.08)] text-[#F1EFEA] h-9 rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="font-mono text-xs bg-card border-border text-foreground h-9 rounded-xl focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
                 <Button
                   size="sm"
-                  className="h-9 px-3.5 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs shrink-0 hover:bg-[#FFFFFF] transition-all cursor-pointer shadow-xs"
+                  className="h-9 px-3.5 rounded-xl bg-primary text-primary-foreground font-bold text-xs shrink-0 hover:bg-primary/90 transition-all cursor-pointer shadow-xs"
                   onClick={handleCopyLink}
                 >
                   {copied ? (
                     <>
-                      <Check className="size-3.5 mr-1 text-[#0D0F10]" />
+                      <Check className="size-3.5 mr-1 text-primary-foreground" />
                       Copied
                     </>
                   ) : (
@@ -210,19 +210,19 @@ export function ShareModal({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-9 px-3 rounded-xl border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] hover:text-white shrink-0 text-xs cursor-pointer"
+                  className="h-9 px-3 rounded-xl border-border bg-muted text-foreground hover:bg-accent hover:text-foreground shrink-0 text-xs cursor-pointer"
                   onClick={handleOpenForm}
                   title="Open Form in new tab"
                 >
-                  <ExternalLink className="size-3.5 mr-1 text-[#9A9D96]" />
+                  <ExternalLink className="size-3.5 mr-1 text-muted-foreground" />
                   <span>Open</span>
                 </Button>
               </div>
             </div>
 
             {/* QR Code Section */}
-            <div className="p-5 rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#131618] backdrop-blur-xl flex flex-col items-center justify-center space-y-3.5 text-center relative overflow-hidden group">
-              <div className="p-3.5 bg-white rounded-2xl shadow-xl transition-transform duration-300 group-hover:scale-[1.02]">
+            <div className="p-5 rounded-lg border border-border bg-card backdrop-blur-xl flex flex-col items-center justify-center space-y-3.5 text-center relative overflow-hidden group">
+              <div className="p-3.5 bg-white rounded-lg shadow-sm transition-transform duration-300 group-hover:scale-[1.02]">
                 {publicUrl ? (
                   <QRCodeSVG
                     value={publicUrl}
@@ -231,18 +231,18 @@ export function ShareModal({
                     includeMargin={false}
                   />
                 ) : (
-                  <div className="size-38 flex items-center justify-center text-[#9A9D96] text-xs">
+                  <div className="size-38 flex items-center justify-center text-muted-foreground text-xs">
                     Generating QR...
                   </div>
                 )}
               </div>
 
               <div className="space-y-0.5 z-10">
-                <p className="text-xs font-semibold text-[#F1EFEA] flex items-center justify-center gap-1.5">
-                  <QrCode className="size-3.5 text-[#D83A1E]" />
+                <p className="text-xs font-semibold text-foreground flex items-center justify-center gap-1.5">
+                  <QrCode className="size-3.5 text-studio-brand" />
                   <span>Scan to open this form</span>
                 </p>
-                <p className="text-[11px] text-[#626660] font-normal">
+                <p className="text-[11px] text-muted-foreground font-normal">
                   Point any smartphone camera at the QR code to open the public form instantly.
                 </p>
               </div>
@@ -253,9 +253,9 @@ export function ShareModal({
                   size="sm"
                   disabled={!publicUrl || downloadingPng}
                   onClick={handleDownloadPng}
-                  className="h-8.5 rounded-xl border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] text-xs font-medium px-4 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+                  className="h-8.5 rounded-xl border-border bg-muted text-foreground hover:bg-accent text-xs font-medium px-4 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
                 >
-                  <Download className="size-3.5 mr-1.5 text-[#9A9D96]" />
+                  <Download className="size-3.5 mr-1.5 text-muted-foreground" />
                   <span>{downloadingPng ? "Downloading..." : "Download PNG"}</span>
                 </Button>
 
@@ -264,9 +264,9 @@ export function ShareModal({
                   size="sm"
                   disabled={!publicUrl || downloadingSvg}
                   onClick={handleDownloadSvg}
-                  className="h-8.5 rounded-xl border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] text-xs font-medium px-4 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+                  className="h-8.5 rounded-xl border-border bg-muted text-foreground hover:bg-accent text-xs font-medium px-4 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
                 >
-                  <Download className="size-3.5 mr-1.5 text-[#9A9D96]" />
+                  <Download className="size-3.5 mr-1.5 text-muted-foreground" />
                   <span>{downloadingSvg ? "Downloading..." : "Download SVG"}</span>
                 </Button>
               </div>
@@ -275,20 +275,20 @@ export function ShareModal({
 
           {/* TAB 2: EMBED CTA CARD */}
           <TabsContent value="embed" className="mt-0 outline-none space-y-4 pt-1">
-            <div className="p-6 rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#131618] backdrop-blur-xl text-left space-y-4 relative overflow-hidden group">
+            <div className="p-6 rounded-lg border border-border bg-card backdrop-blur-xl text-left space-y-4 relative overflow-hidden group">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl border border-[rgba(241,239,234,0.1)] bg-[#22272B] text-[#D83A1E] shadow-inner">
+                <div className="p-3 rounded-lg border border-border bg-muted text-studio-brand shadow-inner">
                   <Monitor className="size-5" />
                 </div>
                 <div className="space-y-0.5">
-                  <h3 className="text-sm font-semibold text-[#F1EFEA]">Embed on your website</h3>
-                  <p className="text-xs text-[#9A9D96]">
+                  <h3 className="text-sm font-semibold text-foreground">Embed on your website</h3>
+                  <p className="text-xs text-muted-foreground">
                     Full developer experience for embedding forms.
                   </p>
                 </div>
               </div>
 
-              <p className="text-xs text-[#9A9D96] leading-relaxed">
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 Configure iframe embeds, generated code for HTML/React/Next.js/Webflow, simulate Desktop &amp; Mobile viewports, and access event contract documentation.
               </p>
 
@@ -297,7 +297,7 @@ export function ShareModal({
                   size="sm"
                   asChild
                   onClick={() => onOpenChange(false)}
-                  className="w-full h-10 rounded-xl bg-[#F1EFEA] text-[#0D0F10] font-bold text-xs hover:bg-[#FFFFFF] transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                  className="w-full h-10 rounded-xl bg-primary text-primary-foreground font-bold text-xs hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                 >
                   <Link href={`/dashboard/forms/${formId}/embed`}>
                     <span>Open Embed Page</span>

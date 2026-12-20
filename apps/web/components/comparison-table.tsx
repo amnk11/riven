@@ -111,24 +111,24 @@ export default function ComparisonTable() {
     <section
       id="compare"
       aria-labelledby="comparison-heading"
-      className="relative w-full py-16 sm:py-24 md:py-32 border-t border-[rgba(241,239,234,0.07)]"
+      className="relative w-full py-16 sm:py-24 md:py-32 border-t border-border"
     >
       <div className="mx-auto max-w-6xl px-0 sm:px-2">
         {/* Section Header */}
         <div className="max-w-3xl space-y-3 mb-12 sm:mb-16">
           <h2
             id="comparison-heading"
-            className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#F1EFEA] leading-[1.08] sm:leading-[1.04]"
+            className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-foreground leading-[1.08] sm:leading-[1.04]"
           >
             How Riven compares
           </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-[#9A9D96] max-w-xl">
+          <p className="text-sm sm:text-base leading-relaxed text-muted-foreground max-w-xl">
             A straightforward look at how Riven stacks up against conventional form builders.
           </p>
         </div>
 
         {/* Comparison Table */}
-        <div className="rounded-2xl border border-[rgba(241,239,234,0.08)] bg-[#0D0F10] overflow-hidden">
+        <div className="rounded-lg border border-border bg-background overflow-hidden">
           <div className="overflow-x-auto scrollbar-thin">
             <table className="w-full text-left border-collapse min-w-[760px] lg:min-w-full table-fixed">
               <caption className="sr-only">
@@ -148,45 +148,45 @@ export default function ComparisonTable() {
 
               {/* Table Header */}
               <thead>
-                <tr className="border-b border-[rgba(241,239,234,0.08)] bg-[#131618]">
+                <tr className="border-b border-border bg-card">
                   <th
                     scope="col"
-                    className="py-5 px-5 sm:px-6 text-xs font-mono uppercase tracking-wider text-[#9A9D96] sticky left-0 bg-[#131618] z-20"
+                    className="py-5 px-5 sm:px-6 text-xs font-mono uppercase tracking-wider text-muted-foreground sticky left-0 bg-card z-20"
                   >
                     Feature
                   </th>
                   {/* Riven Column Header - Distinct & Continuous */}
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 bg-[#171A1C] border-x border-[rgba(241,239,234,0.12)] z-10"
+                    className="py-5 px-4 sm:px-5 bg-secondary border-x border-border z-10"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-sm sm:text-base font-bold text-[#F1EFEA] tracking-tight">
+                      <span className="text-sm sm:text-base font-bold text-foreground tracking-tight">
                         Riven
                       </span>
                     </div>
                   </th>
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#9A9D96]"
+                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-muted-foreground"
                   >
                     Typeform
                   </th>
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#9A9D96]"
+                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-muted-foreground"
                   >
                     Tally
                   </th>
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#9A9D96]"
+                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-muted-foreground"
                   >
                     Jotform
                   </th>
                   <th
                     scope="col"
-                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-[#9A9D96]"
+                    className="py-5 px-4 sm:px-5 text-xs sm:text-sm font-medium text-muted-foreground"
                   >
                     Google Forms
                   </th>
@@ -194,14 +194,14 @@ export default function ComparisonTable() {
               </thead>
 
               {/* Table Body */}
-              <tbody className="divide-y divide-[rgba(241,239,234,0.05)]">
+              <tbody className="divide-y divide-border">
                 {comparisonData.map((group) => (
                   <React.Fragment key={group.category}>
                     {/* Category Header Row */}
-                    <tr className="border-t border-b border-[rgba(241,239,234,0.08)] bg-[#111315]">
+                    <tr className="border-t border-b border-border bg-card">
                       <td
                         colSpan={6}
-                        className="py-3 px-5 sm:px-6 text-[11px] font-mono font-semibold uppercase tracking-widest text-[#9A9D96]"
+                        className="py-3 px-5 sm:px-6 text-[11px] font-mono font-semibold uppercase tracking-widest text-muted-foreground"
                       >
                         {group.category}
                       </td>
@@ -211,34 +211,34 @@ export default function ComparisonTable() {
                     {group.rows.map((row) => (
                       <tr
                         key={row.feature}
-                        className="group transition-colors duration-150 hover:bg-[#141719]/60"
+                        className="group transition-colors duration-150 hover:bg-muted/60"
                       >
                         {/* Feature Label (Sticky on mobile scroll) */}
                         <th
                           scope="row"
-                          className="py-4 px-5 sm:px-6 text-xs sm:text-sm font-medium text-[#F1EFEA] sticky left-0 bg-[#0D0F10] group-hover:bg-[#111315] transition-colors z-20 whitespace-nowrap"
+                          className="py-4 px-5 sm:px-6 text-xs sm:text-sm font-medium text-foreground sticky left-0 bg-background group-hover:bg-card transition-colors z-20 whitespace-nowrap"
                         >
                           {row.feature}
                         </th>
 
                         {/* Riven Column (Continuous highlight) */}
-                        <td className="py-4 px-4 sm:px-5 bg-[#171A1C]/90 border-x border-[rgba(241,239,234,0.12)]">
-                          <span className="text-xs sm:text-sm font-semibold text-[#F1EFEA]">
+                        <td className="py-4 px-4 sm:px-5 bg-secondary/90 border-x border-border">
+                          <span className="text-xs sm:text-sm font-semibold text-foreground">
                             {row.riven}
                           </span>
                         </td>
 
                         {/* Competitors (Scannable, secondary neutral text) */}
-                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-[#9A9D96] font-normal">
+                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-muted-foreground font-normal">
                           {row.typeform}
                         </td>
-                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-[#9A9D96] font-normal">
+                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-muted-foreground font-normal">
                           {row.tally}
                         </td>
-                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-[#9A9D96] font-normal">
+                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-muted-foreground font-normal">
                           {row.jotform}
                         </td>
-                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-[#9A9D96] font-normal">
+                        <td className="py-4 px-4 sm:px-5 text-xs sm:text-sm text-muted-foreground font-normal">
                           {row.googleForms}
                         </td>
                       </tr>

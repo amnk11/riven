@@ -118,14 +118,14 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
   // ── Generating State ────────────────────────────────────────
   if (viewState === "generating") {
     return (
-      <div className="flex-1 flex flex-col h-full w-full bg-sumi-bg text-bone-text overflow-hidden relative">
+      <div className="flex-1 flex flex-col h-full w-full bg-background text-foreground overflow-hidden relative">
         {/* Minimal back button */}
         {onBack && (
           <div className="absolute top-5 left-5 z-10">
             <button
               type="button"
               onClick={onBack}
-              className="p-2 rounded-xl text-ash-text hover:text-bone-text hover:bg-sumi-card transition-colors"
+              className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
               aria-label="Go back"
             >
               <ArrowLeft className="size-4" />
@@ -136,10 +136,10 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
         <div className="flex-1 flex flex-col items-center justify-center gap-5 px-6">
           {/* Cinnabar pulse dot */}
           <div className="relative flex items-center justify-center">
-            <span className="size-2.5 rounded-full bg-cinnabar animate-pulse" />
-            <span className="absolute size-6 rounded-full bg-cinnabar/20 animate-ping" />
+            <span className="size-2.5 rounded-full bg-studio-brand animate-pulse" />
+            <span className="absolute size-6 rounded-full bg-studio-brand/20 animate-ping" />
           </div>
-          <p className="text-sm text-ash-text font-medium tracking-tight">
+          <p className="text-sm text-muted-foreground font-medium tracking-tight">
             Building your form…
           </p>
         </div>
@@ -149,14 +149,14 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
 
   // ── Idle / Error State — Creation Surface ───────────────────
   return (
-    <div className="flex-1 flex flex-col h-full w-full bg-sumi-bg text-bone-text overflow-hidden relative">
+    <div className="flex-1 flex flex-col h-full w-full bg-background text-foreground overflow-hidden relative">
       {/* Back button */}
       {onBack && (
         <div className="absolute top-5 left-5 z-10">
           <button
             type="button"
             onClick={onBack}
-            className="p-2 rounded-xl text-ash-text hover:text-bone-text hover:bg-sumi-card transition-colors"
+            className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
             aria-label="Go back"
           >
             <ArrowLeft className="size-4" />
@@ -168,13 +168,13 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
       <div className="flex-1 flex flex-col items-center justify-center px-6 pb-12 sm:pb-16">
         <div className="w-full max-w-xl space-y-6">
           {/* Heading */}
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-bone-text">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Describe your form.
           </h1>
 
           {/* Hero input */}
           <div className="relative">
-            <div className="rounded-2xl border border-sumi-border bg-sumi-card transition-all duration-200 focus-within:border-sumi-border-strong focus-within:ring-1 focus-within:ring-sumi-border-strong">
+            <div className="rounded-lg border border-border bg-secondary transition-all duration-200 focus-within:border-input focus-within:ring-1 focus-within:ring-ring">
               <textarea
                 ref={textareaRef}
                 value={prompt}
@@ -183,7 +183,7 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
                 placeholder="A customer feedback survey with NPS rating and open-ended comments…"
                 rows={3}
                 aria-label="Describe the form you want to create"
-                className="w-full bg-transparent text-[15px] text-bone-text placeholder:text-slate-text/70 focus:outline-none resize-none px-4 pt-4 pb-14 sm:pb-12 min-h-30 max-h-48 leading-relaxed"
+                className="w-full bg-transparent text-[15px] text-foreground placeholder:text-muted-foreground/70 focus:outline-none resize-none px-4 pt-4 pb-14 sm:pb-12 min-h-30 max-h-48 leading-relaxed"
               />
 
               {/* Bottom bar inside the input */}
@@ -195,8 +195,8 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
                     onClick={() => setMode("classic")}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors ${
                       mode === "classic"
-                        ? "text-bone-text bg-sumi-control"
-                        : "text-slate-text hover:text-ash-text"
+                        ? "text-foreground bg-muted"
+                        : "text-muted-foreground hover:text-muted-foreground"
                     }`}
                     aria-pressed={mode === "classic"}
                   >
@@ -208,8 +208,8 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
                     onClick={() => setMode("conversational")}
                     className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-colors ${
                       mode === "conversational"
-                        ? "text-bone-text bg-sumi-control"
-                        : "text-slate-text hover:text-ash-text"
+                        ? "text-foreground bg-muted"
+                        : "text-muted-foreground hover:text-muted-foreground"
                     }`}
                     aria-pressed={mode === "conversational"}
                   >
@@ -243,7 +243,7 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
           <div className="flex flex-wrap items-center gap-x-1 gap-y-1.5 text-[13px]" aria-label="Quick suggestions">
             {SUGGESTIONS.map((s, i) => (
               <React.Fragment key={i}>
-                {i > 0 && <span className="text-slate-text/40 select-none px-0.5" aria-hidden>·</span>}
+                {i > 0 && <span className="text-muted-foreground/40 select-none px-0.5" aria-hidden>·</span>}
                 <button
                   type="button"
                   onClick={() => {
@@ -251,7 +251,7 @@ export function AIChatbotView({ onBack }: AIChatbotViewProps) {
                     setMode(s.mode);
                     handleSubmit(s.prompt, s.mode);
                   }}
-                  className="text-ash-text hover:text-bone-text transition-colors cursor-pointer py-0.5"
+                  className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer py-0.5"
                 >
                   {s.label}
                 </button>
@@ -277,7 +277,7 @@ export function GenerateFormModal({ open, onOpenChange }: GenerateFormModalProps
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="fixed inset-0 max-w-none! w-screen! h-dvh! rounded-none! p-0! border-none! bg-sumi-bg text-bone-text flex flex-col z-50 overflow-hidden"
+        className="fixed inset-0 max-w-none! w-screen! h-dvh! rounded-none! p-0! border-none! bg-background text-foreground flex flex-col z-50 overflow-hidden"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>AI Form Generator</DialogTitle>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ForgotPasswordForm } from "../../../components/forgot-password-form";
-import AmbientBackground from "~/components/AmbientBackground";
 
 export const metadata: Metadata = {
   title: "Forgot Password",
@@ -12,8 +11,7 @@ export const metadata: Metadata = {
 
 export default function ForgotPasswordPage() {
   return (
-    <div className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-black p-6 text-white md:p-10">
-      <AmbientBackground />
+    <div className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-background p-6 text-foreground md:p-10">
       <div className="relative z-10 w-full max-w-md">
         <ForgotPasswordForm />
       </div>

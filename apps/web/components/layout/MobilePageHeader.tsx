@@ -53,7 +53,7 @@ export function MobilePageHeader({
 
   return (
     <div
-      className={`lg:hidden shrink-0 border-b border-[rgba(241,239,234,0.07)] bg-[#131618]/95 backdrop-blur-xl px-4 py-3 sticky top-0 z-20 ${className}`}
+      className={`lg:hidden shrink-0 border-b border-border bg-card/95 backdrop-blur-xl px-4 py-3 sticky top-0 z-20 ${className}`}
     >
       <div className="flex items-center justify-between gap-3 min-w-0">
         {/* Left Side: Back action & Title context */}
@@ -63,7 +63,7 @@ export function MobilePageHeader({
               variant="ghost"
               size="icon"
               onClick={handleBack}
-              className="size-8 shrink-0 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] cursor-pointer"
+              className="size-8 shrink-0 rounded-xl border border-border bg-muted text-foreground hover:bg-accent cursor-pointer"
               title="Go back"
             >
               <ArrowLeft className="size-4" />
@@ -73,30 +73,30 @@ export function MobilePageHeader({
 
           <div className="flex flex-col min-w-0 flex-1">
             {parentContext && (
-              <div className="flex items-center gap-1 text-[11px] text-[#9A9D96] font-medium truncate mb-0.5">
+              <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-medium truncate mb-0.5">
                 {parentContext.href ? (
                   <Link
                     href={parentContext.href}
-                    className="hover:text-[#F1EFEA] hover:underline truncate"
+                    className="hover:text-foreground hover:underline truncate"
                   >
                     {parentContext.label}
                   </Link>
                 ) : (
                   <span className="truncate">{parentContext.label}</span>
                 )}
-                <ChevronRight className="size-3 text-[#626660] shrink-0" />
+                <ChevronRight className="size-3 text-muted-foreground shrink-0" />
               </div>
             )}
 
             <div className="flex items-center gap-2 min-w-0">
-              <h1 className="text-base font-bold tracking-tight text-[#F1EFEA] truncate leading-tight">
+              <h1 className="text-base font-bold tracking-tight text-foreground truncate leading-tight">
                 {title}
               </h1>
               {badge && <div className="shrink-0">{badge}</div>}
             </div>
 
             {subtitle && (
-              <p className="text-[11px] text-[#9A9D96] truncate mt-0.5 font-normal">
+              <p className="text-[11px] text-muted-foreground truncate mt-0.5 font-normal">
                 {subtitle}
               </p>
             )}
@@ -113,7 +113,7 @@ export function MobilePageHeader({
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="size-8 rounded-xl border border-[rgba(241,239,234,0.08)] bg-[#22272B] text-[#F1EFEA] hover:bg-[#2A3035] cursor-pointer"
+                  className="size-8 rounded-xl border border-border bg-muted text-foreground hover:bg-accent cursor-pointer"
                   title="More actions"
                 >
                   <MoreVertical className="size-4" />
@@ -122,7 +122,7 @@ export function MobilePageHeader({
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-48 bg-[#1A1E21] border-[rgba(241,239,234,0.12)] text-[#F1EFEA] rounded-xl p-1.5 shadow-2xl backdrop-blur-2xl"
+                className="w-48 bg-secondary border-border text-foreground rounded-xl p-1.5 shadow-md backdrop-blur-2xl"
               >
                 {moreMenuItems}
               </DropdownMenuContent>
