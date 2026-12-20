@@ -1,8 +1,7 @@
+import { siteUrl } from "~/lib/site-url";
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://rivenforms.in";
-
   return {
     rules: [
       {
@@ -23,6 +22,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/dashboard", "/dashboard/", "/api/", "/form/"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

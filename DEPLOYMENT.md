@@ -21,6 +21,12 @@ Install Node 24.22.3 and pnpm 9.0.0. Build and promote the same immutable revisi
 
 For Vercel web, configure the Next.js project with apps/web as its root and enable workspace dependency access. The Express Vercel config remains available. Its routing, body limits and duration need staging verification before use. Keep the persistent worker separate from Vercel request invocations.
 
+## Riven production domains
+
+The apex redirects to `https://www.rivenforms.in`. Set `NEXT_PUBLIC_APP_URL`, `CLIENT_URL` and `BETTER_AUTH_URL` to that exact origin on web and API. Set `NEXT_PUBLIC_API_URL=https://api.rivenforms.in` and `COOKIE_DOMAIN=rivenforms.in` on both. Set `NEXT_PUBLIC_APP_URL_R=https://www.rivenforms.in` on web and `BASE_URL=https://api.rivenforms.in` on the API. Configure Google to accept the www callback URLs before switching the variables. Rebuild web after changing public URLs.
+
+Check an OPTIONS preflight to `/trpc/form.createForm?batch=1` with the www origin and requested POST method. Expect 204, the exact origin and allowed credentials. A successful readiness check alone does not verify browser access.
+
 ## Environment variables
 
 Maintain separate staging, preview and production settings. Inject secrets through the hosting platform. See [.env.example](.env.example). Configure HTTPS on sibling subdomains with an explicit cookie domain, or use same-host API ingress. Register /api/auth/callback/<provider> at the web origin with enabled social providers. Enable Sheets and Drive APIs and register /api/integrations/google/callback separately.
@@ -33,12 +39,13 @@ Maintain separate staging, preview and production settings. Inject secrets throu
 | NEXT_PUBLIC_APP_URL, NEXT_PUBLIC_API_URL, NEXT_PUBLIC_APP_URL_R | Browser-visible URLs. Use the web URL for the last value unless an alternate embed host exists. |
 | CLIENT_URL, BASE_URL, COOKIE_DOMAIN | Web origin for API CORS, API origin for docs, parent cookie domain for sibling hosts. |
 | TRUSTED_PROXY_CIDRS, FRAME_ANCESTORS, PORT | Trusted ingress CIDRs, permitted public embed hosts and API listen port. |
-| GOOGLE_CLIENT_ID/SECRET, GITHUB_CLIENT_ID/SECRET, DISCORD_CLIENT_ID/SECRET | Client ID and secret pairs for enabled Better Auth providers. |
+| GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET | Google sign-in credentials. |
 | GOOGLE_INTEGRATION_CLIENT_ID, GOOGLE_INTEGRATION_CLIENT_SECRET, INTEGRATION_ENCRYPTION_KEY | Sheets registration and stable 64-character hex key shared by web and worker. Web env validation checks this config. |
 | RESEND_API_KEY, EMAIL_FROM | Verified sender and key for password recovery and response copies. |
 | IMAGEKIT_PRIVATE_KEY | Server-side upload and cleanup. Use a separate account per environment. Older public key and endpoint settings remain for compatibility. |
 | GROQ_API_KEY, GEMINI_API_KEY | Optional provider credentials for AI features. |
 | DEFAULT_AI_PROVIDER, GROQ_MODEL, GEMINI_MODEL, AI_REQUEST_TIMEOUT_MS, AI_MAX_INPUT_CHARS, AI_MAX_OUTPUT_TOKENS | Optional AI provider and deadline settings. |
+| ENABLE_VERCEL_ANALYTICS | Set to `true` on web only after enabling Web Analytics in Vercel, then rebuild. Speed Insights is separate. |
 | NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, NEXT_PUBLIC_POSTHOG_HOST, LOGGER_LEVEL | Optional analytics and log settings. |
 | NODE_ENV, VERCEL, SKIP_ENV_VALIDATION | Runtime and platform settings. Leave validation active for releases. |
 | JWT_SECRET, CRON_SECRET | Legacy settings without an established active consumer. |

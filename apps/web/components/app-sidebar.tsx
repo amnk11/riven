@@ -1,7 +1,6 @@
 "use client";
 
-import { ThemeToggle } from "./ThemeToggle";
-
+import { useTheme } from "next-themes";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,6 +12,9 @@ import {
   LayoutTemplate,
   Inbox,
   LogOut,
+  ChevronsUpDown,
+  Moon,
+  Sun,
   PanelLeftClose,
   PanelLeft,
   Menu,
@@ -78,6 +80,73 @@ export function AppSidebar() {
     router.push("/login");
   };
 
+  const { resolvedTheme, setTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
+
+  function renderProfileMenu(collapsed: boolean) {
+    const identity = (
+      <span className="flex min-w-0 flex-1 flex-col text-left">
+        <span className="truncate text-[13px] font-semibold">{user?.name || "Account"}</span>
+        <span className="truncate text-xs text-muted-foreground">{user?.email}</span>
+      </span>
+    );
+
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-label="Profile menu"
+            className={`flex w-full items-center gap-2 rounded-lg border border-border bg-secondary transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted ${
+              collapsed ? "justify-center py-1" : "p-2.5"
+            }`}
+          >
+            <Image
+              src={imgSrc}
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 shrink-0 rounded-lg object-cover"
+              onError={() => setImgSrc("/riven-logo.webp")}
+            />
+            {!collapsed && (
+              <>
+                {identity}
+                <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              </>
+            )}
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align={collapsed ? "start" : "end"}
+          side="top"
+          sideOffset={8}
+          className="w-56 rounded-lg border-border bg-card p-1.5 text-foreground shadow-md"
+        >
+          <div className="mb-1 border-b border-border px-2 py-2.5">{identity}</div>
+          <DropdownMenuItem
+            className="min-h-11 cursor-pointer rounded-md text-sm lg:min-h-9"
+            onSelect={() => setTheme(dark ? "light" : "dark")}
+          >
+            {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+            {dark ? "Switch to light mode" : "Switch to dark mode"}
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            variant="destructive"
+            className="min-h-11 cursor-pointer rounded-md text-sm lg:min-h-9"
+            onSelect={() => {
+              setMobileMenuOpen(false);
+              void handleLogout();
+            }}
+          >
+            <LogOut aria-hidden />
+            Log out
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
   const navItems: Array<{
     title: string;
     url: string;
@@ -118,7 +187,6 @@ export function AppSidebar() {
           <span className="text-base font-bold tracking-tight text-foreground">Riven</span>
         </Link>
 
-        <div className="ml-auto mr-2"><ThemeToggle /></div>
         <Button
           variant="ghost"
           size="icon"
@@ -205,27 +273,7 @@ export function AppSidebar() {
           </div>
 
           <div className="pt-4 border-t border-border">
-            <div className="flex items-center gap-3 p-3 rounded-xl border border-border bg-secondary mb-2">
-              <div className="relative size-9 rounded-xl overflow-hidden border border-border shrink-0 bg-muted flex items-center justify-center">
-                <Image src={imgSrc} alt={user?.name || "User Avatar"} width={36} height={36} className="object-cover size-full" onError={() => setImgSrc("/riven-logo.webp")} />
-              </div>
-              <div className="flex flex-col min-w-0 flex-1">
-                <span className="text-xs font-semibold text-foreground truncate">{user?.name || "User"}</span>
-                <span className="text-[11px] text-muted-foreground truncate">{user?.email || "user@example.com"}</span>
-              </div>
-            </div>
-
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleLogout();
-              }}
-              className="w-full h-10 rounded-xl text-rose-700 dark:text-rose-400 hover:bg-rose-500/10 text-xs font-semibold flex items-center justify-center gap-2"
-            >
-              <LogOut className="size-4" />
-              <span>Log out</span>
-            </Button>
+            {renderProfileMenu(false)}
           </div>
         </SheetContent>
       </Sheet>
@@ -343,74 +391,8 @@ export function AppSidebar() {
           })}
         </div>
 
-        <div className="px-2 pb-2">
-          <ThemeToggle showLabel={!isCollapsed} />
-        </div>
-        {/* 4. User Profile Dock */}
         <div className="p-3 border-t border-border">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className={`w-full flex items-center gap-3 ${
-                  isCollapsed ? "justify-center p-2 rounded-xl" : "p-2.5 rounded-lg"
-                } border border-border bg-secondary text-left hover:bg-muted hover:border-input transition-all duration-200 shadow-xs group`}
-              >
-                <div className="relative size-8 rounded-xl overflow-hidden border border-border shrink-0 bg-muted flex items-center justify-center">
-                  <Image
-                    src={imgSrc}
-                    alt={user?.name || "User Avatar"}
-                    width={32}
-                    height={32}
-                    className="object-cover size-full group-hover:scale-105 transition-transform duration-200"
-                    onError={() => setImgSrc("/riven-logo.webp")}
-                  />
-                </div>
-
-                {!isCollapsed && (
-                  <div className="flex flex-col min-w-0 flex-1">
-                    <span className="text-[13px] font-semibold text-foreground truncate group-hover:text-foreground transition-colors">
-                      {user?.name || "Authenticated User"}
-                    </span>
-                    <span className="text-[11.5px] text-muted-foreground truncate">
-                      {user?.email || "user@example.com"}
-                    </span>
-                  </div>
-                )}
-              </button>
-            </DropdownMenuTrigger>
-
-            <DropdownMenuContent
-              align={isCollapsed ? "start" : "end"}
-              side="top"
-              className="w-56 bg-secondary border-border text-foreground rounded-lg backdrop-blur-2xl p-1.5 mb-2 shadow-md z-50"
-            >
-              <div className="px-3 py-2.5 border-b border-border flex items-center gap-2.5">
-                <div className="relative size-8 rounded-xl overflow-hidden border border-border shrink-0 bg-muted">
-                  <Image
-                    src={imgSrc}
-                    alt={user?.name || "User Avatar"}
-                    width={32}
-                    height={32}
-                    className="object-cover size-full"
-                    onError={() => setImgSrc("/riven-logo.webp")}
-                  />
-                </div>
-                <div className="flex flex-col min-w-0">
-                  <p className="text-xs font-semibold text-foreground truncate">{user?.name || "User"}</p>
-                  <p className="text-[11px] text-muted-foreground truncate">{user?.email}</p>
-                </div>
-              </div>
-
-              <DropdownMenuItem
-                onClick={handleLogout}
-                className="focus:bg-rose-500/15 text-rose-700 dark:text-rose-400 text-xs font-medium cursor-pointer rounded-xl py-2 mt-1"
-              >
-                <LogOut className="size-3.5 mr-2" />
-                Log out
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {renderProfileMenu(isCollapsed)}
         </div>
       </aside>
 

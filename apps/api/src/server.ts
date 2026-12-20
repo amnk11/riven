@@ -1,6 +1,7 @@
 import express, { type Request, type Response, type NextFunction } from "express";
 import { logger } from "@repo/logger";
 import cors from "cors";
+import { auth, webOrigins } from "@repo/auth";
 import { apiReference } from "@scalar/express-api-reference";
 import uploads from "./uploads.js";
 import { connectionTimeoutMs, pool } from "@repo/database";
@@ -23,13 +24,6 @@ const openApiDocument = generateOpenApiDocument(serverRouter, {
   baseUrl: env.BASE_URL.concat("/api"),
 });
 
-const allowedOrigins = [
-  process.env.CLIENT_URL,
-  process.env.NEXT_PUBLIC_APP_URL ? new URL(process.env.NEXT_PUBLIC_APP_URL).origin : undefined,
-  process.env.NODE_ENV !== "production" ? "http://localhost:3000" : undefined,
-
-].filter(Boolean) as string[];
-
 import { createRateLimiter } from "./rate-limiter.js";
 
 function trpcOperations(req: Request) {
@@ -46,7 +40,7 @@ const aiLimiter = createRateLimiter({ windowMs: 60 * 1000, max: 10, cost: req =>
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || webOrigins.includes(origin)) {
         callback(null, true);
       } else {
         callback(Object.assign(new Error("Origin forbidden"), { status: 403 }));
@@ -57,7 +51,6 @@ app.use(
 );
 
 import { toNodeHandler } from "better-auth/node";
-import { auth } from "@repo/auth";
 
 app.use("/api/auth", authLimiter, (_req: Request, res: Response, next: NextFunction) => {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");

@@ -1,11 +1,10 @@
+import { siteUrl } from "~/lib/site-url";
 import type { Metadata } from "next";
 import Link from "next/link";
 import LandingNavbar from "~/components/navbar";
 import Footer from "~/components/footer";
 import { BreadcrumbSchema } from "~/components/seo-schemas";
 import { INTEGRATIONS } from "~/lib/integrations";
-
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://rivenforms.in";
 
 export const metadata: Metadata = {
   title: "Integrations & Embeds | Riven Form Builder",

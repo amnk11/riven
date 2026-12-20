@@ -33,14 +33,30 @@ try {
   await page.waitForURL("**/login");
   const ready = await page.request.get("http://localhost:8000/ready");
   assert.equal(ready.status(),200);
-  await page.goto("http://localhost:3000/signup");
+  // Check the credentialed preflight before exercising real tRPC reads and writes.
+  const preflight = await page.request.fetch("http://localhost:8000/trpc/form.createForm?batch=1", {
+    method: "OPTIONS",
+    headers: {
+      Origin: "http://localhost:3000",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type,trpc-accept",
+    },
+  });
+  assert.equal(preflight.status(), 204);
+  assert.equal(preflight.headers()["access-control-allow-origin"], "http://localhost:3000");
+  assert.equal(preflight.headers()["access-control-allow-credentials"], "true");
+  await page.goto("http://localhost:3000/");
+  await page.locator('#create a[href="/signup"]').click();
+  await page.waitForURL("**/signup?inquiry=*");
   await page.getByPlaceholder("Jane Doe").fill("Release Tester");
   const email = randomUUID()+"@example.invalid";
   await page.getByPlaceholder("m@example.com").fill(email);
   const password = randomUUID()+"Aa1!";
   for (const field of await page.locator('input[type=password]').all()) await field.fill(password);
-  await page.getByRole("button",{name:"Create Account",exact:true}).click();
-  await page.waitForURL("**/dashboard",{timeout:20000});
+  await page.getByRole("button",{name:"Create account",exact:true}).click();
+  await page.waitForURL("**/dashboard/forms/*", {timeout: 20000});
+  await page.goto("http://localhost:3000/dashboard");
+  await page.getByText("Project inquiry", {exact: true}).filter({visible: true}).first().waitFor();
   await page.setViewportSize({width:390,height:844});
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
   const oauthStart = await page.request.get("http://localhost:3000/api/integrations/google/auth", {maxRedirects:0});

@@ -31,6 +31,7 @@ afterEach(() => {
 describe("isolated provider contracts", () => {
   it("uploads anonymously, claims checked metadata and cleans up through the worker", async () => {
     vi.stubEnv("IMAGEKIT_PRIVATE_KEY", "qa-only");
+    vi.stubEnv("IMAGEKIT_URL_ENDPOINT", "https://ik.imagekit.io/qa");
     const { createUploadTestServer } = await import("../../../apps/api/qa/upload-server");
     const form = await forms.createForm({
       title: "Upload QA", createdBy: owner,

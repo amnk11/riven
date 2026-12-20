@@ -1,3 +1,4 @@
+import { siteUrl } from "~/lib/site-url";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "@fontsource-variable/manrope";
@@ -28,8 +29,6 @@ const calSans = localFont({
   variable: "--font-calsans",
   display: "swap",
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://rivenforms.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -128,8 +127,8 @@ export default function RootLayout({
         <GlobalProviders>
           <TooltipProvider>{children}</TooltipProvider>
         </GlobalProviders>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.ENABLE_VERCEL_ANALYTICS === "true" && <Analytics />}
+        {process.env.VERCEL === "1" && <SpeedInsights />}
       </body>
     </html>
   );

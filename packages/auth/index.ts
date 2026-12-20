@@ -2,6 +2,9 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { db, schema } from "@repo/database";
 import { emailService } from "@repo/email";
+import { getWebOrigins } from "./origins";
+
+export const webOrigins = getWebOrigins(process.env);
 
 const isProd =
   (process.env.NODE_ENV as string) === "production" ||
@@ -29,8 +32,7 @@ const cookieDomain = rawCookieDomain
   : undefined;
 
 const rawOrigins = [
-  process.env.CLIENT_URL,
-  process.env.NEXT_PUBLIC_APP_URL,
+  ...webOrigins,
   process.env.NEXT_PUBLIC_API_URL,
   process.env.BETTER_AUTH_URL,
   ...(!isProd ? ["http://localhost:3000","http://localhost:8000","http://127.0.0.1:3000","http://127.0.0.1:8000"] : []),

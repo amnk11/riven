@@ -1,10 +1,11 @@
+import { siteUrl } from "~/lib/site-url";
 export function SoftwareApplicationSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Riven",
-    "url": "https://rivenforms.in",
-    "image": "https://rivenforms.in/og-image.png",
+    "url": siteUrl,
+    "image": `${siteUrl}/og-image.png`,
     "operatingSystem": "Web",
     "applicationCategory": "BusinessApplication",
     "description":
@@ -12,7 +13,7 @@ export function SoftwareApplicationSchema() {
     "author": {
       "@type": "Organization",
       "name": "Riven",
-      "url": "https://rivenforms.in",
+      "url": siteUrl,
     },
   };
 
@@ -29,8 +30,8 @@ export function OrganizationSchema() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Riven",
-    "url": "https://rivenforms.in",
-    "logo": "https://rivenforms.in/riven-logo.webp",
+    "url": siteUrl,
+    "logo": `${siteUrl}/riven-logo.webp`,
     "sameAs": [
       "https://github.com/amnk11/trpc-monorepo",
       "https://x.com/amanlogs",
@@ -182,7 +183,7 @@ export function WebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Riven",
-    "url": "https://rivenforms.in",
+    "url": siteUrl,
   };
 
   return (

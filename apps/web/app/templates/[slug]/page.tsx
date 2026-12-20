@@ -1,3 +1,4 @@
+import { siteUrl } from "~/lib/site-url";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -7,8 +8,6 @@ import Footer from "~/components/footer";
 import { BreadcrumbSchema } from "~/components/seo-schemas";
 import { STARTER_TEMPLATES } from "~/lib/templates";
 import { LiveTemplatePreviewCanvas } from "~/components/templates/LiveTemplatePreviewCanvas";
-
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://rivenforms.in";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

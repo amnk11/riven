@@ -1,3 +1,4 @@
+import { siteUrl } from "~/lib/site-url";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LandingNavbar from "~/components/navbar";
@@ -12,8 +13,6 @@ import { ComparisonCTA } from "~/components/compare/ComparisonCTA";
 import { ComparisonSchema } from "~/components/compare/ComparisonSchema";
 import { BreadcrumbSchema } from "~/components/seo-schemas";
 import { getCompetitorConfig, competitorSlugs } from "~/lib/compare";
-
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://rivenforms.in";
 
 interface PageProps {
   params: Promise<{ competitor: string }>;

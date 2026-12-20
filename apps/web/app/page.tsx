@@ -1,3 +1,4 @@
+import { siteUrl } from "~/lib/site-url";
 import type { Metadata } from "next";
 import { OrganizationSchema, WebSiteSchema } from "~/components/seo-schemas";
 import { Landing } from "~/components/landing/Landing";
@@ -31,7 +32,7 @@ export default function Home() {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description,
-      url: "https://rivenforms.in",
+      url: siteUrl,
     },
     {
       "@context": "https://schema.org",
