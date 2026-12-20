@@ -24,7 +24,8 @@ type LoginFormValues = {
   password: string;
 };
 
-export function LoginForm({ className, ...props }: React.ComponentProps<"div">) {
+export function LoginForm({ inquiry, className, ...props }: React.ComponentProps<"div"> & { inquiry?: string }) {
+  const destination = inquiry ? "/dashboard/inquiry/" + inquiry : "/dashboard";
   const router = useRouter(); // 2. Router initialized
   const { register, handleSubmit } = useForm<LoginFormValues>();
   const [loading, setLoading] = useState(false);
@@ -36,7 +37,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
       {
         email: data.email,
         password: data.password,
-        callbackURL: "/dashboard",
+        callbackURL: destination,
       },
       {
         onRequest: () => {
@@ -44,7 +45,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
         },
         onSuccess: () => {
           posthog.capture("user_logged_in", { login_method: "email" });
-          router.push("/dashboard");
+          router.push(destination);
           router.refresh();
         },
         onError: (ctx) => {
@@ -61,7 +62,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
     setError(null);
     await authClient.signIn.social({
       provider,
-      callbackURL: "/dashboard",
+      callbackURL: destination,
     });
   };
 
@@ -186,7 +187,7 @@ export function LoginForm({ className, ...props }: React.ComponentProps<"div">) 
               <FieldDescription className="text-center text-[#9A9D96]">
                 Don&apos;t have an account?{" "}
                 <Link
-                  href="/signup"
+                  href={inquiry ? "/signup?inquiry=" + inquiry : "/signup"}
                   className="text-[#F1EFEA] underline underline-offset-4 transition-colors hover:text-white"
                 >
                   Sign up

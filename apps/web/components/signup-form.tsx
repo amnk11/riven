@@ -28,8 +28,9 @@ type SignupFormValues = {
   confirmPassword: string;
 };
 
-export function SignupForm({ className, ...props }: React.ComponentProps<"div">) {
+export function SignupForm({ inquiry, className, ...props }: React.ComponentProps<"div"> & { inquiry?: string }) {
   const [loading, setLoading] = useState(false);
+  const destination = inquiry ? "/dashboard/inquiry/" + inquiry : "/dashboard";
   const router = useRouter();
 
   const {
@@ -49,14 +50,14 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
         email: data.email,
         password: data.password,
         name: data.name,
-        callbackURL: "/dashboard",
+        callbackURL: destination,
       },
       {
         onRequest: () => setLoading(true),
         onSuccess: () => {
           posthog.capture("account_created", { signup_method: "email" });
           setLoading(false);
-          router.push("/dashboard");
+          router.push(destination);
         },
         onError: (ctx) => {
           setLoading(false);
@@ -71,7 +72,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
     posthog.capture("social_signup_started", { provider: "google" });
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/dashboard",
+      callbackURL: destination,
     });
   };
 
@@ -79,7 +80,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
     posthog.capture("social_signup_started", { provider: "github" });
     await authClient.signIn.social({
       provider: "github",
-      callbackURL: "/dashboard",
+      callbackURL: destination,
     });
   };
 
@@ -87,7 +88,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
     posthog.capture("social_signup_started", { provider: "discord" });
     await authClient.signIn.social({
       provider: "discord",
-      callbackURL: "/dashboard",
+      callbackURL: destination,
     });
   };
 
@@ -281,7 +282,7 @@ export function SignupForm({ className, ...props }: React.ComponentProps<"div">)
               <FieldDescription className="text-center text-[#9A9D96]">
                 Already have an account?{" "}
                 <Link
-                  href="/login"
+                  href={inquiry ? "/login?inquiry=" + inquiry : "/login"}
                   className="text-[#F1EFEA] underline underline-offset-4 transition-colors hover:text-white"
                 >
                   Sign in

@@ -17,12 +17,14 @@ const geistSans = localFont({
 });
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
+  preload: false,
   variable: "--font-geist-mono",
   display: "swap",
 });
 
 const calSans = localFont({
   src: "./fonts/CalSans-SemiBold.woff",
+  preload: false,
   variable: "--font-calsans",
   display: "swap",
 });

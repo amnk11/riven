@@ -7,6 +7,7 @@ export const createFormInputModel = z.object({
     description: z.string().max(300).optional().describe('Description of the form'),
     presentationMode: z.string().optional().describe('Presentation mode (classic or conversational)'),
     theme: z.unknown().nullable().optional().describe('Theme configuration'),
+    requestId: z.string().uuid().optional(),
     initialFields: z.array(initialFieldModel).optional().describe('Initial fields to seed from template'),
 })
 

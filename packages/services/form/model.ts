@@ -30,7 +30,8 @@ export const createFormInput = z.object({
   createdBy: z.string().describe("UUID of the user creating the form"),
   presentationMode: z.string().max(30).optional().describe("Presentation mode (classic or conversational)"),
   theme: z.record(z.string(), z.unknown()).optional().describe("Theme configuration object"),
-  initialFields: z.array(initialFieldSchema).max(50).optional().describe("Initial fields to seed from template"),
+  requestId: z.string().uuid().optional(),
+    initialFields: z.array(initialFieldSchema).max(50).optional().describe("Initial fields to seed from template"),
 });
 
 export type CreateFormInputType = z.infer<typeof createFormInput>;

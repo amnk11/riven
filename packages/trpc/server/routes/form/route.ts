@@ -102,7 +102,7 @@ export const formRouter = router({
         .input(createFormInputModel)
         .output(createFormOutputModel)
         .mutation(async ({ input, ctx }) => {
-            const { title, description, presentationMode, theme, initialFields } = input
+            const { title, description, presentationMode, theme, initialFields, requestId } = input
 
             const { id } = await formService.createForm({
                 title,
@@ -110,6 +110,7 @@ export const formRouter = router({
                 presentationMode,
                 theme: theme as Record<string, unknown> | undefined,
                 initialFields,
+                requestId,
                 createdBy: ctx.user.id,
             })
 

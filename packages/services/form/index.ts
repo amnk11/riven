@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { db, eq, and, asc, count, type SQL } from "@repo/database";
 import { formsTable } from "@repo/database/models/form";
 import { formFieldTable } from "@repo/database/models/form-field";
@@ -21,20 +22,29 @@ import {
 
 class FormService {
   public async createForm(payload: CreateFormInputType) {
-    const { title, description, createdBy, presentationMode, theme, initialFields } = await createFormInput.parseAsync(payload);
+    const { title, description, createdBy, presentationMode, theme, initialFields, requestId } = await createFormInput.parseAsync(payload);
 
     return await db.transaction(async (tx) => {
+      // Namespace the retry key by owner. The primary key serializes concurrent retries.
+      const digest = requestId ? createHash("sha256").update(JSON.stringify([createdBy, requestId])).digest("hex") : undefined;
+      const id = digest ? [digest.slice(0, 8), digest.slice(8, 12), "4" + digest.slice(13, 16), "8" + digest.slice(17, 20), digest.slice(20, 32)].join("-") : undefined;
       const result = await tx.insert(formsTable).values({
+        id,
         title,
         description,
         createdBy,
         isPublished: false,
         presentationMode: presentationMode || "classic",
         theme: theme || null,
-      }).returning({
+      }).onConflictDoNothing({ target: formsTable.id }).returning({
         id: formsTable.id,
       });
 
+      if (id && result.length === 0) {
+        const [existing] = await tx.select({ id: formsTable.id }).from(formsTable)
+          .where(and(eq(formsTable.id, id), eq(formsTable.createdBy, createdBy)));
+        if (existing) return existing;
+      }
       if (!result || result.length === 0 || !result[0]?.id)
         throw new Error(`Something went wrong while creating the form`);
 
